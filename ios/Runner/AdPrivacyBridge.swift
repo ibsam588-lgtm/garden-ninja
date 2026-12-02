@@ -33,6 +33,10 @@ final class AdPrivacyBridge: NSObject, ChoiceCmpDelegate, CCPADelegate {
     super.init()
     channel.setMethodCallHandler { [weak self] call, result in
       guard let self = self else { result(false); return }
+      if call.method == "reportAd" {
+        self.openAdReport(result: result)
+        return
+      }
       guard call.method == "prepareAds" || call.method == "showPrivacyOptions" else {
         result(FlutterMethodNotImplemented); return
       }
@@ -79,8 +83,6 @@ final class AdPrivacyBridge: NSObject, ChoiceCmpDelegate, CCPADelegate {
     guard loaded, resolved, !visible, !completing,
           UIApplication.shared.applicationState == .active else { return }
     completing = true
-    LPMPrivacySettings.setGDPRConsents(consents)
-    LPMPrivacySettings.setCCPA(optOut)
     let mayTrack = requestTracking && !optOut &&
       (!gdprApplies || consents.values.contains(NSNumber(value: true)))
     let complete: (Bool) -> Void = { [weak self] tracking in
@@ -90,6 +92,11 @@ final class AdPrivacyBridge: NSObject, ChoiceCmpDelegate, CCPADelegate {
         self.finish(false)
         return
       }
+      // Across all mediated networks, a granted regional choice alone is
+      // insufficient for tracking when Apple's authorization was declined.
+      let effectiveConsents = tracking ? self.consents : Self.networkConsents(false)
+      LPMPrivacySettings.setGDPRConsents(effectiveConsents)
+      LPMPrivacySettings.setCCPA(self.optOut)
       if #unavailable(iOS 17.0) { FBAdSettings.setAdvertiserTrackingEnabled(tracking) }
       self.completing = false
       self.finish(true)
@@ -100,6 +107,27 @@ final class AdPrivacyBridge: NSObject, ChoiceCmpDelegate, CCPADelegate {
         DispatchQueue.main.async { complete(status == .authorized) }
       }
     } else { complete(mayTrack && ATTrackingManager.trackingAuthorizationStatus == .authorized) }
+  }
+
+  private func openAdReport(result: @escaping FlutterResult) {
+    var email = URLComponents()
+    email.scheme = "mailto"
+    email.path = "labscorsair@gmail.com"
+    email.queryItems = [
+      URLQueryItem(name: "subject", value: "Garden Ninja iOS ad report"),
+      URLQueryItem(name: "body", value: "Please describe the ad and when or where you saw it. Attach a screenshot if available.")
+    ]
+    guard let mailURL = email.url,
+          let supportURL = URL(string: "https://corsairlabs.com/garden-ninja") else {
+      result(false); return
+    }
+    UIApplication.shared.open(mailURL, options: [:]) { opened in
+      if opened {
+        result(true)
+      } else {
+        UIApplication.shared.open(supportURL, options: [:]) { result($0) }
+      }
+    }
   }
 
   func cmpDidLoad(info: PingResponse) {

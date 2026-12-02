@@ -64,10 +64,11 @@ class IosStoreUpdateGateway {
   Future<IosStoreUpdate?> check() async {
     if (!supported) return null;
     try {
-      final response = await channel.invokeMapMethod<dynamic, dynamic>(
-        'checkStoreUpdate',
-        {'appStoreId': appId},
-      );
+      final response = await channel
+          .invokeMapMethod<dynamic, dynamic>('checkStoreUpdate', {
+            'appStoreId': appId,
+          })
+          .timeout(const Duration(seconds: 10));
       return IosStoreUpdate.fromResponse(response, appId);
     } catch (_) {
       // Unlisted apps, offline devices and TestFlight builds remain playable.

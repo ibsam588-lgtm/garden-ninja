@@ -86,14 +86,20 @@ import StoreKit
         production = verified.environment == .production
       }
     } else if let receipt = Bundle.main.appStoreReceiptURL {
-      production = receipt.lastPathComponent != "sandboxReceipt" &&
+      production = receipt.lastPathComponent == "receipt" &&
         FileManager.default.fileExists(atPath: receipt.path)
     }
     guard production else { result(["production": false]); return }
-    var components = URLComponents(string: "https://itunes.apple.com/lookup")!
-    let country: String
-    if #available(iOS 16.0, *) { country = Locale.current.region?.identifier ?? "US" }
-    else { country = Locale.current.regionCode ?? "US" }
+    // A player's region setting can differ from their App Store storefront.
+    // Require StoreKit's country before a public listing can block gameplay.
+    guard let storefront = await Storefront.current,
+          let country = Locale(identifier: Locale.canonicalIdentifier(
+            from: "und_\(storefront.countryCode)"
+          )).regionCode,
+          country.count == 2, country.allSatisfy({ $0.isASCII && $0.isLetter }),
+          var components = URLComponents(string: "https://itunes.apple.com/lookup") else {
+      result(nil); return
+    }
     components.queryItems = [URLQueryItem(name: "id", value: appID),
                              URLQueryItem(name: "country", value: country)]
     guard let url = components.url else { result(nil); return }

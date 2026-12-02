@@ -251,6 +251,15 @@ class AdService {
     }
   }
 
+  static Future<bool> reportAd() async {
+    if (!Platform.isIOS) return false;
+    try {
+      return await _iosPrivacy.invokeMethod<bool>('reportAd') ?? false;
+    } catch (_) {
+      return false;
+    }
+  }
+
   static Future<void> _clearVideoAds() async {
     _interstitialRetryTimer?.cancel();
     _rewardedRetryTimer?.cancel();

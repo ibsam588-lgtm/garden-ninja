@@ -66,7 +66,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          ref: ${{ github.sha }}
+          ref: ${{ inputs.checkout_ref }}
           fetch-depth: 0
 
       - name: Validate release branch and settings
@@ -167,6 +167,11 @@ jobs:
           test "$(/usr/libexec/PlistBuddy -c 'Print :ApplicationProperties:SigningIdentity' build/ios/archive/Runner.xcarchive/Info.plist)" != '-'
           SIGNING_TEAM=$(codesign -d --verbose=4 build/ios/archive/Runner.xcarchive/Products/Applications/Runner.app 2>&1 | sed -n 's/^TeamIdentifier=//p')
           [ "$SIGNING_TEAM" = "$APPLE_TEAM_ID" ] || { echo '::error::The IPA was signed by an unexpected Apple team'; exit 1; }
+
+      - name: Verify metadata and privacy manifests in the exported IPA
+        env:
+          IOS_BUILD_NUMBER: ${{ steps.apple_build.outputs.build_number }}
+        run: python3 tooling/verify_ios_bundle.py build/ios/ipa/GardenNinja.ipa --version "$IOS_VERSION" --build "$IOS_BUILD_NUMBER"
 
       - name: Save signed build and symbols
         uses: actions/upload-artifact@v7

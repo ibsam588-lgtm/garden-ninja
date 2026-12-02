@@ -15,9 +15,10 @@ class ReleaseWorkflowTests(unittest.TestCase):
                 automatic.append(path.name)
         self.assertEqual(automatic, ['mobile-release.yml'])
         parent = (WORKFLOWS / 'mobile-release.yml').read_text()
-        self.assertIn('branches: [main, master]', parent)
-        self.assertIn('unlabeled, closed]', parent)
-        self.assertNotIn('    paths:', parent)
+        self.assertRegex(parent, r'(?m)^  push:\n    branches:\n      - main$')
+        self.assertRegex(parent, r'(?m)^  pull_request:\n    branches:\n      - main$')
+        self.assertIn("github.event_name == 'pull_request' && contains(github.event.pull_request.labels.*.name, 'release:ios')", parent)
+        self.assertIn("github.ref == 'refs/heads/main' && github.event_name != 'pull_request'", parent)
 
     def test_platform_workers_are_called_with_exact_revision(self):
         parent = (WORKFLOWS / 'mobile-release.yml').read_text()
@@ -26,7 +27,7 @@ class ReleaseWorkflowTests(unittest.TestCase):
             self.assertIn(f'uses: ./.github/workflows/{worker}', parent)
             text = (WORKFLOWS / worker).read_text()
             self.assertIn('  workflow_call:', text)
-            self.assertIn('ref: ${{ inputs.checkout_ref }}', text)
+            self.assertRegex(text, r'ref: \$\{\{ (inputs.checkout_ref|github.sha) \}\}')
             self.assertNotRegex(text, r'(?m)^  (workflow_dispatch|pull_request|push):')
         for helper in ('ios-build.yml', 'android-build.yml'):
             text = (WORKFLOWS / helper).read_text()

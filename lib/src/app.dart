@@ -2467,6 +2467,30 @@ class _GardenNinjaScreenState extends State<GardenNinjaScreen>
     await _checkForcedPlayUpdate();
   }
 
+  Future<void> _openAdPrivacy() async {
+    final opened = await AdService.showPrivacyOptions();
+    if (!opened && mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text(
+            'Privacy options are unavailable. Please try again when connected.',
+          ),
+        ),
+      );
+    }
+  }
+
+  Future<void> _reportAd() async {
+    final opened = await AdService.reportAd();
+    if (!opened && mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Report the ad at corsairlabs.com/garden-ninja.'),
+        ),
+      );
+    }
+  }
+
   Future<void> _checkForcedPlayUpdate() async {
     if (!_supportsPlayInAppUpdates ||
         _forceUpdateCheckInFlight ||
@@ -7361,21 +7385,12 @@ class _GardenNinjaScreenState extends State<GardenNinjaScreen>
                         foregroundColor: const Color(0xFFDFFF8A),
                       ),
                     ),
-                  if (GameCenterService.supported)
+                  if (!kIsWeb &&
+                      defaultTargetPlatform == TargetPlatform.iOS &&
+                      AdService.canOfferAdRemoval)
                     TextButton.icon(
                       key: const ValueKey('ad-privacy'),
-                      onPressed: () async {
-                        final opened = await AdService.showPrivacyOptions();
-                        if (!opened && mounted) {
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            const SnackBar(
-                              content: Text(
-                                'Privacy options are unavailable. Please try again when connected.',
-                              ),
-                            ),
-                          );
-                        }
-                      },
+                      onPressed: _openAdPrivacy,
                       icon: const Icon(Icons.privacy_tip_outlined, size: 17),
                       label: const Text('Ad privacy'),
                       style: TextButton.styleFrom(
@@ -7452,6 +7467,7 @@ class _GardenNinjaScreenState extends State<GardenNinjaScreen>
         child: Row(
           children: [
             _RoundIconButton(
+              key: const ValueKey('home-settings'),
               icon: Icons.settings_rounded,
               onPressed: _openUpgrades,
             ),
@@ -11243,7 +11259,53 @@ class _GardenNinjaScreenState extends State<GardenNinjaScreen>
           child: SingleChildScrollView(
             child: Column(
               children: [
-                if (_purchases.supported &&
+                if (!kIsWeb && defaultTargetPlatform == TargetPlatform.iOS) ...[
+                  Material(
+                    color: const Color(0xEEF7E9BC),
+                    borderRadius: BorderRadius.circular(8),
+                    child: Column(
+                      children: [
+                        if (AdService.canOfferAdRemoval)
+                          ListTile(
+                            key: const ValueKey('settings-ad-privacy'),
+                            leading: const Icon(Icons.privacy_tip_outlined),
+                            title: const Text('Ad privacy'),
+                            onTap: _openAdPrivacy,
+                            dense: true,
+                          ),
+                        ListTile(
+                          key: const ValueKey('settings-report-ad'),
+                          leading: const Icon(Icons.flag_outlined),
+                          title: const Text('Report an ad'),
+                          onTap: _reportAd,
+                          dense: true,
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: 10),
+                ],
+                if (!kIsWeb &&
+                    defaultTargetPlatform == TargetPlatform.iOS &&
+                    _purchases.supported &&
+                    !AdService.canOfferAdRemoval) ...[
+                  Card(
+                    color: const Color(0xFFF5E9C8),
+                    child: ListenableBuilder(
+                      listenable: _purchases,
+                      builder: (context, _) => ListTile(
+                        key: const ValueKey('restore-purchases'),
+                        title: const Text('Restore Purchases'),
+                        subtitle: _purchases.message == null
+                            ? null
+                            : Text(_purchases.message!),
+                        enabled: !_purchases.busy && !_purchases.checking,
+                        onTap: _purchases.restore,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 10),
+                ] else if (_purchases.supported &&
                     (AdService.canOfferAdRemoval ||
                         _purchases.ownsRemoveAds)) ...[
                   RemoveAdsPanel(purchases: _purchases),
@@ -19370,7 +19432,11 @@ class _IconPill extends StatelessWidget {
 }
 
 class _RoundIconButton extends StatelessWidget {
-  const _RoundIconButton({required this.icon, required this.onPressed});
+  const _RoundIconButton({
+    required this.icon,
+    required this.onPressed,
+    super.key,
+  });
 
   final IconData icon;
   final VoidCallback onPressed;
