@@ -18,12 +18,14 @@ final class AdPrivacyBridge: NSObject, ChoiceCmpDelegate, CCPADelegate {
   private var usApplies = true
   private var optOut = true
   private var consents = AdPrivacyBridge.networkConsents(false)
+  private var lastTrackingStatus: ATTrackingManager.AuthorizationStatus?
   private var timeout: DispatchWorkItem?
   private var completing = false
   private let usChoiceKey = "garden_ninja_us_ad_privacy_v1"
 
   private static func networkConsents(_ allowed: Bool) -> [String: NSNumber] {
-    ["UnityAds": NSNumber(value: allowed), "Chartboost": NSNumber(value: allowed),
+    ["IronSource": NSNumber(value: allowed),
+     "UnityAds": NSNumber(value: allowed), "Chartboost": NSNumber(value: allowed),
      "Facebook": NSNumber(value: allowed), "InMobi": NSNumber(value: allowed),
      "Vungle": NSNumber(value: allowed)]
   }
@@ -31,6 +33,10 @@ final class AdPrivacyBridge: NSObject, ChoiceCmpDelegate, CCPADelegate {
   init(messenger: FlutterBinaryMessenger) {
     channel = FlutterMethodChannel(name: "garden_ninja/ios_privacy", binaryMessenger: messenger)
     super.init()
+    NotificationCenter.default.addObserver(
+      self, selector: #selector(applicationDidBecomeActive),
+      name: UIApplication.didBecomeActiveNotification, object: nil
+    )
     channel.setMethodCallHandler { [weak self] call, result in
       guard let self = self else { result(false); return }
       if call.method == "reportAd" {
@@ -62,6 +68,14 @@ final class AdPrivacyBridge: NSObject, ChoiceCmpDelegate, CCPADelegate {
         } else { self.finishIfReady() }
       }
     }
+  }
+
+  @objc private func applicationDidBecomeActive() {
+    guard let previous = lastTrackingStatus,
+          previous != ATTrackingManager.trackingAuthorizationStatus,
+          loaded, resolved, !visible, !completing else { return }
+    channel.invokeMethod("privacyPending", arguments: nil)
+    finishIfReady()
   }
 
   private func armTimeout() {
@@ -98,6 +112,7 @@ final class AdPrivacyBridge: NSObject, ChoiceCmpDelegate, CCPADelegate {
       LPMPrivacySettings.setGDPRConsents(effectiveConsents)
       LPMPrivacySettings.setCCPA(self.optOut)
       if #unavailable(iOS 17.0) { FBAdSettings.setAdvertiserTrackingEnabled(tracking) }
+      self.lastTrackingStatus = ATTrackingManager.trackingAuthorizationStatus
       self.completing = false
       self.finish(true)
       self.channel.invokeMethod("privacyReady", arguments: nil)
@@ -171,6 +186,8 @@ final class AdPrivacyBridge: NSObject, ChoiceCmpDelegate, CCPADelegate {
       let purposes = gdprData.purpose.consents
       let personalized = ["1", "3", "4"].allSatisfy { purposes[$0] == true }
       self.consents = [
+        // This property supplies no IAB consent for the ironSource ad network.
+        "IronSource": NSNumber(value: !self.gdprApplies),
         "UnityAds": NSNumber(value: !self.gdprApplies || (personalized && gdprData.vendor.consents["1549"] == true)),
         "Chartboost": NSNumber(value: !self.gdprApplies || (personalized && gdprData.vendor.consents["1601"] == true)),
         "InMobi": NSNumber(value: !self.gdprApplies || (personalized && gdprData.vendor.consents["333"] == true)),
