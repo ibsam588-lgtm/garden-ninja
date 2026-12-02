@@ -33,6 +33,10 @@ on:
   push:
     branches:
       - main
+  pull_request:
+    branches:
+      - main
+    types: [opened, reopened, synchronize, labeled]
 
 permissions:
   contents: read
@@ -40,9 +44,15 @@ permissions:
 
 concurrency:
   group: mobile-release-${{ github.ref }}
-  cancel-in-progress: false
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
+  validate-ios-candidate:
+    name: Validate iOS candidate
+    if: github.event_name == 'pull_request' && contains(github.event.pull_request.labels.*.name, 'release:ios')
+    uses: ./.github/workflows/ios-build.yml
+    with:
+      checkout_ref: ${{ github.sha }}
   select:
     name: Select one platform from main
     runs-on: ubuntu-latest
@@ -76,7 +86,7 @@ jobs:
 
             await select({ github, context, core, inputs: JSON.parse(process.env.RELEASE_INPUTS_JSON || '{}'),
             defaultUpload: false });
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
   validate-ios:
     name: Validate iOS
     needs: select

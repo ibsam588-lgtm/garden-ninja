@@ -49,6 +49,28 @@ void main() {
         );
         expect(find.byKey(const ValueKey('game-center')), findsOneWidget);
         expect(find.byKey(const ValueKey('ad-privacy')), findsOneWidget);
+        await tester.tap(find.byKey(const ValueKey('home-settings')));
+        await tester.pump(const Duration(milliseconds: 100));
+        expect(
+          find.byKey(const ValueKey('settings-ad-privacy')),
+          findsOneWidget,
+        );
+        expect(
+          find.byKey(const ValueKey('settings-report-ad')),
+          findsOneWidget,
+        );
+        await tester.tap(find.byKey(const ValueKey('settings-report-ad')));
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 300));
+        expect(
+          find.text('Report the ad at corsairlabs.com/garden-ninja.'),
+          findsOneWidget,
+        );
+        tester
+            .state<ScaffoldMessengerState>(find.byType(ScaffoldMessenger))
+            .removeCurrentSnackBar();
+        await tester.tap(find.byIcon(Icons.arrow_back_rounded));
+        await tester.pump(const Duration(milliseconds: 100));
         // Missing/offline native privacy UI must leave the game usable.
         await tester.tap(find.byKey(const ValueKey('ad-privacy')));
         await tester.pump(const Duration(milliseconds: 100));

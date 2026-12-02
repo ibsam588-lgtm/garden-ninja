@@ -7,6 +7,8 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		A71C01402F00000100000001 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = A71C01402F00000100000002 /* PrivacyInfo.xcprivacy */; };
+		A71C01402F00000100000003 /* ChartboostPrivacyInfo.bundle in Resources */ = {isa = PBXBuildFile; fileRef = A71C01402F00000100000004 /* ChartboostPrivacyInfo.bundle */; };
 		A71C01302F00000100000001 /* GardenNinjaPurchases.storekit in Resources */ = {isa = PBXBuildFile; fileRef = A71C01302F00000100000002 /* GardenNinjaPurchases.storekit */; };
 		A71C01102F00000100000001 /* GameCenterBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = A71C01102F00000100000002 /* GameCenterBridge.swift */; };
 		A71C01202F00000100000001 /* AdPrivacyBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = A71C01202F00000100000002 /* AdPrivacyBridge.swift */; };
@@ -44,6 +46,8 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		A71C01402F00000100000002 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		A71C01402F00000100000004 /* ChartboostPrivacyInfo.bundle */ = {isa = PBXFileReference; lastKnownFileType = folder; path = ChartboostPrivacyInfo.bundle; sourceTree = "<group>"; };
 		A71C01302F00000100000002 /* GardenNinjaPurchases.storekit */ = {isa = PBXFileReference; lastKnownFileType = text; path = GardenNinjaPurchases.storekit; sourceTree = "<group>"; };
 		A71C01102F00000100000002 /* GameCenterBridge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameCenterBridge.swift; sourceTree = "<group>"; };
 		A71C01202F00000100000002 /* AdPrivacyBridge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdPrivacyBridge.swift; sourceTree = "<group>"; };
@@ -130,6 +134,8 @@
 				74858FAE1ED2DC5600515810 /* AppDelegate.swift */,
 				A71C01102F00000100000002 /* GameCenterBridge.swift */,
 				A71C01202F00000100000002 /* AdPrivacyBridge.swift */,
+				A71C01402F00000100000002 /* PrivacyInfo.xcprivacy */,
+				A71C01402F00000100000004 /* ChartboostPrivacyInfo.bundle */,
 				A71C01102F00000100000003 /* Runner.entitlements */,
 				7884E8672EC3CC0400C636F2 /* SceneDelegate.swift */,
 				74858FAD1ED2DC5600515810 /* Runner-Bridging-Header.h */,
@@ -240,6 +246,8 @@
 				3B3967161E833CAA004F5970 /* AppFrameworkInfo.plist in Resources */,
 				97C146FE1CF9000F007C117D /* Assets.xcassets in Resources */,
 				97C146FC1CF9000F007C117D /* Main.storyboard in Resources */,
+				A71C01402F00000100000001 /* PrivacyInfo.xcprivacy in Resources */,
+				A71C01402F00000100000003 /* ChartboostPrivacyInfo.bundle in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

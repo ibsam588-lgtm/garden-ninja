@@ -37,6 +37,8 @@ class AdService {
   static Future<void> initialize() async {}
   static void setAutomaticAdsSuppressed(bool suppressed) {}
   static Future<bool> showPrivacyOptions() async => false;
+
+  static Future<bool> reportAd() async => false;
   static Future<bool> showInterstitial({String placementName = ''}) async {
     return false;
   }

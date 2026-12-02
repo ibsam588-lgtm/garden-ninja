@@ -51,6 +51,8 @@ jobs:
     runs-on: xcode-27
     timeout-minutes: 45
     environment: ios-testflight
+    outputs:
+      version: ${{ steps.apple_build.outputs.version }}
     env:
       APP_STORE_ID: ${{ vars.APP_STORE_ID }}
       APPLE_TEAM_ID: ${{ vars.APPLE_TEAM_ID }}
@@ -66,7 +68,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          ref: ${{ github.sha }}
+          ref: ${{ inputs.checkout_ref }}
           fetch-depth: 0
 
       - name: Validate release branch and settings
@@ -95,7 +97,9 @@ jobs:
 
       - name: Select next Apple build number
         id: apple_build
-        run: bundle exec fastlane ios next_build_number
+        run: |
+          bundle exec fastlane ios next_build_number
+          echo "version=$IOS_VERSION" >> "$GITHUB_OUTPUT"
 
       - uses: actions/setup-python@v7
         with:
@@ -168,6 +172,11 @@ jobs:
           SIGNING_TEAM=$(codesign -d --verbose=4 build/ios/archive/Runner.xcarchive/Products/Applications/Runner.app 2>&1 | sed -n 's/^TeamIdentifier=//p')
           [ "$SIGNING_TEAM" = "$APPLE_TEAM_ID" ] || { echo '::error::The IPA was signed by an unexpected Apple team'; exit 1; }
 
+      - name: Verify metadata and privacy manifests in the exported IPA
+        env:
+          IOS_BUILD_NUMBER: ${{ steps.apple_build.outputs.build_number }}
+        run: python3 tooling/verify_ios_bundle.py build/ios/ipa/GardenNinja.ipa --version "$IOS_VERSION" --build "$IOS_BUILD_NUMBER"
+
       - name: Save signed build and symbols
         uses: actions/upload-artifact@v7
         with:
@@ -198,7 +207,8 @@ jobs:
   sync-testflight:
     name: Update external TestFlight testing
     needs: upload-testflight
-    if: github.ref == 'refs/heads/main' && (needs.upload-testflight.result == 'success')
+    if: github.ref == 'refs/heads/main' && needs.upload-testflight.result == 'success' &&
+      needs.upload-testflight.outputs.version != vars.IOS_TESTFLIGHT_PUBLIC_REVIEW_VERSION
     uses: ./.github/workflows/testflight-distribution.yml
     secrets:
       APP_STORE_CONNECT_PRIVATE_KEY: ${{ secrets.APP_STORE_CONNECT_PRIVATE_KEY }}
