@@ -11,7 +11,7 @@ REVIEWING = {"WAITING_FOR_BETA_REVIEW", "IN_BETA_REVIEW"}
 AVAILABLE = {"IN_BETA_TESTING", "BETA_APPROVED", "READY_FOR_BETA_TESTING"}
 
 
-def sync(api, app_id, group_id, allowed_emails, emit=print, apply=True):
+def sync(api, app_id, group_id, allowed_emails, emit=print, apply=True, public_review_version=""):
     app = api.request("GET", f"/v1/apps/{app_id}")["data"]
     if app["attributes"]["bundleId"] != BUNDLE_ID:
         raise ValueError("Refusing to change a different Apple app")
@@ -26,10 +26,15 @@ def sync(api, app_id, group_id, allowed_emails, emit=print, apply=True):
     if not builds:
         emit("No processed, unexpired builds yet; the next sync will retry.")
         return
-    attached = {b["id"] for b in api.all(f"/v1/betaGroups/{group_id}/builds?limit=200")}
-    details = {b["id"]: api.request("GET", f"/v1/builds/{b['id']}/buildBetaDetail")["data"] for b in builds}
     latest = builds[0]
     bid = latest["id"]
+    if public_review_version:
+        prerelease = api.request("GET", f"/v1/builds/{bid}/preReleaseVersion")["data"]
+        if prerelease["attributes"]["version"] == public_review_version:
+            emit(f"Version {public_review_version} is reserved for App Review.")
+            return
+    attached = {b["id"] for b in api.all(f"/v1/betaGroups/{group_id}/builds?limit=200")}
+    details = {b["id"]: api.request("GET", f"/v1/builds/{b['id']}/buildBetaDetail")["data"] for b in builds}
     detail = details[bid]
     state = detail["attributes"]["externalBuildState"]
     emit(f"Latest processed build {latest['attributes']['version']}: {state}.")
@@ -89,7 +94,8 @@ def main():
         messages.append(message)
     sync(AppleAPI(), os.environ["APP_STORE_ID"], os.environ["IOS_TESTFLIGHT_GROUP_ID"],
          {e.strip().lower() for e in os.environ.get("IOS_TESTFLIGHT_TESTER_EMAILS", "").split(",") if e.strip()},
-         emit=emit, apply=not args.dry_run)
+         emit=emit, apply=not args.dry_run,
+         public_review_version=os.environ.get("IOS_TESTFLIGHT_PUBLIC_REVIEW_VERSION", "").strip())
     if os.environ.get("GITHUB_STEP_SUMMARY"):
         with Path(os.environ["GITHUB_STEP_SUMMARY"]).open("a", encoding="utf-8") as output:
             output.write("\n".join(messages) + "\n")

@@ -20,6 +20,8 @@ class FakeApple:
             return {}
         if path == "/v1/apps/app":
             return {"data": {"attributes": {"bundleId": "com.corsairlabs.gardenNinja"}}}
+        if path.endswith("/preReleaseVersion"):
+            return {"data": {"attributes": {"version": "1.3.0"}}}
         bid = path.split("/")[3]
         return {"data": {"id": bid, "attributes": {
             "externalBuildState": self.states[bid], "autoNotifyEnabled": True}}}
@@ -71,6 +73,11 @@ class TestFlightSyncTests(unittest.TestCase):
     def test_dry_run_has_no_external_mutations(self):
         api = FakeApple({"3": "READY_FOR_BETA_SUBMISSION"}, attached=set())
         self.run_sync(api, apply=False)
+        self.assertEqual(api.mutations, [])
+
+    def test_public_review_version_is_not_distributed_to_external_testers(self):
+        api = FakeApple({"9": "IN_BETA_TESTING", "10": "READY_FOR_BETA_SUBMISSION"}, attached={"9"})
+        self.run_sync(api, public_review_version="1.3.0")
         self.assertEqual(api.mutations, [])
 
     def test_wrong_external_group_fails_before_any_changes(self):

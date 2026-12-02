@@ -51,6 +51,8 @@ jobs:
     runs-on: xcode-27
     timeout-minutes: 45
     environment: ios-testflight
+    outputs:
+      version: ${{ steps.apple_build.outputs.version }}
     env:
       APP_STORE_ID: ${{ vars.APP_STORE_ID }}
       APPLE_TEAM_ID: ${{ vars.APPLE_TEAM_ID }}
@@ -95,7 +97,9 @@ jobs:
 
       - name: Select next Apple build number
         id: apple_build
-        run: bundle exec fastlane ios next_build_number
+        run: |
+          bundle exec fastlane ios next_build_number
+          echo "version=$IOS_VERSION" >> "$GITHUB_OUTPUT"
 
       - uses: actions/setup-python@v7
         with:
@@ -203,7 +207,8 @@ jobs:
   sync-testflight:
     name: Update external TestFlight testing
     needs: upload-testflight
-    if: github.ref == 'refs/heads/main' && (needs.upload-testflight.result == 'success')
+    if: github.ref == 'refs/heads/main' && needs.upload-testflight.result == 'success' &&
+      needs.upload-testflight.outputs.version != vars.IOS_TESTFLIGHT_PUBLIC_REVIEW_VERSION
     uses: ./.github/workflows/testflight-distribution.yml
     secrets:
       APP_STORE_CONNECT_PRIVATE_KEY: ${{ secrets.APP_STORE_CONNECT_PRIVATE_KEY }}
