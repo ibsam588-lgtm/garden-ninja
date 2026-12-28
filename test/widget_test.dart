@@ -192,6 +192,32 @@ void main() {
     );
   });
 
+  testWidgets('an unavailable Play check does not lock a direct install', (
+    tester,
+  ) async {
+    const channel = MethodChannel('de.ffuf.in_app_update/methods');
+    final messenger =
+        TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+    debugDefaultTargetPlatformOverride = TargetPlatform.android;
+    debugForcePlayUpdateChecks = true;
+    var checks = 0;
+    messenger.setMockMethodCallHandler(channel, (call) async {
+      checks++;
+      throw PlatformException(code: 'TASK_FAILURE', message: 'App not owned');
+    });
+    try {
+      await pumpGardenNinja(tester);
+      await tester.pump(const Duration(milliseconds: 200));
+      expect(checks, 1);
+      expect(find.text('Update Required'), findsNothing);
+      expect(find.byKey(const ValueKey('home-wild-path')), findsOneWidget);
+    } finally {
+      debugForcePlayUpdateChecks = false;
+      debugDefaultTargetPlatformOverride = null;
+      messenger.setMockMethodCallHandler(channel, null);
+    }
+  });
+
   testWidgets('forced Play update blocks app after cancelled update', (
     tester,
   ) async {
@@ -248,6 +274,12 @@ void main() {
       await tester.pump(const Duration(milliseconds: 200));
 
       expect(immediateUpdateCalls, 2);
+      expect(find.text('Update Required'), findsOneWidget);
+      messenger.setMockMethodCallHandler(channel, (call) async {
+        throw PlatformException(code: 'TASK_FAILURE', message: 'Offline');
+      });
+      await tester.tap(find.text('UPDATE NOW'));
+      await tester.pump(const Duration(milliseconds: 200));
       expect(find.text('Update Required'), findsOneWidget);
     } finally {
       debugForcePlayUpdateChecks = false;

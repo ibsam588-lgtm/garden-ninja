@@ -2599,6 +2599,10 @@ class _GardenNinjaScreenState extends State<GardenNinjaScreen>
       _clearForcedUpdateForNonPlayBuild();
       return;
     }
+    // On direct installs and offline launches Play can fail before reporting
+    // any newer version. Retry on resume. Once an update has been confirmed,
+    // a failed install or a failed recheck must keep the existing block.
+    if (_forceUpdateState == ForceUpdateState.idle) return;
     setState(() {
       _forceUpdateState = ForceUpdateState.blocked;
       _forceUpdateMessage = reason == null || reason.trim().isEmpty
