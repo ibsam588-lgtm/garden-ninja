@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'">
+<title>Garden Ninja · Wild Path</title>
+<link rel="stylesheet" href="wild.css">
+</head><body>
+<div id="gn-wild-path">
+ <section class="expedition" aria-label="Garden Ninja campaign">
+  <div class="arena">
+   <canvas class="stage" width="864" height="1380" aria-label="Garden Ninja"></canvas>
+   <div class="idle">
+    <img class="brand" alt="Garden Ninja">
+    <button type="button" class="sound circle" aria-label="Sound effects" aria-pressed="true">
+     <svg viewBox="0 0 24 24"><path d="M3 9h4l6-5v16l-6-5H3Z" fill="currentColor" stroke="none"/><path class="waves" d="M16 8q4 4 0 8M19 5q7 7 0 14"/><path class="muted" d="m16 10 5 5m0-5-5 5"/></svg>
+    </button>
+    <button type="button" class="help circle" aria-label="How to play">?</button>
+    <div class="caption"><div class="tag"></div><h2></h2></div>
+   </div>
+   <div class="live" hidden>
+    <div class="meter"><strong class="clock"></strong><span class="lives"></span></div>
+    <div class="data"><strong class="running"></strong><span class="score"></span></div>
+    <button type="button" class="pause circle" aria-label="Pause"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h2v14H7zM15 5h2v14h-2z"/></svg></button>
+   </div>
+   <div class="foot">
+    <div class="prompt" aria-live="polite"></div>
+    <div class="bar">
+     <button type="button" class="tour" aria-label="Play a tour of all ten challenge types"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="15" height="14" rx="3"/><path d="m17 10 5-4v12l-5-4Z"/></svg><span>Tour</span></button>
+     <button type="button" class="levels"><svg viewBox="0 0 24 24"><path d="M3 5l6-2 6 2 6-2v16l-6 2-6-2-6 2zM9 3v16m6-14v16"/></svg>Levels</button>
+     <button type="button" class="gold action"></button>
+     <button type="button" class="forward">Next <svg viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+    </div>
+   </div>
+   <div class="cover" hidden>
+    <div class="paper" role="dialog" aria-labelledby="wild-end">
+     <div class="small"></div><h2 id="wild-end"></h2>
+     <div class="stars"></div><p class="message"></p>
+     <button type="button" class="gold resume"></button>
+     <div class="options"><button type="button" class="replay"></button><button type="button" class="switch">Levels</button></div>
+    </div>
+   </div>
+  </div>
+  <nav class="book" aria-label="Choose any of the 100 levels">
+   <header>
+    <div><div class="chapterTag"></div><h2 class="chapterName"></h2></div>
+    <button type="button" class="garden" aria-label="View your garden"><canvas width="98" height="82"></canvas><span></span></button>
+   </header>
+   <div class="picks"></div>
+   <div class="pages">
+    <button type="button" class="previous" aria-label="Previous five levels"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div class="page" aria-live="polite"></div>
+    <button type="button" class="more" aria-label="Next five levels"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+   </div>
+   <button type="button" class="closebook">Back to game</button>
+  </nav>
+ </section>
+</div>
+<script src="wild-ink.js"></script>
+<script src="koi-fish.js"></script>
+<script src="dash-weather.js"></script>
+<script src="briar-arm.js"></script>
+<script src="wild-boss.js"></script>
+<script src="wild-others.js"></script>
+<script src="sprint.js"></script>
+<script src="ricochet.js"></script>
+<script src="sluice.js"></script>
+<script src="koiride.js"></script>
+<script src="echo.js"></script>
+<script src="weedstorm.js"></script>
+<script src="skywyrm.js"></script>
+<script src="game.js"></script>
+</body></html>
