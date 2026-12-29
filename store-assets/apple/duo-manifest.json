@@ -1,7 +1,7 @@
 {
   "locale": "en-US",
-  "capture": "Local Flutter renderer using shipped widgets and assets",
-  "preview_source": "Existing native iOS gameplay recording, copied without resampling",
+  "capture": "Wild Path device recordings and Flutter captures of Slicer and Terrace Garden",
+  "preview_source": "Shared gameplay canvas, Wild Path tour and Dragon Crown with Slicer and Terrace Garden gameplay",
   "groups": [
     {
       "display": "DUO_OUTER",
@@ -10,10 +10,13 @@
         2034
       ],
       "screenshots": [
-        "screenshots/en-US/DUO_OUTER/01-home.jpg",
-        "screenshots/en-US/DUO_OUTER/02-garden.jpg",
-        "screenshots/en-US/DUO_OUTER/03-harvest.jpg",
-        "screenshots/en-US/DUO_OUTER/04-arcade.jpg"
+        "screenshots/en-US/DUO_OUTER/01-thornjaw.jpg",
+        "screenshots/en-US/DUO_OUTER/02-golden-koi.jpg",
+        "screenshots/en-US/DUO_OUTER/03-dragon-crown.jpg",
+        "screenshots/en-US/DUO_OUTER/04-slicer.jpg",
+        "screenshots/en-US/DUO_OUTER/05-night-watch.jpg",
+        "screenshots/en-US/DUO_OUTER/06-terrace.jpg",
+        "screenshots/en-US/DUO_OUTER/07-bamboo-dash.jpg"
       ],
       "preview": "previews/en-US/duo_outer-gameplay.mp4",
       "preview_dimensions": [
@@ -28,10 +31,13 @@
         2853
       ],
       "screenshots": [
-        "screenshots/en-US/DUO_INNER/01-home.jpg",
-        "screenshots/en-US/DUO_INNER/02-garden.jpg",
-        "screenshots/en-US/DUO_INNER/03-harvest.jpg",
-        "screenshots/en-US/DUO_INNER/04-arcade.jpg"
+        "screenshots/en-US/DUO_INNER/01-thornjaw.jpg",
+        "screenshots/en-US/DUO_INNER/02-golden-koi.jpg",
+        "screenshots/en-US/DUO_INNER/03-dragon-crown.jpg",
+        "screenshots/en-US/DUO_INNER/04-slicer.jpg",
+        "screenshots/en-US/DUO_INNER/05-night-watch.jpg",
+        "screenshots/en-US/DUO_INNER/06-terrace.jpg",
+        "screenshots/en-US/DUO_INNER/07-bamboo-dash.jpg"
       ],
       "preview": "previews/en-US/duo_inner-gameplay.mp4",
       "preview_dimensions": [

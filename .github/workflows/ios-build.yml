@@ -58,6 +58,9 @@ jobs:
       - name: Validate release routing and store tooling
         run: python -m unittest discover -s tooling/tests -p 'test_*.py' -v
 
+      - name: Exercise Wild Path levels and reward events
+        run: node --test tooling/wild_path_test.cjs
+
       - name: Validate Apple configuration
         run: |
           plutil -lint ios/Runner/Info.plist ios/Flutter/AppFrameworkInfo.plist ios/Runner/PrivacyInfo.xcprivacy
@@ -65,7 +68,21 @@ jobs:
           ruby -c fastlane/Fastfile
 
       - name: Build unsigned iPhone and iPad release
-        run: flutter build ios --release --no-codesign
+        env:
+          APP_STORE_ID: ${{ vars.APP_STORE_ID }}
+          LEVELPLAY_IOS_APP_KEY: ${{ vars.LEVELPLAY_IOS_APP_KEY }}
+          LEVELPLAY_IOS_BANNER_AD_UNIT_ID: ${{ vars.LEVELPLAY_IOS_BANNER_AD_UNIT_ID }}
+          LEVELPLAY_IOS_INTERSTITIAL_AD_UNIT_ID: ${{ vars.LEVELPLAY_IOS_INTERSTITIAL_AD_UNIT_ID }}
+          LEVELPLAY_IOS_REWARDED_AD_UNIT_ID: ${{ vars.LEVELPLAY_IOS_REWARDED_AD_UNIT_ID }}
+          LEVELPLAY_CHILD_DIRECTED: ${{ vars.LEVELPLAY_CHILD_DIRECTED }}
+        run: |
+          flutter build ios --release --no-codesign \
+            --dart-define="APP_STORE_ID=$APP_STORE_ID" \
+            --dart-define="LEVELPLAY_IOS_APP_KEY=$LEVELPLAY_IOS_APP_KEY" \
+            --dart-define="LEVELPLAY_IOS_BANNER_AD_UNIT_ID=$LEVELPLAY_IOS_BANNER_AD_UNIT_ID" \
+            --dart-define="LEVELPLAY_IOS_INTERSTITIAL_AD_UNIT_ID=$LEVELPLAY_IOS_INTERSTITIAL_AD_UNIT_ID" \
+            --dart-define="LEVELPLAY_IOS_REWARDED_AD_UNIT_ID=$LEVELPLAY_IOS_REWARDED_AD_UNIT_ID" \
+            --dart-define="LEVELPLAY_CHILD_DIRECTED=${LEVELPLAY_CHILD_DIRECTED:-false}"
 
       - name: Verify unsigned device bundle and privacy manifests
         run: python3 tooling/verify_ios_bundle.py build/ios/iphoneos/Runner.app --version "$(awk '/^version:/ { sub(/\+.*/, "", $2); print $2 }' pubspec.yaml)"

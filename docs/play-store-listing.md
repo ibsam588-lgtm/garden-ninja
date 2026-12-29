@@ -17,9 +17,9 @@ Use these values in Google Play Console. Replace all `TODO` items before submitt
 
 ## Store Listing
 
-Garden Ninja 1.3.0 features 60 timed irrigation puzzles in Terrace Garden and 60-second Planter Rescue rounds. The English short and full descriptions and translated editions are maintained alongside their screenshots in [Play listing metadata](../fastlane/metadata/android/).
+The [Wild Path trailer](https://www.youtube.com/watch?v=fB9k82uuL9A) shows all ten challenges across 100 levels, 60-second rescues, ninja selection and the timed Terrace Garden puzzles. Use this media with version 1.4.0. Keep the [1.3.0 trailer](https://www.youtube.com/watch?v=fHBrNpBbFAA) with the previous version.
 
-The 1.3.0 promo shows players routing water to two flower beds, exploring the 60-level picker, and retrying after the clock runs out. It also shows Planter Rescue, the Rain Barrel, and ninja and gear selection in live Android gameplay. [Watch the Corsair Labs trailer](https://www.youtube.com/watch?v=fHBrNpBbFAA).
+The [Play listing metadata](../fastlane/metadata/android/) contains the localized galleries and shared feature graphic. See the [media notes](../store-assets/wild-path/README.md) for capture sources and display sizes.
 
 ## Required Graphic Assets
 
@@ -28,7 +28,7 @@ The 1.3.0 promo shows players routing water to two flower beds, exploring the 60
 - Phone screenshots: at least 2 gameplay/listing screenshots
 - Tablet screenshots: recommended if tablet support stays enabled
 
-Use screenshots that show the approved home screen, active swipe gameplay, level complete/results, and upgrades/rewards.
+Lead with Thornjaw, Golden Current and Dragon Crown, then show Slicer, Night Watch, Terrace Garden and Bamboo Dash.
 
 ## App Content Forms
 

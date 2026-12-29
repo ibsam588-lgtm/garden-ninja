@@ -123,13 +123,14 @@ Standard display types can also use the local `tooling/upload_apple_media.py`
 uploader. Do not guess undocumented Duo API enum values. Recheck Apple's
 processing status after uploading; a local file alone is not a completed upload.
 
-The published Google Play video is
-[the Corsair Labs trailer](https://www.youtube.com/watch?v=fLmL-XDmO8c).
-Apple accepts uploaded 15–30 second App Preview files, not a YouTube URL in
-that slot. The Apple Marketing URL points to
-[Garden Ninja’s developer page](https://corsairlabs.com/garden-ninja), which embeds
-that same trailer. Keeping the developer domain also preserves discovery of the
-root app-ads.txt seller file.
+The [Corsair Labs Wild Path trailer](https://www.youtube.com/watch?v=fB9k82uuL9A)
+goes with version 1.4.0. Apple preview slots take 15–30 second video files.
+The [Wild Path media notes](../store-assets/wild-path/README.md) describe the
+shared gameplay captures, display groups and version assignment.
+The Apple Marketing URL points to [Garden Ninja’s developer page](https://corsairlabs.com/garden-ninja).
+Keeping the developer domain also preserves discovery of the root app-ads.txt seller file.
+
+### Earlier capture workflow
 Native iOS recordings use the same harvest/arcade gameplay theme.
 On a local Mac, record with the existing integration-test scenario, then run `tooling/encode_apple_previews.py` with
 `--iphone` and `--ipad` paths. It removes the recorder's opening warm-up and

@@ -30,6 +30,8 @@ import 'package:garden_ninja/src/slicer/planter_rescue_paint.dart';
 import 'package:garden_ninja/src/slicer/slicer_effects.dart';
 import 'package:garden_ninja/src/slicer/slicer_plant_art.dart';
 import 'package:garden_ninja/src/updates/ios_store_update.dart';
+import 'package:garden_ninja/src/wild_path/progress.dart';
+import 'package:garden_ninja/src/wild_path/screen.dart';
 import 'package:in_app_update/in_app_update.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -973,7 +975,15 @@ class _GardenNinjaScreenState extends State<GardenNinjaScreen>
 
   String get _currentAvatar => _avatarAssets[_selectedAvatar];
 
-  MusicTrack get _currentMusicTrack => _musicTracks[_selectedMusicTrack];
+  bool _wildPathOpen = false;
+  WildPathProgress _wildPath = WildPathProgress.fromJson(null);
+  MusicTrack get _currentMusicTrack => _wildPathOpen
+      ? const MusicTrack(
+          title: 'Wild Path',
+          mood: 'Adventure',
+          asset: 'audio/music/wild_path.ogg',
+        )
+      : _musicTracks[_selectedMusicTrack];
 
   bool get _supportsPlayInAppUpdates =>
       !kIsWeb &&
@@ -1080,6 +1090,7 @@ class _GardenNinjaScreenState extends State<GardenNinjaScreen>
   }
 
   void _applyGardenSave(Map<String, dynamic> data) {
+    _wildPath = WildPathProgress.fromJson(data['wildPath']);
     _seeds = (data['seeds'] as num?)?.toInt() ?? _seeds;
     _harvestProgress = HarvestProgress.fromJson(
       data['harvestMastery'],
@@ -1262,6 +1273,7 @@ class _GardenNinjaScreenState extends State<GardenNinjaScreen>
     return {
       'version': _gardenSaveVersion,
       'seeds': _seeds,
+      'wildPath': _wildPath.toJson(),
       'harvestMastery': _harvestProgress.toJson(),
       'waterCharges': _waterCharges,
       'sunDrops': _sunDrops,
@@ -2395,7 +2407,10 @@ class _GardenNinjaScreenState extends State<GardenNinjaScreen>
         unawaited(_purchases.refresh());
         unawaited(_gameCenter.flush());
         unawaited(AdService.initialize());
-        if (_musicEnabled && _phase != GamePhase.paused) {
+        if (_musicEnabled &&
+            _phase != GamePhase.paused &&
+            !_interstitialAdShowing &&
+            !_rewardedAdShowing) {
           unawaited(_musicPlayer.resume());
         }
         unawaited(_checkRequiredStoreUpdate());
@@ -2584,6 +2599,10 @@ class _GardenNinjaScreenState extends State<GardenNinjaScreen>
       _clearForcedUpdateForNonPlayBuild();
       return;
     }
+    // On direct installs and offline launches Play can fail before reporting
+    // any newer version. Retry on resume. Once an update has been confirmed,
+    // a failed install or a failed recheck must keep the existing block.
+    if (_forceUpdateState == ForceUpdateState.idle) return;
     setState(() {
       _forceUpdateState = ForceUpdateState.blocked;
       _forceUpdateMessage = reason == null || reason.trim().isEmpty
@@ -2765,8 +2784,8 @@ class _GardenNinjaScreenState extends State<GardenNinjaScreen>
     // A required store update must freeze an in-progress arcade round too.
     if (_forceUpdateVisible) return;
 
-    // Terrace Garden owns its countdown and animation lifecycle.
-    if (_phase == GamePhase.garden) return;
+    // Both independent games own their countdown and animation lifecycle.
+    if (_phase == GamePhase.garden || _wildPathOpen) return;
 
     if (_phase == GamePhase.playing) {
       setState(() {
@@ -4053,6 +4072,8 @@ class _GardenNinjaScreenState extends State<GardenNinjaScreen>
                       : 'Video reward: +$points points';
                   _gardenMessageLife = 2.2;
                 });
+                _queueGardenSave();
+                _adBreakPolicy.recordAdExperience();
                 _showAdRewardNotice(_gardenMessage);
                 _playSfx(_sfxComboSpark, volume: 0.64);
               },
@@ -6158,8 +6179,84 @@ class _GardenNinjaScreenState extends State<GardenNinjaScreen>
     }
   }
 
+  Future<void> _openWildPath() async {
+    await _gardenSaveRead;
+    if (!mounted ||
+        _forceUpdateVisible ||
+        _wildPathOpen ||
+        _phase != GamePhase.home) {
+      return;
+    }
+    setState(() {
+      _wildPath = WildPathProgress.fromJson(_wildPath.toJson());
+      _wildPathOpen = true;
+    });
+    unawaited(_playSelectedMusic());
+  }
+
+  void _finishWildPath(int points) {
+    setState(() {
+      _seeds += points;
+      _rewardedAdClaimedForRun = false;
+    });
+    _adBreakPolicy.recordRunCompleted();
+    _queueGardenSave();
+  }
+
+  Future<bool> _wildPathBreak() async {
+    if (!mounted ||
+        !_wildPathOpen ||
+        _forceUpdateVisible ||
+        !_adBreakPolicy.isInterstitialDue ||
+        _purchases.automaticAdsSuppressed ||
+        WidgetsBinding.instance.lifecycleState != AppLifecycleState.resumed) {
+      return false;
+    }
+    final shown = await _showInterstitialBreak(
+      placementName: 'after_wild_path',
+    );
+    if (shown) _adBreakPolicy.recordAdExperience();
+    return shown;
+  }
+
   @override
   Widget build(BuildContext context) {
+    if (_wildPathOpen) {
+      return Stack(
+        fit: StackFit.expand,
+        children: [
+          WildPathScreen(
+            progress: _wildPath,
+            suspended:
+                _forceUpdateVisible ||
+                _interstitialAdShowing ||
+                _rewardedAdShowing ||
+                _rewardedAdLoading,
+            onExit: () {
+              setState(() => _wildPathOpen = false);
+              unawaited(_playSelectedMusic());
+            },
+            music: _musicEnabled,
+            onMusic: _toggleMusic,
+            effects: _sfxEnabled,
+            onEffects: _toggleSfx,
+            onSelect: _queueGardenSave,
+            onFinish: _finishWildPath,
+            onBreak: _wildPathBreak,
+            onPurchase:
+                _purchases.supported &&
+                    AdService.canOfferAdRemoval &&
+                    !_purchases.ownsRemoveAds
+                ? _openPurchases
+                : null,
+            onBonus: AdService.hasRewardedAds && !_rewardedAdClaimedForRun
+                ? () => _watchRewardedAd(RewardedAdPlacement.levelComplete)
+                : null,
+          ),
+          if (_forceUpdateVisible) _buildForcedUpdateLayer(),
+        ],
+      );
+    }
     if (_phase == GamePhase.garden) {
       final suspended =
           _forceUpdateVisible || _interstitialAdShowing || _rewardedAdShowing;
@@ -7172,38 +7269,47 @@ class _GardenNinjaScreenState extends State<GardenNinjaScreen>
           left: 16,
           right: 16,
           top: 284,
-          child: FittedBox(
-            fit: BoxFit.scaleDown,
-            child: SizedBox(
-              width: 342,
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  _AnimatedHomeFeature(
-                    icon: Icons.shield_rounded,
-                    label: 'Protect',
-                    detail: 'plants',
-                    phase: t,
-                    delay: 0,
+          child:
+              !kIsWeb &&
+                  (defaultTargetPlatform == TargetPlatform.android ||
+                      defaultTargetPlatform == TargetPlatform.iOS)
+              ? WildPathButton(
+                  key: const ValueKey('home-wild-path'),
+                  progress: _wildPath,
+                  onPressed: _openWildPath,
+                )
+              : FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: SizedBox(
+                    width: 342,
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        _AnimatedHomeFeature(
+                          icon: Icons.shield_rounded,
+                          label: 'Protect',
+                          detail: 'plants',
+                          phase: t,
+                          delay: 0,
+                        ),
+                        _AnimatedHomeFeature(
+                          icon: Icons.cut_rounded,
+                          label: 'Slash',
+                          detail: 'weeds',
+                          phase: t,
+                          delay: 0.6,
+                        ),
+                        _AnimatedHomeFeature(
+                          icon: Icons.auto_awesome_rounded,
+                          label: 'Power',
+                          detail: 'ups',
+                          phase: t,
+                          delay: 1.2,
+                        ),
+                      ],
+                    ),
                   ),
-                  _AnimatedHomeFeature(
-                    icon: Icons.cut_rounded,
-                    label: 'Slash',
-                    detail: 'weeds',
-                    phase: t,
-                    delay: 0.6,
-                  ),
-                  _AnimatedHomeFeature(
-                    icon: Icons.auto_awesome_rounded,
-                    label: 'Power',
-                    detail: 'ups',
-                    phase: t,
-                    delay: 1.2,
-                  ),
-                ],
-              ),
-            ),
-          ),
+                ),
         ),
         Positioned(
           left: 64,
