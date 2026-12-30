@@ -24,9 +24,12 @@ const launch = new Function('window', 'document', 'Image', 'matchMedia', 'getCom
     };
   `);
 
-function browser({native = false, profile} = {}) {
+function browser({native = false, hub = false, profile} = {}) {
   let raf, time = 100;
-  const frames = cb => { raf = cb; };
+  const frames = cb => {
+    assert.equal(raf, undefined, 'Only one game loop should be scheduled');
+    raf = cb;
+  };
   const context = new Proxy({
     createRadialGradient() { return context; },
     createLinearGradient() { return context; },
@@ -83,12 +86,21 @@ function browser({native = false, profile} = {}) {
   if (native) {
     assert.deepEqual(events, [{type: 'ready'}]);
     window.gardenHost.init(profile ?? {
-      level: 0, stars: Array(100).fill(0), best: Array(100).fill(0), sound: true
+      level: 0, stars: Array(100).fill(0), best: Array(100).fill(0), sound: true, hub
     });
     assert.equal(events.at(-1).type, 'loaded');
   }
   assert.equal(game.state.loading, false);
-  return Object.assign(game, {events, document, host: window.gardenHost, tick(ms) { raf(time += ms); }});
+  return Object.assign(game, {
+    events, document, host: window.gardenHost,
+    framePending: () => !!raf,
+    tick(ms) {
+      const callback = raf;
+      raf = undefined;
+      time += ms;
+      callback?.(time);
+    }
+  });
 }
 
 function play(game, rates, player = false) {
@@ -205,6 +217,102 @@ test('tour shows every discipline and does not advance progress', () => {
   assert.equal(game.count(), 0);
   assert.equal(game.events.filter(e => e.type === 'demo').length, 10);
   assert.ok(!game.events.some(e => ['start', 'result', 'break'].includes(e.type)));
+});
+
+test('Home and Levels park one scored run and resume it with no time or lives lost', () => {
+  const game = browser({native: true, hub: true}), {events, host, ui} = game;
+  const before = events.length;
+  host.enter('play', 2); // Bamboo Spring is a timed puzzle.
+  assert.deepEqual(events.slice(before), [
+    {type: 'select', level: 2},
+    {type: 'start', run: 1, level: 2}
+  ]);
+  game.hit({x: 30, y: 75});
+  const mission = game.state.mission;
+  game.tick(20);
+  for (const tab of ['home', 'levels']) {
+    game.tick(100);
+    const {elapsed, remaining} = game.state;
+    assert.ok(elapsed > 0 && remaining < 60);
+    const offset = events.length;
+    if (tab === 'home') host.home();
+    else ui.levels.onclick();
+    host.home(); // A second return request should be ignored while parked.
+    assert.deepEqual(events.slice(offset), [{type: 'hub', tab, resume: true}]);
+    assert.equal(game.state.panel, 'pause');
+    game.tick(20);
+    assert.equal(game.framePending(), false);
+    game.tick(120000);
+    game.step(1 / 60);
+    host.enter('resume', 2);
+    assert.equal(game.framePending(), true);
+    game.tick(20);
+    assert.equal(game.state.panel, '');
+    assert.equal(game.state.mission, mission);
+    assert.equal(game.state.hearts, 2);
+    assert.equal(game.state.elapsed, elapsed);
+    assert.equal(game.state.remaining, remaining);
+    game.tick(20);
+    assert.ok(game.state.elapsed > elapsed);
+  }
+  play(game, [60], true);
+  assert.deepEqual(events.filter(e => ['start', 'result', 'break'].includes(e.type)), [
+    {type: 'start', run: 1, level: 2},
+    {type: 'result', run: 1, level: 2, stars: 2, tenths: game.state.profile.best[2]},
+    {type: 'break', run: 1}
+  ]);
+  ui.switch.onclick();
+  assert.deepEqual(events.at(-1), {type: 'hub', tab: 'levels', resume: false});
+  host.enter('play', 99);
+  assert.deepEqual(events.at(-1), {type: 'start', run: 2, level: 99});
+  assert.equal(game.state.remaining, 43);
+  play(game, [60], true);
+  ui.resume.onclick();
+  assert.deepEqual(events.at(-1), {type:'hub', tab:'garden', resume:false});
+  assert.ok(game.state.profile.stars[99] > 0);
+});
+
+test('native demo and tour never score or offer to resume a spectator run', () => {
+  const game = browser({native: true, hub: true}), {events, host} = game;
+  const saved = structuredClone(game.state.profile);
+  const offset = events.length;
+  host.enter('demo', 99);
+  assert.equal(game.state.level, 99);
+  assert.equal(game.state.watching, true);
+  play(game, [60]);
+  host.home();
+  assert.deepEqual(events.at(-1), {type: 'hub', tab: 'home', resume: false});
+  host.enter('tour', 99);
+  assert.equal(game.state.level, 0);
+  for (let i = 0; i < 60 * 65 && !game.state.panel; i++) game.step(1 / 60);
+  assert.equal(game.state.panel, 'recap');
+  assert.equal(events.filter(e => e.type === 'demo').length, 11);
+  assert.ok(events.slice(offset).every(e => ['demo', 'hub'].includes(e.type)));
+  assert.deepEqual(game.state.profile, saved);
+  host.enter('demo', 2);
+  game.ui.levels.onclick();
+  assert.deepEqual(events.at(-1), {type: 'hub', tab: 'levels', resume: false});
+  host.enter('play', 2);
+  assert.deepEqual(events.at(-1), {type: 'start', run: 1, level: 2});
+});
+
+test('standalone and legacy clients keep the built-in level book and Play controls', () => {
+  for (const native of [false, true]) {
+    const game = browser({native}), {host, ui, events} = game;
+    host.home();
+    host.enter('play', 99);
+    assert.equal(game.state.level, 0);
+    assert.equal(game.state.mode, 'ready');
+    ui.levels.onclick();
+    ui.more.onclick();
+    ui.picks.children[1].onclick();
+    assert.equal(game.state.level, 6);
+    ui.action.onclick();
+    game.tick(20);
+    game.tick(20);
+    assert.ok(game.state.elapsed > 0);
+    assert.ok(!events.some(e => e.type === 'hub'));
+  }
 });
 
 test('touch starts a run, backgrounding pauses, losing offers a clean retry', () => {

@@ -1,15 +1,24 @@
 # Garden Ninja: Wild Path
 
-Garden Ninja is a portrait game for Android and iOS. Version `1.4.0+100052`
-opens directly on the player's selected Wild Path level. The campaign has
-100 timed levels across ten chapters.
+Garden Ninja is a portrait game for Android and iOS. Wild Path has 100 timed
+levels across ten chapters.
 
 ## Play
 
-Tap **Play** to start, **Demo** to watch the selected level, or **Tour** to
-see all ten challenges. **Levels** lets you jump to any level and see the
-flowers you've grown. Each first win grows one flower. Finish with all
-three hearts for three stars, or replay to improve your best time.
+- **Home** starts the next unfinished level. Tap **Demo** to watch it or
+  **Tour** to see all ten challenges. Returning Home during play pauses
+  the round. **Resume** keeps your time and hearts while the app stays open.
+- **Levels** lets you swipe between chapters, jump to any challenge, check
+  your best time and replay for more stars.
+- **Garden** grows one flower for each level you clear. Keep all three
+  hearts to turn the flower gold. After all 100 bloom, Home suggests levels
+  where you can still improve your star rating.
+- **Store** lets you equip a Leaf Shield for one energy or, when out of
+  energy, 100 points. Each new star earns 10 points. Eligible players can
+  buy or restore Remove Ads. Optional rewarded videos remain available.
+
+LevelPlay banners appear below navigation on Home and Levels for eligible
+players. Gameplay, Garden, Store and dialogs stay clear of banners.
 
 | Challenge | How to play |
 | --- | --- |

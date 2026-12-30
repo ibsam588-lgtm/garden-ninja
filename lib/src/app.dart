@@ -563,6 +563,19 @@ class _GardenNinjaScreenState extends State<GardenNinjaScreen>
     });
   }
 
+  void _equipShield() {
+    if (!_loaded || _shield || (_energy < 1 && _points < 100)) return;
+    setState(() {
+      if (_energy > 0) {
+        _energy--;
+      } else {
+        _points -= 100;
+      }
+      _shield = true;
+    });
+    _save();
+  }
+
   Future<void> _openPurchases() async {
     if (!_canShowStore || _advertising || _forceUpdateVisible) return;
     unawaited(_purchases.refresh());
@@ -657,16 +670,7 @@ class _GardenNinjaScreenState extends State<GardenNinjaScreen>
                 ),
                 enabled: !_shield && (_energy > 0 || _points >= 100),
                 onTap: () {
-                  if (_shield || (_energy < 1 && _points < 100)) return;
-                  setState(() {
-                    if (_energy > 0) {
-                      _energy--;
-                    } else {
-                      _points -= 100;
-                    }
-                    _shield = true;
-                  });
-                  _save();
+                  _equipShield();
                   Navigator.pop(ctx);
                 },
               ),
@@ -732,8 +736,6 @@ class _GardenNinjaScreenState extends State<GardenNinjaScreen>
                   unawaited(_reportAd());
                 },
               ),
-              if (AdService.hasBannerAds)
-                const GardenNinjaBannerAd(placementName: 'home_bottom_banner'),
             ],
           ),
         ),
@@ -790,6 +792,10 @@ class _GardenNinjaScreenState extends State<GardenNinjaScreen>
       if (_loaded)
         WildPathScreen(
           progress: _progress,
+          points: _points,
+          energy: _energy,
+          purchases: _canShowStore ? _purchases : null,
+          onEquip: _equipShield,
           suspended: _forceUpdateVisible || _advertising,
           music: _musicEnabled,
           effects: _effectsEnabled,

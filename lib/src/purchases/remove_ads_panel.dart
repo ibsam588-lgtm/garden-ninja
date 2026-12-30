@@ -9,7 +9,12 @@ class RemoveAdsPanel extends StatelessWidget {
   Widget build(BuildContext context) => ListenableBuilder(
     listenable: purchases,
     builder: (context, _) => Card(
-      color: const Color(0xFF173A36),
+      color: const Color(0xFF103D34),
+      margin: EdgeInsets.zero,
+      shape: RoundedRectangleBorder(
+        side: const BorderSide(color: Color(0xFF527A64)),
+        borderRadius: BorderRadius.circular(24),
+      ),
       child: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(
@@ -27,8 +32,8 @@ class RemoveAdsPanel extends StatelessWidget {
                 Expanded(
                   child: Text(
                     purchases.ownsRemoveAds
-                        ? 'Your garden is ad-free'
-                        : 'A calmer garden',
+                        ? 'Automatic ads removed'
+                        : 'Remove Ads',
                     style: const TextStyle(
                       fontSize: 21,
                       fontWeight: FontWeight.w900,
@@ -39,14 +44,25 @@ class RemoveAdsPanel extends StatelessWidget {
               ],
             ),
             const SizedBox(height: 10),
-            const Text(
-              'Remove banners and automatic ad breaks with one purchase. Optional rewarded videos stay available.',
-              style: TextStyle(color: Color(0xFFF1F3DB), height: 1.35),
+            Text(
+              purchases.ownsRemoveAds
+                  ? 'You can still choose to watch rewarded videos.'
+                  : 'Turn off banners and automatic ad breaks. Keep optional videos for rewards.',
+              style: const TextStyle(color: Color(0xFFF1F3DB), height: 1.35),
             ),
             const SizedBox(height: 12),
             if (!purchases.ownsRemoveAds)
               FilledButton.icon(
                 key: const ValueKey('buy-remove-ads'),
+                style: FilledButton.styleFrom(
+                  minimumSize: const Size(0, 50),
+                  backgroundColor: const Color(0xffffd271),
+                  foregroundColor: const Color(0xff062925),
+                  textStyle: Theme.of(context).textTheme.labelLarge?.copyWith(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
                 onPressed: purchases.canBuy ? purchases.buy : null,
                 icon: purchases.busy || purchases.checking
                     ? const SizedBox.square(
@@ -89,7 +105,7 @@ class RemoveAdsPanel extends StatelessWidget {
             const SizedBox(height: 6),
             const Text(
               'One-time purchase. Restores with the same store account.',
-              style: TextStyle(fontSize: 12, color: Color(0xFF596A4B)),
+              style: TextStyle(fontSize: 12, color: Color(0xFFB2CDC2)),
             ),
           ],
         ),

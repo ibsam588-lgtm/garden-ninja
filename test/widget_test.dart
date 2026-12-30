@@ -116,10 +116,79 @@ void main() {
       tester.widget<WildPathScreen>(find.byType(WildPathScreen)).progress.level,
       0,
     );
+    expect(find.text('Try again'), findsNothing);
+    await tester.tap(find.byKey(const ValueKey('home-play')));
+    await tester.pump();
     await tester.tap(find.text('Try again'));
     await tester.pump();
+    await tester.tap(find.byKey(const ValueKey('game-home')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('home-play')), findsOneWidget);
     expect(find.byType(WildPathScreen), findsOneWidget);
   });
+  testWidgets('the map, pond and store share the campaign and wallet', (
+    tester,
+  ) async {
+    await pumpGardenNinja(
+      tester,
+      store: FakeStore(),
+      save: {
+        'garden_ninja_wild_path_v1': jsonEncode({
+          'points': 130,
+          'energy': 0,
+          'wildPath': {
+            'level': 2,
+            'stars': [3, 2, 1],
+          },
+        }),
+      },
+    );
+    Future<void> tap(String id) async {
+      await tester.tap(find.byKey(ValueKey(id)));
+      await tester.pumpAndSettle();
+    }
+
+    expect(find.text('Level 4'), findsOneWidget);
+    expect(
+      tester.getBottomLeft(find.byKey(const ValueKey('path-settings'))).dy,
+      lessThan(65),
+    );
+    expect(find.text('Continue'), findsOneWidget);
+    await tap('tab-levels');
+    expect(find.byKey(const ValueKey('chapter-map')), findsOneWidget);
+    await tap('tab-garden');
+    expect(find.text('3/100 flowers'), findsOneWidget);
+    expect(find.text('6/300'), findsOneWidget);
+    await tap('tab-store');
+    expect(find.byKey(const ValueKey('restore-purchases')), findsOneWidget);
+    await tap('store-equip-shield');
+    final prefs = await SharedPreferences.getInstance();
+    final data = jsonDecode(prefs.getString('garden_ninja_wild_path_v1')!);
+    expect(data['points'], 30);
+    expect(data['shield'], isTrue);
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('home-play')), findsOneWidget);
+    expect(find.text('30'), findsOneWidget);
+  });
+
+  testWidgets(
+    'small phone retains access to the game, pond, levels and store',
+    (tester) async {
+      await pumpGardenNinja(tester, store: FakeStore());
+      // Reserve the 58 pixels used by a filled LevelPlay slot and its gutter.
+      tester.view.physicalSize = const Size(320, 422);
+      for (final id in ['home', 'garden', 'store', 'levels', 'home']) {
+        await tester.tap(find.byKey(ValueKey('tab-$id')));
+        await tester.pumpAndSettle();
+        expect(tester.takeException(), isNull);
+      }
+      expect(
+        find.byKey(const ValueKey('home-play')).hitTestable(),
+        findsOneWidget,
+      );
+    },
+  );
   testWidgets('an unavailable Play check does not lock a direct install', (
     tester,
   ) async {
