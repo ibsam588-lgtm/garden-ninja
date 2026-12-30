@@ -18,6 +18,21 @@ listing and media together before submitting the draft for review.
 | Website | [Garden Ninja](https://corsairlabs.com/garden-ninja) |
 | Privacy policy | [Garden Ninja privacy policy](https://corsairlabs.com/garden-ninja-privacy-policy) |
 
+## Organic search and conversion
+
+Keep the name consistent with the [Apple listing](../store-assets/wild-path/apple-listing.json).
+The short descriptions highlight offline levels and puzzles. The opening
+challenge invites players to try the final boss immediately. The 43-second
+limit applies to the last chapter. Offline play refers to the levels.
+Leaderboards, purchases and rewarded ads can require a connection.
+
+After the descriptions go live, compare equal 28-day periods by language
+and traffic source. Track search visitors, unique install clicks and
+installs separately. The launch also changed the artwork and gameplay,
+so the first comparison alone cannot isolate the effect of the copy.
+For a follow-up Play experiment, keep the copy fixed and compare the current
+Thornjaw lead screenshot with Dragon Crown first.
+
 ## Media
 
 Use the [Corsair Labs trailer](https://www.youtube.com/watch?v=wF6j2xFIOpw)
