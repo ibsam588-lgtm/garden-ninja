@@ -1,132 +1,132 @@
 {
   "fr-FR": {
-    "feature": "60 défis chronométrés",
+    "feature": "100 niveaux chronométrés",
     "footer": "Interface du jeu en anglais",
     "slides": [
-      ["Fais fleurir\nles terrasses.", "Tourne les canaux et guide l’eau jusqu’aux fleurs avant la fin du temps."],
-      ["60 niveaux\nà découvrir.", "Résous chaque énigme pour débloquer la suivante."],
-      ["Tranche les herbes.\nProtège les fleurs.", "Des défis arcade rapides, au bout des doigts."],
-      ["Choisis ta\nprochaine amélioration.", "Outils, bonus et personnages ninja."],
-      ["Vise ton\nprochain record.", "Sauve les fleurs et gagne des graines pour la prochaine partie."],
-      ["Apprends\nen un geste.", "Suis la démo du jeu et lance-toi."],
-      ["Choisis ton ninja.", "Choisis entre le ninja des feuilles et celui des fleurs."]
+      ["100 NIVEAUX\nSAUVAGES", "Coupe les deux lianes d’un seul geste."],
+      ["CHEVAUCHE\nLA CARPE", "Guide les petits poissons entre les tourbillons."],
+      ["ÉVITE LES\nRAYONS", "Reste sous la cible lumineuse pour toucher le dragon."],
+      ["TRACE UNE\nLIANE", "Guide la graine jusqu’au pot."],
+      ["ÉCHAPPE\nÀ L’ŒIL", "Relâche le doigt pour te cacher dans les feuilles."],
+      ["PROTÈGE\nLA FLEUR", "Repousse les assaillants avant qu’ils n’atteignent le cerisier."],
+      ["SAUTE PAR-DESSUS\nLES ÉPINES", "Touche encore l’écran en plein saut pour aller plus haut."]
     ]
   },
   "de-DE": {
-    "feature": "60 Rätsel auf Zeit",
+    "feature": "100 Level auf Zeit",
     "footer": "Spieloberfläche auf Englisch",
     "slides": [
-      ["Wasser marsch\nfür die Blumen.", "Dreh die Kanäle und leite das Wasser zu den Blumen, bevor die Zeit abläuft."],
-      ["60 Level\nzum Freispielen.", "Löse ein Rätsel und schalte das nächste frei."],
-      ["Schneide Unkraut.\nSchütze Blumen.", "Schnelle Arcade-Herausforderungen per Wisch."],
-      ["Wähle dein\nnächstes Upgrade.", "Werkzeuge, Power-ups und Ninja-Figuren."],
-      ["Jage deinen\nnächsten Rekord.", "Rette Blumen und sammle Samen für die nächste Runde."],
-      ["Lerne mit\neinem Wisch.", "Folge der Demo im Spiel und leg los."],
-      ["Wähle deinen Ninja.", "Wähle zwischen dem Blatt-Ninja und dem Blüten-Ninja."]
+      ["100 WILDE\nLEVEL", "Kappe beide Ranken mit einem Wisch."],
+      ["REITE DEN\nGOLDKOI", "Führe die kleinen Fische an den Strudeln vorbei."],
+      ["WEICHE DEN\nSTRAHLEN AUS", "Bleib unter dem leuchtenden Ziel und triff den Drachen."],
+      ["ZEICHNE EINE\nRANKE", "Lass den Samen in den Topf rollen."],
+      ["ENTKOMME\nDEM AUGE", "Lass los, um dich im Laub zu verstecken."],
+      ["SCHÜTZE\nDIE BLÜTE", "Stopp die Angreifer, bevor sie den Kirschbaum erreichen."],
+      ["SPRING ÜBER\nDORNEN", "Tippe in der Luft erneut, um höher zu springen."]
     ]
   },
   "es-ES": {
-    "feature": "60 puzles contrarreloj",
+    "feature": "100 niveles contrarreloj",
     "footer": "Interfaz del juego en inglés",
     "slides": [
-      ["Lleva el agua\na las flores.", "Gira los canales para que el agua llegue a las flores antes de que se acabe el tiempo."],
-      ["60 niveles\npor descubrir.", "Resuelve cada puzle para desbloquear el siguiente."],
-      ["Corta las hierbas.\nProtege las flores.", "Desafíos arcade rápidos con cada deslizamiento."],
-      ["Elige tu\npróxima mejora.", "Herramientas, potenciadores y personajes ninja."],
-      ["Ve a por tu\npróximo récord.", "Salva las flores y gana semillas para la próxima ronda."],
-      ["Aprende\ncon un gesto.", "Sigue la demo del juego y empieza a jugar."],
-      ["Elige a tu ninja.", "Elige entre el ninja de las hojas y el de las flores."]
+      ["100 NIVELES\nSALVAJES", "Corta las dos lianas de un solo tajo."],
+      ["MONTA EL\nKOI DORADO", "Guía a los pececillos entre los remolinos."],
+      ["ESQUIVA\nLOS RAYOS", "Colócate bajo el blanco luminoso para acertar al dragón."],
+      ["DIBUJA UNA\nENREDADERA", "Haz que la semilla ruede hasta la maceta."],
+      ["ELUDE\nLA MIRADA", "Levanta el dedo para esconderte entre las hojas."],
+      ["PROTEGE\nLA FLOR", "Frena el ataque antes de que alcancen el cerezo."],
+      ["SALTA LAS\nESPINAS", "Toca de nuevo en el aire para saltar más alto."]
     ]
   },
   "es-419": {
-    "feature": "60 retos contra el reloj",
+    "feature": "100 niveles contrarreloj",
     "footer": "Interfaz del juego en inglés",
     "slides": [
-      ["Lleva el agua\na las flores.", "Gira los canales para que el agua llegue a las flores antes de que se acabe el tiempo."],
-      ["60 niveles\npor descubrir.", "Resuelve cada acertijo para desbloquear el siguiente."],
-      ["Corta la maleza.\nProtege las flores.", "Desafíos arcade rápidos con cada deslizamiento."],
-      ["Elige tu\npróxima mejora.", "Herramientas, potenciadores y personajes ninja."],
-      ["Supera tu\nmejor puntaje.", "Salva las flores y gana semillas para la siguiente ronda."],
-      ["Aprende\ncon un gesto.", "Sigue la demo del juego y empieza a jugar."],
-      ["Elige a tu ninja.", "Elige entre el ninja de las hojas y el de las flores."]
+      ["100 NIVELES\nSALVAJES", "Corta las dos enredaderas de un solo movimiento."],
+      ["MONTA EL\nKOI DORADO", "Guía a los peces pequeños y evita los remolinos."],
+      ["ESQUIVA\nLOS RAYOS", "Ubícate bajo el punto brillante para atacar al dragón."],
+      ["DIBUJA UNA\nENREDADERA", "Guía la semilla hasta la maceta."],
+      ["ELUDE\nLA MIRADA", "Levanta el dedo para ocultarte entre las hojas."],
+      ["PROTEGE\nLA FLOR", "Detén a los atacantes antes de que lleguen al cerezo."],
+      ["SALTA LAS\nESPINAS", "Vuelve a tocar la pantalla en el aire para saltar más alto."]
     ]
   },
   "pt-BR": {
-    "feature": "60 fases cronometradas",
+    "feature": "100 fases cronometradas",
     "footer": "Interface do jogo em inglês",
     "slides": [
-      ["Leve a água\naté as flores.", "Gire os canais para a água chegar às flores antes que o tempo acabe."],
-      ["60 fases\npara explorar.", "Resolva cada quebra-cabeça para desbloquear o próximo."],
-      ["Corte as ervas.\nProteja as flores.", "Desafios arcade rápidos na ponta dos dedos."],
-      ["Escolha sua\npróxima melhoria.", "Ferramentas, poderes e personagens ninja."],
-      ["Busque seu\npróximo recorde.", "Salve as flores e ganhe sementes para a próxima rodada."],
-      ["Aprenda\ncom um gesto.", "Siga a demonstração do jogo e comece a jogar."],
-      ["Escolha seu ninja.", "Escolha entre o ninja das folhas e o das flores."]
+      ["100 FASES\nSELVAGENS", "Corte os dois cipós de uma vez."],
+      ["MONTE NA\nCARPA DOURADA", "Guie os peixinhos entre os redemoinhos."],
+      ["DESVIE DOS\nRAIOS", "Fique embaixo do alvo brilhante para acertar o dragão."],
+      ["DESENHE UM\nCIPÓ", "Leve a semente até o vaso."],
+      ["ESCAPE\nDO OLHAR", "Tire o dedo da tela para se esconder entre as folhas."],
+      ["PROTEJA\nA FLOR", "Impeça que os inimigos alcancem a cerejeira."],
+      ["PULE OS\nESPINHOS", "Toque de novo no ar para pular mais alto."]
     ]
   },
   "id": {
-    "feature": "60 level berbatas waktu",
+    "feature": "100 level berbatas waktu",
     "footer": "Antarmuka game dalam bahasa Inggris",
     "slides": [
-      ["Alirkan air\nke bunga.", "Putar saluran dan alirkan air ke bunga sebelum waktu habis."],
-      ["Jelajahi\n60 level.", "Pecahkan teka-teki untuk membuka level berikutnya."],
-      ["Tebas gulma.\nLindungi bunga.", "Tantangan arcade singkat dengan usapan jari."],
-      ["Pilih peningkatan\nberikutnya.", "Alat, power-up, dan karakter ninja."],
-      ["Kejar rekor\nberikutnya.", "Selamatkan bunga dan kumpulkan benih untuk ronde berikutnya."],
-      ["Belajar dengan\nsatu usapan.", "Ikuti demo di dalam game dan mulai bermain."],
-      ["Pilih ninjamu.", "Pilih ninja bertema daun atau ninja bertema bunga."]
+      ["100 LEVEL\nSERU", "Tebas dua sulur dalam sekali usap."],
+      ["TUNGGANGI\nKOI EMAS", "Pandu ikan kecil melewati pusaran air."],
+      ["HINDARI\nSINAR KEMBAR", "Tetap di bawah sasaran bercahaya untuk menyerang naga."],
+      ["GAMBAR\nSULUR", "Arahkan benih agar menggelinding ke pot."],
+      ["KECOH\nSI MATA", "Angkat jari untuk bersembunyi di balik daun."],
+      ["LINDUNGI\nBUNGA", "Hentikan serangan sebelum musuh mencapai pohon sakura."],
+      ["LOMPATI\nDURI", "Ketuk lagi di udara untuk melompat lebih tinggi."]
     ]
   },
   "hi-IN": {
-    "feature": "60 स्तर, सीमित समय",
+    "feature": "१०० लेवल, सीमित समय",
     "footer": "गेम का इंटरफ़ेस अंग्रेज़ी में है",
     "slides": [
-      ["फूलों तक\nपानी पहुँचाएँ।", "समय खत्म होने से पहले नालियाँ घुमाकर फूलों तक पानी पहुँचाएँ।"],
-      ["60 स्तर\nखेलें।", "हर पहेली हल करके अगला स्तर खोलें।"],
-      ["खरपतवार काटें।\nफूलों को बचाएँ।", "स्वाइप करके छोटे आर्केड चैलेंज खेलें।"],
-      ["अपना अगला\nअपग्रेड चुनें।", "औज़ार, पावर-अप और निंजा किरदार।"],
-      ["अपना अगला\nरिकॉर्ड बनाएँ।", "फूल बचाएँ और अगले दौर के लिए बीज कमाएँ।"],
-      ["एक स्वाइप\nसे सीखें।", "गेम में डेमो देखें और खेलना शुरू करें।"],
-      ["अपना निंजा चुनें।", "पत्तों वाले या फूलों वाले निंजा को चुनें।"]
+      ["१०० रोमांचक\nलेवल", "एक ही वार में दोनों बेलें काटें।"],
+      ["सुनहरी कोई\nकी सवारी करें", "छोटी मछलियों को भँवरों से बचाकर ले जाएँ।"],
+      ["दोनों किरणों\nसे बचें", "ड्रैगन पर वार करने के लिए चमकते निशान के नीचे रहें।"],
+      ["बेल\nबनाएँ", "बीज को लुढ़काकर गमले तक पहुँचाएँ।"],
+      ["नज़र बचाकर\nनिकलें", "पत्तों में छिपने के लिए उँगली उठाएँ।"],
+      ["फूल को\nबचाएँ", "दुश्मनों को चेरी के पेड़ तक पहुँचने से पहले रोकें।"],
+      ["काँटों के ऊपर\nछलाँग लगाएँ", "ऊँची छलाँग के लिए हवा में एक बार और टैप करें।"]
     ]
   },
   "ar": {
-    "feature": "٦٠ لغزًا ضدّ الساعة",
+    "feature": "١٠٠ مرحلة بوقت محدد",
     "footer": "واجهة اللعبة باللغة الإنجليزية",
     "slides": [
-      ["أوصل الماء\nإلى الزهور", "أدر القنوات ليصل الماء إلى الأزهار قبل انتهاء الوقت."],
-      ["استكشف\n٦٠ مستوى", "حلّ كل لغز لفتح المستوى التالي."],
-      ["اقطع الأعشاب.\nواحْمِ الزهور.", "تحديات أركيد سريعة بسحبة إصبع."],
-      ["اختر ترقيتك\nالقادمة.", "أدوات ومعززات وشخصيات نينجا."],
-      ["حطّم رقمك\nالقياسي.", "أنقذ الزهور واجمع البذور للجولة القادمة."],
-      ["تعلّم\nبسحبة واحدة.", "اتبع العرض التوضيحي داخل اللعبة وابدأ اللعب."],
-      ["اختر شخصية النينجا", "اختر بين نينجا الأوراق ونينجا الزهور."]
+      ["١٠٠ مرحلة\nمليئة بالمغامرات", "اقطع كرمتين بضربة واحدة."],
+      ["اركب سمكة\nالكوي الذهبية", "قد الأسماك الصغيرة بعيدًا عن الدوامات."],
+      ["تفادَ\nالشعاعين", "ابقَ تحت الهدف المضيء لتصيب التنين."],
+      ["ارسم غصنًا\nمتسلّقًا", "وجّه البذرة لتتدحرج حتى الأصيص."],
+      ["تسلّل بعيدًا\nعن الأنظار", "ارفع إصبعك لتختبئ بين الأوراق."],
+      ["احمِ\nالزهرة", "أوقف المهاجمين قبل وصولهم إلى شجرة الكرز."],
+      ["اقفز فوق\nالأشواك", "انقر مرة أخرى في الهواء لتقفز أعلى."]
     ]
   },
   "ja-JP": {
-    "feature": "時間に挑む60のパズル",
+    "feature": "時間に挑む全100ステージ",
     "footer": "ゲーム内の表示言語は英語です",
     "slides": [
-      ["花まで水を\n届けよう", "時間内に水路を回して花まで水を届けよう。"],
-      ["全60ステージに\n挑戦", "パズルを解くと次のステージが開くよ。"],
-      ["雑草を切って\n花を守ろう。", "スワイプで楽しむ、手軽なアーケード。"],
-      ["次の強化を\n選ぼう。", "道具、パワーアップ、忍者キャラクター。"],
-      ["次のハイスコアを\n目指そう。", "花を守って、次のラウンドに使う種を集めよう。"],
-      ["ひと振りで\n覚えよう。", "ゲーム内のデモを見て、さっそくプレイ。"],
-      ["忍者を選ぼう。", "葉の忍者と花の忍者から、お気に入りを選ぼう。"]
+      ["大冒険の\n100ステージ", "ひと振りで2本のつるを切ろう。"],
+      ["黄金の鯉に\n乗ろう", "渦をよけながら小魚を導こう。"],
+      ["ダブルビームを\nかわせ", "光る的の真下に移動して龍を攻撃しよう。"],
+      ["つるを\n描こう", "種を転がして植木鉢に入れよう。"],
+      ["目を盗んで\n進もう", "指を離して葉の中に隠れよう。"],
+      ["桜の花を\n守ろう", "敵が桜の木にたどり着く前に切り払おう。"],
+      ["トゲを\n飛び越えろ", "空中でもう一度タップすると、さらに高く跳べる。"]
     ]
   },
   "ko-KR": {
-    "feature": "시간제 퍼즐 60개",
+    "feature": "시간에 도전하는 100개 레벨",
     "footer": "게임 화면은 영어로 표시됩니다",
     "slides": [
-      ["꽃밭까지\n물을 보내세요.", "시간이 다 되기 전에 수로를 돌려 꽃밭까지 물을 보내세요."],
-      ["60개 레벨에\n도전하세요.", "퍼즐을 풀면 다음 레벨이 열려요."],
-      ["잡초를 베고\n꽃을 지키세요.", "손끝으로 즐기는 짧은 아케이드 도전."],
-      ["다음 업그레이드를\n선택하세요.", "도구, 파워업, 닌자 캐릭터."],
-      ["다음 최고 기록에\n도전하세요.", "꽃을 구하고 다음 라운드에 쓸 씨앗을 모으세요."],
-      ["한 번의 스와이프로\n배워 보세요.", "게임 속 데모를 보고 바로 시작하세요."],
-      ["나만의 닌자를\n고르세요.", "잎사귀 닌자와 꽃 닌자 중 마음에 드는 닌자를 선택하세요."]
+      ["모험 가득한\n100개 레벨", "한 번에 덩굴 두 줄기를 베세요."],
+      ["황금 잉어를\n타고 달려요", "소용돌이를 피해 작은 물고기들을 이끄세요."],
+      ["쌍둥이 광선을\n피하세요", "빛나는 표적 아래로 이동해 용을 공격하세요."],
+      ["덩굴을\n그리세요", "씨앗을 화분까지 굴려 보세요."],
+      ["눈을 피해\n잠입하세요", "손가락을 떼면 나뭇잎 속에 숨을 수 있어요."],
+      ["벚꽃을\n지키세요", "적이 벚나무에 닿기 전에 베어 내세요."],
+      ["가시를\n뛰어넘어요", "공중에서 한 번 더 터치해 높이 뛰어오르세요."]
     ]
   }
 }

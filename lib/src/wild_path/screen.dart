@@ -4,79 +4,12 @@ import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
 import 'progress.dart';
 
 const _gold = Color(0xffffde8d);
-
-class WildPathButton extends StatelessWidget {
-  const WildPathButton({
-    super.key,
-    required this.progress,
-    required this.onPressed,
-  });
-  final WildPathProgress progress;
-  final VoidCallback onPressed;
-
-  @override
-  Widget build(BuildContext context) => Material(
-    color: const Color(0xff103834),
-    clipBehavior: Clip.antiAlias,
-    shape: RoundedRectangleBorder(
-      borderRadius: BorderRadius.circular(22),
-      side: const BorderSide(color: _gold, width: 2),
-    ),
-    child: InkWell(
-      onTap: onPressed,
-      child: Row(
-        children: [
-          const SizedBox(width: 7),
-          Image.asset(
-            'assets/wild_path/art/dragon.webp',
-            width: 70,
-            height: 70,
-            excludeFromSemantics: true,
-          ),
-          const SizedBox(width: 10),
-          Expanded(
-            child: FittedBox(
-              fit: BoxFit.scaleDown,
-              alignment: Alignment.centerLeft,
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  const Text(
-                    'Wild Path',
-                    style: TextStyle(
-                      color: _gold,
-                      fontFamily: 'Georgia',
-                      fontWeight: FontWeight.w900,
-                      fontStyle: FontStyle.italic,
-                      fontSize: 28,
-                    ),
-                  ),
-                  Text(
-                    progress.completed == 0 && progress.level == 0
-                        ? '100 levels · 10 challenges'
-                        : 'Level ${progress.level + 1}  ·  ${progress.completed}/100 flowers',
-                    style: const TextStyle(
-                      color: Colors.white,
-                      fontSize: 14,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-          const Icon(Icons.play_circle_fill_rounded, color: _gold, size: 42),
-          const SizedBox(width: 14),
-        ],
-      ),
-    ),
-  );
-}
 
 /// The campaign uses the same local canvas engine on both mobile platforms.
 /// The host owns saves, purchases, points and all ad decisions.
@@ -84,7 +17,9 @@ class WildPathScreen extends StatefulWidget {
   const WildPathScreen({
     super.key,
     required this.progress,
-    required this.onExit,
+    required this.onSettings,
+    required this.shield,
+    required this.onBlock,
     required this.suspended,
     required this.music,
     required this.onMusic,
@@ -97,24 +32,32 @@ class WildPathScreen extends StatefulWidget {
     required this.onBonus,
   });
   final WildPathProgress progress;
-  final VoidCallback onExit, onMusic, onEffects, onSelect;
-  final bool suspended, music, effects;
+  final Future<void> Function() onSettings;
+  final VoidCallback onMusic, onEffects, onSelect, onBlock;
+  final bool suspended, music, effects, shield;
   final ValueChanged<int> onFinish;
-  final Future<bool> Function() onBreak;
+  final Future<bool> Function(bool won) onBreak;
   final Future<void> Function()? onPurchase;
   final VoidCallback? onBonus;
 
   @override
-  State<WildPathScreen> createState() => _WildPathScreenState();
+  State<WildPathScreen> createState() => WildPathScreenState();
 }
 
-class _WildPathScreenState extends State<WildPathScreen>
+class WildPathScreenState extends State<WildPathScreen>
     with WidgetsBindingObserver {
   static const _asset = 'assets/wild_path/index.html';
   WebViewController? _web;
   Timer? _timeout;
   bool _loaded = false, _failed = false, _won = false, _bonus = false;
   int? _pending;
+
+  @visibleForTesting
+  Future<bool> startTourForCapture() async {
+    if (!_loaded || _failed || _web == null) return false;
+    await _web!.runJavaScript("document.querySelector('.tour').click()");
+    return true;
+  }
 
   @override
   void initState() {
@@ -140,6 +83,9 @@ class _WildPathScreenState extends State<WildPathScreen>
   void didUpdateWidget(WildPathScreen oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (widget.suspended && !oldWidget.suspended) _pause();
+    if (_loaded && widget.shield != oldWidget.shield) {
+      unawaited(_send('window.gardenHost.shield(${widget.shield})'));
+    }
   }
 
   void _pause() {
@@ -163,6 +109,7 @@ class _WildPathScreenState extends State<WildPathScreen>
     _timeout = Timer(const Duration(seconds: 18), _fail);
     try {
       final web = WebViewController();
+      if (!mounted) return;
       _web = web;
       await web.setJavaScriptMode(JavaScriptMode.unrestricted);
       await web.setNavigationDelegate(
@@ -176,14 +123,14 @@ class _WildPathScreenState extends State<WildPathScreen>
                 : NavigationDecision.prevent;
           },
           onWebResourceError: (e) {
-            if (e.isForMainFrame == true) _fail();
+            if (_web == web && e.isForMainFrame == true) _fail();
           },
         ),
       );
       await web.addJavaScriptChannel(
         'WildPath',
         onMessageReceived: (message) {
-          if (mounted && !_failed) _receive(message.message);
+          if (mounted && _web == web && !_failed) _receive(message.message);
         },
       );
       if (!mounted) return;
@@ -206,24 +153,34 @@ class _WildPathScreenState extends State<WildPathScreen>
     final run = data['run'], level = data['level'];
     switch (data['type']) {
       case 'ready':
-        final state = {...widget.progress.toJson(), 'sound': widget.effects};
+        final state = {
+          ...widget.progress.toJson(),
+          'sound': widget.effects,
+          'shield': widget.shield,
+        };
         unawaited(_send('window.gardenHost.init(${jsonEncode(state)})'));
       case 'loaded':
         _timeout?.cancel();
         setState(() => _loaded = true);
       case 'error':
         _fail();
+      case 'exit':
+        if (!widget.suspended) unawaited(_exit());
+      case 'block':
+        if (widget.shield) widget.onBlock();
       case 'effects':
         if (data['enabled'] is bool && data['enabled'] != widget.effects) {
           widget.onEffects();
         }
       case 'demo':
       case 'select':
-        if (level is int && widget.progress.select(level)) widget.onSelect();
+        if (level is int) widget.progress.select(level);
+        widget.onSelect();
         _pending = null;
         if (_bonus) setState(() => _bonus = false);
       case 'start':
         if (run is int && level is int && widget.progress.start(run, level)) {
+          widget.onSelect();
           _pending = null;
           if (_bonus) setState(() => _bonus = false);
         }
@@ -245,19 +202,58 @@ class _WildPathScreenState extends State<WildPathScreen>
   }
 
   Future<void> _afterRound() async {
-    final shown = await widget.onBreak();
+    final shown = await widget.onBreak(_won);
     if (mounted && !shown && _won && _pending == null) {
       setState(() => _bonus = true);
     }
   }
 
+  Future<void> _exit() async {
+    if (!(ModalRoute.of(context)?.isCurrent ?? false)) return;
+    final close = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const Text('Leave Garden Ninja?'),
+        content: const Text('Your Wild Path progress is saved on this device.'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, false),
+            child: const Text('Stay'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(ctx, true),
+            child: const Text('Exit'),
+          ),
+        ],
+      ),
+    );
+    if (close == true && mounted) await SystemNavigator.pop();
+  }
+
+  void _retry() {
+    _timeout?.cancel();
+    _web = null;
+    widget.progress.resetSession();
+    setState(() {
+      _loaded = false;
+      _failed = false;
+      _pending = null;
+      _bonus = false;
+    });
+    unawaited(_open());
+  }
+
   @override
   Widget build(BuildContext context) {
-    final exit = widget.suspended ? null : widget.onExit;
     return PopScope<void>(
       canPop: false,
       onPopInvokedWithResult: (didPop, result) {
-        if (!didPop) exit?.call();
+        if (didPop || widget.suspended) return;
+        if (_loaded && !_failed) {
+          unawaited(_send('window.gardenHost.back()'));
+        } else {
+          unawaited(_exit());
+        }
       },
       child: Scaffold(
         backgroundColor: const Color(0xff081f1d),
@@ -271,11 +267,14 @@ class _WildPathScreenState extends State<WildPathScreen>
                   child: Row(
                     children: [
                       IconButton(
-                        key: const ValueKey('exit-wild-path'),
-                        onPressed: exit,
-                        tooltip: 'Home',
+                        key: const ValueKey('path-settings'),
+                        onPressed: () {
+                          _pause();
+                          unawaited(widget.onSettings());
+                        },
+                        tooltip: 'Settings',
                         color: _gold,
-                        icon: const Icon(Icons.home_rounded),
+                        icon: const Icon(Icons.settings_rounded),
                       ),
                       Expanded(
                         child: Center(
@@ -306,8 +305,10 @@ class _WildPathScreenState extends State<WildPathScreen>
                           ),
                         ),
                       ),
-                      if (widget.onPurchase != null && !_bonus)
+                      if (widget.onPurchase != null &&
+                          (!_bonus || widget.onBonus == null))
                         TextButton(
+                          key: const ValueKey('open-purchases'),
                           onPressed: () {
                             _pause();
                             unawaited(widget.onPurchase!());
@@ -354,12 +355,15 @@ class _WildPathScreenState extends State<WildPathScreen>
                                         style: TextStyle(color: Colors.white),
                                       ),
                                       FilledButton(
-                                        onPressed: exit,
-                                        child: const Text('Return home'),
+                                        onPressed: _retry,
+                                        child: const Text('Try again'),
                                       ),
                                     ],
                                   )
-                                : const CircularProgressIndicator(color: _gold),
+                                : Image.asset(
+                                    'assets/wild_path/art/mark.webp',
+                                    width: 210,
+                                  ),
                           ),
                         ),
                     ],

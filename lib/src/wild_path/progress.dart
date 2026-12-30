@@ -16,6 +16,13 @@ class WildPathProgress {
   int? _activeRun;
 
   int get level => _level;
+  // A new canvas starts its run sequence at one, including after a WebView retry.
+  void resetSession() {
+    _lastRun = 0;
+    _activeRun = null;
+  }
+
+  int get totalStars => _stars.fold(0, (sum, value) => sum + value);
   int get completed => _stars.where((value) => value > 0).length;
 
   static bool _validLevel(int index) => index >= 0 && index < levelCount;
@@ -29,10 +36,10 @@ class WildPathProgress {
   }
 
   Map<String, Object> toJson() => {
-    'level': _level,
-    'stars': _stars.toList(),
-    'best': _best.toList(),
-  };
+        'level': _level,
+        'stars': _stars.toList(),
+        'best': _best.toList(),
+      };
 
   bool select(int level) {
     if (!_validLevel(level)) return false;

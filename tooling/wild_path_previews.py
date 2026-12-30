@@ -2,8 +2,8 @@
 
 Run with Python 3.10+ from the repo, with ffmpeg (libass, libx264), ffprobe
 and Georgia / Segoe UI available. No device, network, or upload is involved.
-The four source recordings are from the shared gameplay views, including the
-in-game Tour and final-level Demo. Keep their labels visible in both crops.
+Both Wild Path captures show the shared game canvas. The in-game Tour and
+the final-level Demo stay labelled and run at normal speed in both formats.
 """
 
 from __future__ import annotations
@@ -16,31 +16,29 @@ import subprocess
 
 
 ROOT = Path(__file__).resolve().parents[1]
-WORK = Path("build/wild-previews")
+WORK = Path("build/wild-only/previews")
 OUTPUT = Path("store-assets/apple/previews/en-US")
 TOUR = "build/wild-device/garden-tour.mp4"
 DRAGON = "build/wild-device/garden-dragon.mp4"
-SLICER = "build/marketing/terrace-campaign/rescue-13.mp4"
-GARDEN = "build/marketing/terrace-campaign/campaign-rush.mp4"
 FPS = 30
 
 # Source time, frames of real-time action, caption. Each beat lasts 15 frames.
-# Start on a double cut and match the rescue wave into the two water puzzles.
+# Open on the double cut, then return to Thornjaw for a different move.
+# The chapter picker bridges the Tour and the timed Dragon Crown Demo.
 SHOTS = (
-    (TOUR, 18.90, 60, "Two vines. One swipe."),
-    (SLICER, .32, 60, "Slash the weeds"),
-    (SLICER, 8.24, 45, "Call in a wave"),
-    (GARDEN, 4.09, 90, "Water both beds"),
-    (TOUR, 10.65, 60, "Turn the bamboo"),
-    (TOUR, 34.63, 60, "Guide the seed"),
-    (TOUR, 25.52, 45, "Ride the koi"),
-    (TOUR, 31.49, 45, "Repeat the pattern"),
-    (TOUR, 3.60, 60, "Leap the thorns"),
-    (TOUR, 14.21, 45, "Hide in the leaves"),
-    (TOUR, 6.98, 45, "Bank the shot"),
-    (TOUR, 38.24, 45, "Guard the blossom"),
-    (DRAGON, 15.39, 75, "Dodge the beams"),
-    (DRAGON, 32.87, 120, "Strike the heart"),
+    (TOUR, 18.65, 60, "Two vines. One swipe."),
+    (TOUR,  3.44, 60, "Leap the thorns"),
+    (TOUR, 25.10, 75, "Ride the golden koi"),
+    (TOUR,  6.39, 60, "Bank the shot"),
+    (TOUR, 10.45, 75, "Turn the bamboo"),
+    (TOUR, 34.10, 75, "Guide the seed"),
+    (TOUR, 14.72, 75, "Hide in the leaves"),
+    (TOUR, 30.52, 75, "Repeat the pattern"),
+    (TOUR, 21.36, 60, "Return the thorn"),
+    (TOUR, 38.48, 60, "Guard the blossom"),
+    (DRAGON, .70, 45, "Choose a challenge"),
+    (DRAGON, 15.35, 75, "Dodge the beams"),
+    (DRAGON, 33.17, 90, "Strike the heart"),
 )
 FRAMES = sum(shot[2] for shot in SHOTS)
 SECONDS = FRAMES / FPS
@@ -53,16 +51,17 @@ SPLASH = "wet_vine_chop"
 SPARK = "combo_spark_slash"
 ICE = "frozen_weed_shatter"
 CUES = (
-    (.32, SLICE, .31), (.74, SPARK, .24),       # Thornjaw
-    (2.49, LEAF, .21), (3.18, SLICE, .23), (3.72, LEAF, .25),
-    (4.56, SPLASH, .28), (4.76, ICE, .12),      # wave
-    (8.04, SPARK, .13),                         # Terrace Garden
-    (13.06, SPLASH, .17), (14.85, SPARK, .15),
-    (18.17, LEAF, .13),
-    (19.19, SLICE, .20), (19.58, SPARK, .17),
-    (20.79, LEAF, .21), (21.76, SLICE, .24),
-    (23.59, ICE, .18),
-    (26.35, SPARK, .29), (26.63, ICE, .12),     # Dragon Crown
+    (.59, SLICE, .31), (1.06, SPARK, .23),  # Thornjaw
+    (2.47, LEAF, .21), (3.26, LEAF, .13),
+    (4.49, SPLASH, .25), (5.33, SPARK, .15),
+    (7.12, SLICE, .24), (7.83, SPARK, .18),
+    (9.44, SPLASH, .15), (10.68, SPARK, .17),
+    (11.46, LEAF, .20), (13.22, SPARK, .18),
+    (14.73, LEAF, .13), (16.58, SPARK, .14), (17.97, SPARK, .16),
+    (19.42, SLICE, .27), (19.69, SPARK, .20),  # reflected projectile
+    (20.72, LEAF, .27), (21.61, SLICE, .22),
+    (23.99, LEAF, .14), (25.54, ICE, .18),
+    (26.67, SLICE, .20), (27.93, SPARK, .29), (28.17, ICE, .15),
 )
 
 
@@ -88,41 +87,31 @@ Style: Chapter,Segoe UI,{36 if phone else 33},&H0089D8FF,&H0089D8FF,&HAD191207,&
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """
     lines = []
-    x = width // 2 if phone else 740
+    x = width // 2 if phone else 725
 
     def add(start, end, style, label, y):
         motion = (rf"{{\move({x},{y + 16},{x},{y},0,155)\fad(55,55)}}"
                   if start else rf"{{\pos({x},{y})\fad(0,55)}}")
         lines.append(f"Dialogue: 0,{timestamp(start)},{timestamp(end)},{style},,0,0,0,,{motion}{label}")
 
-    chapter_y, action_y = (1615, 1713) if phone else (1467, 1537)
+    chapter_y, action_y = (1615, 1713) if phone else (1494, 1551)
     sections = (
-        (0, 60, "WILD PATH"),
-        (60, 165, "PLANTER RESCUE"),
-        (165, 255, "60 TIMED TERRACES"),
-        (255, 660, "WILD PATH  ·  100 LEVELS"),
-        (660, FRAMES, "LEVEL 100  ·  DRAGON CROWN"),
+        (0, 255, "WILD PATH  ·  100 LEVELS"),
+        (255, 555, "10 WAYS TO PLAY"),
+        (555, 675, "WILD PATH  ·  100 LEVELS"),
+        (675, 720, "CHAPTER 10  ·  THE CROWN"),
+        (720, FRAMES, "LEVEL 100  ·  DRAGON CROWN"),
     )
     for start, end, label in sections:
         add(start, end, "Chapter", label, chapter_y)
     start = 0
     for _, _, frames, label in SHOTS:
-        add(start, min(start + frames, 792), "Action", label, action_y)
+        add(start, min(start + frames, FRAMES - 40), "Action", label, action_y)
         start += frames
-    add(792, FRAMES, "Action", "The crown blooms", action_y)
+    add(FRAMES - 40, FRAMES, "Action", "The crown blooms", action_y)
     path = WORK / f"{name}.ass"
     (ROOT / path).write_text(header + "\n".join(lines) + "\n", encoding="utf-8")
     return path.as_posix()
-
-
-def crop(source, start):
-    if source == SLICER:
-        # Follow the front of the wave once the player has tapped Water.
-        y = "534-270*clip((n-21)/22,0,1)" if start > 8 else "376"
-        return f"crop=560:734:80:'{y}',scale=720:944:flags=lanczos"
-    if source == GARDEN:
-        return "crop=720:944:0:140"
-    return "crop=720:944:0:310"
 
 
 def video(inputs, filters, name, width, height):
@@ -130,10 +119,10 @@ def video(inputs, filters, name, width, height):
         inputs += ["-ss", str(start), "-t", str(frames / FPS + .2), "-threads", "2", "-i", source]
         filters.append(
             f"[{i}:v:0]fps={FPS}:start_time=0,trim=end_frame={frames},"
-            f"setpts=PTS-STARTPTS,{crop(source, start)},setsar=1,format=yuv420p[v{i}]"
+            "setpts=PTS-STARTPTS,crop=720:944:0:310,setsar=1,format=yuv420p" + f"[v{i}]"
         )
     phone = name == "iphone"
-    w, h, top = (886, 1162, 340) if phone else (1080, 1416, 0)
+    w, h, top = (886, 1162, 340) if phone else (1120, 1468, 0)
     feeds = "".join(f"[v{i}]" for i in range(len(SHOTS)))
     filters += [
         f"{feeds}concat=n={len(SHOTS)}:v=1:a=0,split=2[scene][wash]",
@@ -144,9 +133,9 @@ def video(inputs, filters, name, width, height):
         f"[bg][fg]overlay=x=(W-w)/2:y={top}:shortest=1[play]",
     ]
     inputs += ["-i", "assets/wild_path/art/mark.webp"]
-    position = "x=(W-w)/2:y='(340-h)/2+4*sin(t*3)'" if phone else "x=52:y=1416+(184-h)/2"
+    position = "x=(W-w)/2:y='(340-h)/2+4*sin(t*3)'" if phone else "x=42:y=1468+(132-h)/2"
     filters += [
-        f"[{len(SHOTS)}:v]scale={398 if phone else 258}:-2:flags=lanczos[mark]",
+        f"[{len(SHOTS)}:v]scale={398 if phone else 230}:-2:flags=lanczos[mark]",
         f"[play][mark]overlay={position}[brand]",
         f"[brand]ass={captions(name, width, height)},fps={FPS},setsar=1,format=yuv420p[video]",
     ]

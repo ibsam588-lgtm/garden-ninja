@@ -9,38 +9,43 @@ from pathlib import Path
 import subprocess
 import json
 
-WORK = Path("build/wild-trailer")
-OUT = Path("build/wild-launch")
+OUT = Path("build/wild-only")
+WORK = OUT / "edit"
+MUSIC = Path("build/wild-trailer")
 T = "build/wild-device/garden-tour.mp4"
 D = "build/wild-device/garden-dragon.mp4"
-R = "build/marketing/terrace-campaign/rescue-13.mp4"
-F = "build/marketing/terrace-release/work/ice-edit.mp4"
-A = "build/marketing/terrace-campaign/equipment-13.mp4"
-W = "build/marketing/terrace-campaign/campaign-twin.mp4"
-G = "build/marketing/terrace-campaign/campaign-rush.mp4"
-L = "build/marketing/terrace-campaign/campaign-levels.mp4"
 
-# Live takes from the in-game Tour, level 100 Demo, rescue and timed terraces.
-# Every cut uses the original clock speed. Third column is duration in frames.
+# Every shot is the Wild Path Tour or the chapter picker and Dragon Crown
+# demo. The original clock speed and the captured action are unchanged.
+# Layout 1 places type on the left, 0 on the right. Pairs of additional
+# source times make a triptych, keeping the main take in the middle.
 CUTS = [
-    (T, 18.90, 59, "TWO VINES", "ONE SWIPE", "THORNJAW", 1),
-    (T, 3.35, 47, "100 WILD", "LEVELS", "THE WILD PATH", [(T, 25.42), (T, 38.67)]),
-    (R, .36, 58, "SAVE THE", "SPROUTS", "60-SECOND RESCUE", 0),
-    (F, .40, 39, "FREEZE", "THE WEEDS", "ICE", 0),
-    (R, 8.27, 50, "CALL IN", "A WAVE", "WATER", 0),
-    (A, 2.51, 49, "PICK YOUR", "NINJA", "GEAR UP", 1),
-    (G, 4.05, 76, "60 TIMED", "PUZZLES", "TERRACE GARDEN", 1),
-    (T, 10.37, 36, "TURN THE", "BAMBOO", "BAMBOO SPRING", 1),
-    (T, 34.65, 39, "DRAW A", "VINE", "SEED SLIDE", 1),
-    (T, 14.45, 70, "STAY OUT", "OF SIGHT", "NIGHT WATCH", 0),
-    (T, 30.7, 43, "ECHO THE", "PATTERN", "LOTUS ECHO", 0),
-    (T, 6.69, 45, "BANK THE", "SHOT", "LEAF VOLLEY", 0),
-    (T, 25.08, 54, "RIDE THE", "GOLDEN KOI", "GOLDEN CURRENT", 1),
-    (T, 38.64, 49, "DEFEND", "THE BLOOM", "SAKURA SIEGE", 1),
-    (D, 15.45, 64, "DODGE THE", "BEAMS", "LEVEL 100", [(T, 43.62), (D, 25.9)]),
-    (D, 33.90, 65, "STRIKE THE", "HEART", "DRAGON CROWN", 0),
-
+    (T, 18.63, 63, "TWO VINES", "ONE SWIPE", "THORNJAW", 1),
+    (T,  3.36, 66, "100 WILD", "LEVELS", "THE WILD PATH", [(T, 6.45), (T, 38.65)]),
+    (T, 25.10, 72, "RIDE THE", "GOLDEN KOI", "GOLDEN CURRENT", 0),
+    (T,  6.69, 63, "BANK THE", "SHOT", "LEAF VOLLEY", 0),
+    (T, 10.65, 69, "TURN THE", "BAMBOO", "BAMBOO SPRING", 1),
+    (T, 34.23, 75, "DRAW A", "VINE", "SEED SLIDE", 1),
+    (T, 14.58, 81, "STAY OUT", "OF SIGHT", "NIGHT WATCH", 0),
+    (T, 30.65, 69, "ECHO THE", "PATTERN", "LOTUS ECHO", 0),
+    (T, 21.43, 57, "SEND IT", "BACK", "THORNJAW", 1),
+    (T, 38.58, 58, "DEFEND", "THE BLOOM", "SAKURA SIEGE", 1),
+    (D,   .84, 42, "THE LAST", "CHAPTER", "LEVELS 96 TO 100", 0),
+    (D, 15.47, 63, "DODGE THE", "BEAMS", "DRAGON CROWN", [(D, 11.15), (D, 25.45)]),
+    (D, 33.96, 67, "STRIKE THE", "HEART", "LEVEL 100", 0),
 ]
+# Secondary live detail in landscape. The full playfield remains alongside.
+# Each expression tracks contact vertically in the 824 x 1080 master shot.
+DETAIL = {
+    0: "130+15*t",                             # Thornjaw's jaws
+    2: "135+150*clip(t-1.5,0,1)",             # koi through the lilies
+    3: "168",                                  # ricochet
+    5: "207+374*clip((t-1.1)/.9,0,1)",        # seed drops into the pot
+    6: "125",                                  # eye opens
+    8: "311-160*clip((t-.73)/.45,0,1)",       # return the thorn
+    9: "315",                                  # flowering tree
+    12: "179+50*clip((t-.75)/.4,0,1)",        # crown blooms
+}
 FPS = 30
 TOTAL = 912
 END = TOTAL - sum(c[2] for c in CUTS)
@@ -48,12 +53,13 @@ assert END >= 60, END
 SFX = ['bamboo_blade_slice', 'combo_spark_slash', 'crisp_leaf_cut',
        'frozen_weed_shatter', 'wet_vine_chop']
 # Cues follow hits, not scene boundaries.
-HITS = [(0,.31,0,.38),(0,.77,1,.36),(1,.14,2,.4),(2,.48,2,.30),
-        (2,1.25,0,.34),(3,.28,3,.3),(4,.42,4,.42),(5,.28,2,.30),
-        (6,.65,4,.19),(6,2.21,1,.28),(7,.4,2,.26),(8,.56,0,.26),
-        (9,.39,2,.16),(10,.34,1,.21),(11,.39,0,.34),(11,.84,1,.25),
-        (12,.5,4,.42),(13,.37,2,.31),(13,1.28,0,.41),(14,.64,3,.30),
-        (15,.55,0,.32),(15,1.18,1,.49),(15,1.44,3,.36),(16,.05,0,.44)]
+HITS = [(0,.60,0,.4),(0,1.08,1,.28),(1,.16,2,.31),(1,1.38,2,.16),
+        (2,.29,4,.4),(2,1.49,4,.25),(3,.45,0,.34),(3,1.26,1,.24),
+        (4,.85,4,.23),(4,1.92,1,.18),(5,.30,2,.24),(5,2.20,1,.21),
+        (6,1.03,2,.16),(7,.56,1,.14),(7,1.95,1,.18),
+        (8,.91,0,.34),(8,1.21,1,.20),(9,.19,2,.3),(9,1.12,0,.32),
+        (10,.06,2,.17),(11,.06,0,.28),(11,1.5,3,.19),
+        (12,.36,0,.26),(12,.75,1,.37),(12,.97,3,.29),(13,.03,0,.37)]
 
 
 def ts(n):
@@ -86,27 +92,28 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text"
     now = 0
     for i, (_, _, n, one, two, mode, layout) in enumerate(CUTS):
         end = now + n
-        if i in (0,1,2,5,6,9,12,14,16):
+        if i in (1,2,4,6,8,10,11,12):
             # A brush of light crosses the edit in four frames.
             paint(now, now+5, r"{\an7\move(-750,0,"+str(w+200)+r",0)\bord0\shad0\alpha&H45&\c&HE1FCFF&\p1}"+
                   f"m 550 0 l 612 0 0 {h}", 5)
         if isinstance(layout, list) and not short:
-            # Widescreen mosaic. Keep the middle clear for the main action.
+            # The strip under all three frames keeps the text off the action.
             text = one + ' ' + two
-            paint(now+1,end,r"{\move(890,872,960,855,0,145)\frz3\fs158\fax-0.12\bord10\fad(65,70)}"+text)
-            strike(now+3,end,516,975,913)
+            paint(now+1,end,r"{\move(1000,955,1080,945,0,145)\frz2\fs144\fax-0.12\bord4\fad(65,70)}"+text)
+            strike(now+3,end,609,1050,932)
         else:
             cx = 540 if short else (548 if layout else 1372)
-            y = 87 if short else 461
-            size = 137 if short else 200
-            if not short:
+            detail = not short and i in DETAIL
+            y = 87 if short else (757 if detail else 461)
+            size = 137 if short else (147 if detail else 200)
+            if not short and not detail:
                 paint(now+1,end,fr"{{\pos({cx},{y-153})\frz4\c&H9EF6AD&\fad(115,55)}}"+mode,style="Label")
             for j, word in enumerate((one,two)):
                 s = min(size + 16*j, int((1730 if short else 1790)/max(len(word),1)))
                 color = "E7FBFF" if j==0 else "48D5FF"
-                cy = y + (126 if short else 185)*j
+                cy = y + (126 if short else (138 if detail else 185))*j
                 paint(now+1+j*3,end,fr"{{\move({cx-88*(1-2*j)},{cy+9},{cx},{cy},0,136)\frz4\fax-0.115\fs{s}\c&H{color}&\fad(55,45)\fscy115\t(0,150,\fscy100)}}"+word)
-            strike(now+6,end,cx-(302 if short else 350), (292 if short else 795), (635 if short else 739))
+            strike(now+6,end,cx-(302 if short else 350), (292 if short else (1020 if detail else 795)), (635 if short else 739))
         now = end
     if short:
         paint(now+3,TOTAL, r"{\pos(540,1610)\frz4\fax-0.1\fs115\fad(80,160)\c&H48D5FF&}THE WILD PATH")
@@ -115,19 +122,8 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text"
     return path.as_posix()
 
 
-def crop(f):
-    if f in (T,D):
-        return "crop=720:944:0:310"
-    if f == F:
-        return "crop=586:954:66:304"
-    if f == R:
-        return "crop=560:854:80:351"
-    if f == A:
-        return "crop=560:730:80:140"
-    return "crop=720:944:0:140"
-
-
 def render(short):
+    WORK.mkdir(parents=True, exist_ok=True)
     ins, graph, parts = [], [], []
     def add(file, *opts):
         i = ins.count('-i')
@@ -135,10 +131,10 @@ def render(short):
         return i
 
     def shot(f, start, n, width):
-        i = add(f, '-ss', str(start), '-t', str(n/30 + .15))
-        graph.append(f"[{i}:v]fps=30,tpad=stop_mode=clone:stop_duration=0.2,trim=end_frame={n},setpts=N/(30*TB),"
-                     f"{crop(f)},scale={width}:{1416 if short else 1080}:force_original_aspect_ratio=increase:flags=lanczos,"
-                     f"crop={width}:{1416 if short else 1080},setsar=1,format=yuv420p[raw{i}]")
+        i = add(f, '-ss', str(start), '-t', str(n/30 + .15), '-threads', '2')
+        height = 1416 if short else 840 if width == 640 else 1080
+        graph.append(f"[{i}:v]fps=30:start_time=0,trim=end_frame={n},setpts=N/(30*TB),"
+                     f"crop=720:944:0:310,scale={width}:{height}:flags=lanczos,setsar=1,format=yuv420p[raw{i}]")
         return f"[raw{i}]"
 
     for idx,(f,start,n,one,two,mode,layout) in enumerate(CUTS):
@@ -150,13 +146,22 @@ def render(short):
         elif isinstance(layout, list):
             left, right = layout
             inputs = shot(*left,n,640)+shot(f,start,n,640)+shot(*right,n,640)
-            graph.append(inputs+"hstack=inputs=3,drawbox=x=638:w=4:h=1080:c=0xffdf82:t=fill,"
-                         "drawbox=x=1278:w=4:h=1080:c=0xffdf82:t=fill"+part)
+            graph.append(inputs+"hstack=inputs=3,drawbox=x=638:w=4:h=840:c=0xffdf82:t=fill,"
+                         "drawbox=x=1278:w=4:h=840:c=0xffdf82:t=fill,pad=1920:1080:0:0:color=0x051f19,"
+                         "drawbox=y=836:h=4:w=1920:c=0xffdf82:t=fill"+part)
         else:
             live = shot(f,start,n,824)
-            graph.append(live+f"split[v{idx}][d{idx}]")
-            graph.append(f"[d{idx}]scale=274:360,crop=274:270:0:'24+18*t',gblur=sigma=2.1,scale=1096:1080,"
-                         f"setsar=1,drawbox=color=0x001d18@0.66:t=fill[shade{idx}]")
+            if idx in DETAIL:
+                graph.append(live+f"split=3[v{idx}][d{idx}][text{idx}]")
+                graph.append(f"[d{idx}]crop=748:428:(iw-ow)/2:'{DETAIL[idx]}',"
+                             f"scale=1096:628:flags=lanczos,setsar=1[detail{idx}]")
+                graph.append(f"[text{idx}]scale=274:360,crop=274:114:0:166,gblur=sigma=5,scale=1096:452,"
+                             f"setsar=1,drawbox=color=0x001d18@0.76:t=fill[wash{idx}]")
+                graph.append(f"[detail{idx}][wash{idx}]vstack,drawbox=y=626:h=4:w=1096:c=0xffdf82:t=fill[shade{idx}]")
+            else:
+                graph.append(live+f"split[v{idx}][d{idx}]")
+                graph.append(f"[d{idx}]scale=274:360,crop=274:270:0:'24+18*t',gblur=sigma=4,scale=1096:1080,"
+                             f"setsar=1,drawbox=color=0x001d18@0.75:t=fill[shade{idx}]")
             side = f"[shade{idx}][v{idx}]" if layout else f"[v{idx}][shade{idx}]"
             graph.append(side+f"hstack,drawbox=x={1093 if layout else 821}:w=6:h=1080:c=0xffdf82:t=fill"+part)
         parts.append(part)
@@ -168,8 +173,13 @@ def render(short):
     else:
         # Keep the logo in the negative space, never over a Tour label.
         starts = [sum(c[2] for c in CUTS[:j]) for j in range(len(CUTS))]
-        sign = lambda want: '+'.join(f'between(n,{s},{s+c[2]-1})' for s,c in zip(starts,CUTS) if c[-1]==want)
-        graph.append(f"[game][logo]overlay=x='if({sign(1)},74,1595)':y=58:enable='{sign(0)}+{sign(1)}'[branded]")
+        def times(layout):
+            return '+'.join(
+                f'between(n,{s},{s+c[2]-1})' for j,(s,c) in enumerate(zip(starts,CUTS))
+                if j not in DETAIL and (2 if isinstance(c[-1], list) else c[-1]) == layout
+            )
+        graph.append(f"[game][logo]overlay=x='if({times(0)},1595,74)':y='if({times(2)},897,58)':"
+                     f"enable='{times(0)}+{times(1)}+{times(2)}'[branded]")
     card = add("store-assets/wild-path-icon/Garden-Ninja-Wild-Path-1024.png" if short else
                "store-assets/wild-path/garden-ninja-banner.png", '-loop','1','-framerate','30','-t','3.5')
     if short:
@@ -181,7 +191,7 @@ def render(short):
         graph.append(f"[{card}:v]scale=2160:1080:flags=lanczos,crop=1920:1080:70:0[last]")
     graph.append(f"[last]trim=end_frame={END},setpts=N/(30*TB),format=yuv420p,setsar=1[finish]")
     graph.append(f"[branded][finish]concat=n=2:v=1:a=0,ass={typography(short)},fps=30,format=yuv420p[out]")
-    score = add(next(WORK.glob("music-*.wav")))
+    score = add(next(MUSIC.glob("music-*.wav")))
     graph.append(f"[{score}:a]aresample=48000,volume=0.90,atrim=duration=30.4,afade=t=out:st=29.40:d=1[m]")
     mix = '[m]'
     for i,(idx,offset,sfx,gain) in enumerate(HITS):

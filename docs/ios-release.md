@@ -1,18 +1,19 @@
 # Garden Ninja on iOS
 
-The iOS target shares the existing arcade, harvest garden, six garden tiers,
-upgrades, demo, audio and local saves with Android. It supports iPhone and iPad
-in portrait, starting at iOS 15. The bundle ID is
-`com.corsairlabs.gardenNinja` (Apple bundle IDs cannot contain underscores).
-Progress stays on each device. On iOS, the optional Game Center button opens
-Apple's player authentication and dashboard through GameKit. Earned arcade
-records and garden milestones are queued locally and retried after sign-in or
-when the app resumes. This does not introduce cloud saves or cross-store purchases.
+Version `1.4.0+100052` opens directly into Wild Path on iOS and Android.
+The shared canvas runs 100 timed levels in ten chapters, with a demo for
+each level and a tour of all ten challenges. The iOS app supports portrait
+play on iPhone and iPad starting at iOS 15. The bundle ID is
+`com.corsairlabs.gardenNinja`.
 
-Apple playback uses AAC/M4A music and PCM/WAV sound effects converted from the
-existing Ogg originals, because AVPlayer rejected the Ogg files in the simulator.
-Android and other platforms retain their existing assets. The audio asset test
-checks that every original has a corresponding Apple file with the right container.
+The device keeps the selected level, best times, stars, balances and audio
+preferences. The optional Game Center button in Settings opens Apple's
+player authentication and dashboard through GameKit. Wild Path scores
+use ten points per star. The app queues scores locally and retries after
+sign-in or when the app resumes. Progress stays on the device.
+
+The Flutter host plays `wild_path.m4a` on iOS and `wild_path.ogg` on Android.
+The canvas supplies sound effects independently of the music toggle.
 
 ## Release pipelines
 
@@ -57,8 +58,7 @@ The signed archive is checked again using its compiled Info.plist before upload.
 [Apple requirements](https://developer.apple.com/app-store/submitting/),
 [GitHub Xcode 27 image](https://github.blog/changelog/2026-10-15-xcode-27-runner-image-generally-available/).
 
-The Apple app record is **Garden Ninja: Harvest & Slice**, app ID
-`6834694197`, on team `5MST9WC27Z`:
+Use the existing Garden Ninja app record, ID `6834694197`, on team `5MST9WC27Z`.
 [App Store Connect](https://appstoreconnect.apple.com/apps/6834694197/distribution).
 
 The Apple workflow uses a macOS/Xcode runner. It fetches signing assets with
@@ -91,52 +91,37 @@ in the release workflow.
 
 ### Store screenshots and preview
 
-`store-assets/apple/manifest.json` maps 48 English current-game screenshots to
-12 supported iPhone/iPad display types. Two native iOS gameplay recordings supply
-three preview slots: the two modern iPhone display groups and 13-inch iPad. All 51 Apple
-asset resources were uploaded and verified COMPLETE on 2026-11-15.
-All new screenshot rendering, video processing and media uploads are local;
-no GitHub runner creates screenshots or videos. The former media-capture and
-media-publish workflows have been removed. Existing native gameplay recordings
-remain the source for previews, with no Android UI or Google Play calls to action.
+The [Apple manifest](../store-assets/apple/manifest.json) lists seven English
+screenshots for each of 12 iPhone and iPad sizes. The [Duo manifest](../store-assets/apple/duo-manifest.json)
+adds seven each for the 1398 × 2034 outer and 2007 × 2853 inner displays.
+That gives 98 local screenshots. Select a mix of both Duo sizes within
+the shared media group's slot limit.
 
-Recreate the screenshots locally:
+The [29.5-second Apple previews](../store-assets/apple/previews/en-US/)
+use two encodes. Use the 886 × 1920 portrait file for compatible iPhone
+groups and once for the shared Duo group. Use the 1200 × 1600 version for
+the large iPad. Keep the [Corsair Labs trailer](https://www.youtube.com/watch?v=fB9k82uuL9A)
+for YouTube and Google Play. Apple preview slots take video files.
 
-```powershell
-flutter test test/store_media/apple_store_capture_test.dart --dart-define=CAPTURE_APPLE_STORE=true --dart-define=STORE_SCREENSHOTS=true
-python tooling/prepare_apple_screenshots.py
-python tooling/prepare_duo_media.py
+The [media guide](../store-assets/wild-path/README.md) explains how to
+render these assets locally from Android recordings of the shared Wild Path
+canvas. Compare the footage with the signed iOS build before review. To
+check the Tour on a local Mac, boot a simulator, run `flutter devices` and
+substitute its ID in this command. Use `simctl` separately to record if needed.
+
+```sh
+flutter test integration_test/apple_preview_test.dart -d SIMULATOR_ID --dart-define=STORE_SCREENSHOTS=true
 ```
 
-The harness renders the shipped Flutter widgets/assets at each exact resolution.
-For just Duo, add `--plain-name "capture DUO_"` to the Flutter command. Its four
-screens per display use opaque RGB images: outer 1398x2034 and inner 2007x2853.
-`store-assets/apple/duo-manifest.json` records the local sources. App Store Connect
-has one Duo media group accepting both display sizes. Its preview uses Apple's
-accepted 886x1920 portrait resolution for **both** displays; do not stretch video
-to screenshot dimensions or upload duplicate clips into that shared group.
-[Apple screenshots](https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications/),
-[Apple previews](https://developer.apple.com/help/app-store-connect/reference/app-information/app-preview-specifications/).
+Verify processing in App Store Connect, then attach the selected media
+and [listing copy](../store-assets/wild-path/apple-listing.json) to the
+editable Wild Path version. Asset Library staging alone leaves the current
+listing unchanged. Keep the Marketing URL on the
+[developer website](https://corsairlabs.com/garden-ninja) so ad networks
+can discover the root app-ads.txt file.
 
-Upload via the visible App Store Connect media slots, preserving existing assets.
-Standard display types can also use the local `tooling/upload_apple_media.py`
-uploader. Do not guess undocumented Duo API enum values. Recheck Apple's
-processing status after uploading; a local file alone is not a completed upload.
-
-The [Corsair Labs Wild Path trailer](https://www.youtube.com/watch?v=fB9k82uuL9A)
-goes with version 1.4.0. Apple preview slots take 15–30 second video files.
-The [Wild Path media notes](../store-assets/wild-path/README.md) describe the
-shared gameplay captures, display groups and version assignment.
-The Apple Marketing URL points to [Garden Ninja’s developer page](https://corsairlabs.com/garden-ninja).
-Keeping the developer domain also preserves discovery of the root app-ads.txt seller file.
-
-### Earlier capture workflow
-Native iOS recordings use the same harvest/arcade gameplay theme.
-On a local Mac, record with the existing integration-test scenario, then run `tooling/encode_apple_previews.py` with
-`--iphone` and `--ipad` paths. It removes the recorder's opening warm-up and
-encodes real gameplay as 15–30 second H.264/AAC clips without test crosshairs.
-The encoder also updates the media manifest for the local uploader.
-[Apple's video requirements](https://developer.apple.com/help/app-store-connect/reference/app-information/app-preview-specifications).
+[Apple screenshot specifications](https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications/)
+and [preview specifications](https://developer.apple.com/help/app-store-connect/reference/app-information/app-preview-specifications/).
 
 ### GitHub configuration
 
@@ -260,8 +245,7 @@ The Podfile includes LevelPlay SDK 9.4.0 through Flutter, Meta adapter 5.4.0.0
 (Unity Ads 4.19.0). Their native integration is separate from network approval
 and actual fill. Without an iOS key, ads and consent prompts stay off.
 
-Create a separate **iOS app** in LevelPlay, separate iOS network apps/placements,
-and supply these build definitions when the iOS inventory is ready:
+For a local device build, supply the existing iOS inventory using these definitions.
 
 ```sh
 flutter build ios --release --no-codesign \
@@ -279,7 +263,7 @@ enabled on Android need their own iOS adapters and dashboard setup.
 
 Before SDK initialization, the native bridge waits for an active app and
 InMobi CMP 2.4.2 to resolve the published iOS property's GDPR/US choices.
-The home menu's **Ad privacy** control reopens those choices. Ad views and
+The **Ad privacy** control in Settings reopens those choices. Ad views and
 preloaded videos are cleared while choices change. CMP failures leave ads off
 and gameplay available. ATT is requested only when consent permits tracking;
 declining ATT still permits gameplay and nontracking requests. Meta's tracking
@@ -303,20 +287,17 @@ answers in `docs/ios-app-privacy.md` were published in App Store Connect on
 2026-11-14. Device ID and Advertising Data are the two declared tracking types.
 Test all three ad formats and privacy-choice changes on a signed iPhone.
 
-## When an Apple account is ready
+## Signed device checks
 
-1. Register the bundle ID and create Garden Ninja in App Store Connect.
-2. Select the development team and signing profile in Xcode. No team or signing
-   secrets are committed here.
-3. Pass the numeric App Store ID with `--dart-define=APP_STORE_ID=1234567890`.
-   Until then, the manual Rate App button is hidden on iOS. Native automatic
-   review requests use StoreKit; Apple decides whether to display them.
-4. Complete screenshots, age rating, support/privacy URLs, privacy disclosures
-   and export-compliance answers for the actual release configuration.
-5. Run `flutter build ipa --release --build-number=NEXT_BUILD_NUMBER` with the
-   same iOS ad definitions, if enabled, and upload with Xcode Organizer or
-   Transporter. Test both games, saves, audio, interruptions, safe areas and
-   ad callbacks on a real iPhone/iPad before requesting App Store review.
+1. Use the existing team and signing profile in Xcode. For a local signed
+   build, pass `--dart-define=APP_STORE_ID=6834694197` and the iOS ad
+   definitions. StoreKit decides whether to display automatic review prompts.
+2. Test fresh installs and upgrades on a real iPhone and iPad. Confirm the
+   selected level, stars, best times and audio choices survive a restart.
+3. Check Tour, Demo, controls, safe areas, interruptions, Game Center,
+   purchase restoration and ad callbacks. Confirm demos award no stars.
+4. Check the version's media, age rating, support and privacy URLs, privacy
+   disclosures and export-compliance answers before requesting review.
 
 References: [Flutter iOS deployment](https://docs.flutter.dev/deployment/ios),
 [LevelPlay Flutter mediation](https://docs.unity.com/en-us/grow/levelplay/sdk/flutter/mediation-networks),
