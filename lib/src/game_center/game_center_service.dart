@@ -10,6 +10,9 @@ import 'package:shared_preferences/shared_preferences.dart';
 class GameCenterService {
   static const channel = MethodChannel('garden_ninja/game_center');
   static const saveKey = 'garden_ninja_game_center_v1';
+  // The arcade leaderboard tracks stars, not spendable or ad-earned points.
+  static const pointsPerStar = 100;
+  int get arcadeScore => _arcadeScore;
   static bool get supported =>
       !kIsWeb && defaultTargetPlatform == TargetPlatform.iOS;
 
@@ -41,6 +44,10 @@ class GameCenterService {
       value is num && value.isFinite
       ? value.toInt().clamp(0, maximum)
       : fallback;
+
+  void recordWildPathStars(int stars) {
+    recordArcadeScore(stars * pointsPerStar);
+  }
 
   void recordArcadeScore(int score) {
     if (!supported || score <= _arcadeScore) return;

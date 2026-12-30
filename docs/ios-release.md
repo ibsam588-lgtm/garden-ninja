@@ -9,7 +9,8 @@ play on iPhone and iPad starting at iOS 15. The bundle ID is
 The device keeps the selected level, best times, stars, balances and audio
 preferences. The optional Game Center button in Settings opens Apple's
 player authentication and dashboard through GameKit. Wild Path scores
-use ten points per star. The app queues scores locally and retries after
+use 100 points per star, reaching 10,000 at 100 stars. Redeeming a shield
+or watching an ad never changes the score. The app queues scores locally and retries after
 sign-in or when the app resumes. Progress stays on the device.
 
 The Flutter host plays `wild_path.m4a` on iOS and `wild_path.ogg` on Android.

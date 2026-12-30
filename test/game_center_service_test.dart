@@ -49,6 +49,21 @@ void main() {
     debugDefaultTargetPlatformOverride = null;
   });
 
+  test('Wild Path reaches the 10,000 achievement at 100 stars', () async {
+    authenticated = true;
+    service.recordWildPathStars(99);
+    expect(service.arcadeScore, 9900);
+    service.recordWildPathStars(100);
+    await pumpEventQueue();
+    final report = calls.lastWhere((call) => call.method == 'report');
+    expect(report.arguments['arcadeScore'], 10000);
+    service.recordWildPathStars(300);
+    await pumpEventQueue();
+    service = GameCenterService()..initialize(prefs);
+    service.recordWildPathStars(10);
+    expect(service.arcadeScore, 30000);
+  });
+
   test('Android never calls GameKit or creates a service save', () async {
     debugDefaultTargetPlatformOverride = TargetPlatform.android;
     service.initialize(prefs);
