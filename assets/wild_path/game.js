@@ -54,7 +54,7 @@ const native=!!window.WildPath;
 function post(type,fields={}){
  if(native)window.WildPath.postMessage(JSON.stringify({type,...fields}))
 }
-let run=0,profile;
+let run=0,profile,inHub=false;
 function save(){profile.level=level;post('select',{level})}
 const count=()=>profile.stars.filter(Boolean).length;
 function say(s,d=1.1){notice=s;until=now+d}
@@ -148,10 +148,12 @@ function pause(){
  choice('pause','Level '+fmt(level+1)+' · '+taskAt(level),nameAt(level),controls[kind]+(native?'':' '+kb[kind]+'.'),mode==='ready'?'Got it':'Resume',mode==='ready'?'Watch demo':'Restart')
 }
 function showGarden(){
+ if(native&&profile.hub){openHub('garden');return}
  choice('garden','Your garden',count()+' flowers',profile.stars.reduce((a,b)=>a+b,0)+' stars earned. Each level grows a new flower. Replay with all three hearts to earn three stars.','Keep playing','Find a new level');paint()
 }
 function switchBook(){
  if(loading)return;
+ if(native&&profile.hub){openHub('levels');return}
  if(getComputedStyle(ui.book).display==='none'){
   game.classList.add('open');$('.arena').inert=true;held=null;
   if(mode==='run'&&kind===3)mission.up(pt(0,0));
@@ -270,7 +272,7 @@ function effects(){
  feedback()
 }
 function step(dt){
- if(panel||game.classList.contains('open'))return;
+ if(inHub||panel||game.classList.contains('open'))return;
  now+=dt;particles(dt);
  if(mode==='end'){
   age+=dt;
@@ -313,7 +315,7 @@ function point(e){
  const b=cv.getBoundingClientRect();
  return pt(clamp((e.clientX-b.left)*432/b.width,0,432),clamp((e.clientY-b.top)*690/b.height,4,594))
 }
-const valid=()=>!loading&&!panel&&mode!=='end'&&!game.classList.contains('open');
+const valid=()=>!inHub&&!loading&&!panel&&mode!=='end'&&!game.classList.contains('open');
 cv.onpointerdown=e=>{
  if(!valid()||held!==null||e.button>0)return;
  if(watching)loadLevel(level);
@@ -333,9 +335,16 @@ document.addEventListener('keydown',e=>{
 });
 document.addEventListener('keyup',e=>{if(valid())mission.keyUp?.(e.key)});
 document.addEventListener('visibilitychange',()=>{last=0;if(document.hidden&&mode==='run'&&!panel&&!game.classList.contains('open'))pause()});
+let framePending=false;
+function requestFrame(){
+ if(framePending||inHub)return;
+ framePending=true;requestAnimationFrame(frame)
+}
 function frame(t){
+ framePending=false;
  if(!root.isConnected)return;
- const delay=t-last;if(last&&delay<(mode==='run'?14.6:30)){requestAnimationFrame(frame);return}
+ if(inHub)return;
+ const delay=t-last;if(last&&delay<(mode==='run'?14.6:30)){requestFrame();return}
  const dt=last?min(.16,delay/1000):0;last=t;
  if(!document.hidden&&!game.classList.contains('open')&&(!panel||panel==='garden')){
   if(!panel)for(let n=ceil(dt*60),i=0;i<n;i++)step(dt/n);
@@ -343,7 +352,7 @@ function frame(t){
   if(!panel&&mode!=='end')updateText();
   paint()
  }
- requestAnimationFrame(frame)
+ requestFrame()
 }
 function boot(){
  buildBook();ui.brand.src=art.mark;
@@ -352,16 +361,37 @@ function boot(){
   const im=img[k]=new Image();
   im.onload=()=>{
    if(--pending)return;
-   loading=false;loadLevel(profile.level);requestAnimationFrame(frame);
+   loading=false;loadLevel(profile.level);requestFrame();
    post('loaded')
   };
   im.onerror=()=>{post('error');ui.prompt.textContent='Reopen to load the garden'};im.src=source
  }
 }
+// Park the local canvas while Flutter owns the screen. Resuming a scored
+// challenge must preserve its run id, timer, input state and remaining lives.
+function openHub(tab){
+ if(loading||inHub||!profile.hub)return;
+ const resume=mode==='run'&&!watching;
+ if(mode==='run'&&!panel)pause();
+ inHub=true;
+ post('hub',{tab,resume})
+}
 window.gardenHost={
  init(data){
   if(profile)return;
-  profile=data;boot()
+  profile=data;
+  if(native&&profile.hub)root.classList.add('has-hub');
+  boot()
+ },
+ home(){openHub('home')},
+ enter(action,index){
+  if(loading||!profile.hub||!Number.isInteger(index)||index<0||index>99)return;
+  inHub=false;last=0;
+  if(action==='resume'&&mode==='run'&&!watching&&panel==='pause')closeDialog();
+  else if(action==='tour'){tourStart=index;loadLevel(0,true,false,true)}
+  else if(action==='demo')loadLevel(index,true);
+  else {loadLevel(index);start()}
+  requestFrame()
  },
  shield(enabled){profile.shield=enabled;if(!loading)sync()},
  pause(){if(!loading&&mode==='run'&&!game.classList.contains('open'))pause()},
@@ -372,6 +402,7 @@ window.gardenHost={
   else if(mode==='end'||panel==='garden')loadLevel(touring?tourStart:level);
   else if(watching)loadLevel(touring?tourStart:level);
   else if(mode==='run')pause();
+  else if(profile.hub)openHub('home');
   else post('exit')
  },
 };

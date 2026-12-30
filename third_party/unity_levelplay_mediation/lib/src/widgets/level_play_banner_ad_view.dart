@@ -69,12 +69,32 @@ class LevelPlayBannerAdViewState extends State<LevelPlayBannerAdView> {
   String _adId = "";
 
   Future<void> _onPlatformViewCreated(int id) async {
+    if (!mounted) return;
     final String methodChannelName = '${viewType}_$id';
+    channel?.setMethodCallHandler(null);
     channel = MethodChannel(methodChannelName);
     channel!.setMethodCallHandler(_onNativeAdMethodCall);
-    _adId = await channel?.invokeMethod('getAdId');
+    final source = channel!;
+    String? idValue;
+    try {
+      idValue = await source.invokeMethod<String>('getAdId');
+    } catch (_) {
+      if (!mounted || source != channel) return;
+      rethrow;
+    }
+    if (!mounted || source != channel) return;
+    _adId = idValue ?? '';
     // Notify on ad view creation
     widget.onPlatformViewCreated?.call();
+  }
+
+  @override
+  void dispose() {
+    // Both native platform views destroy the ad when released. Drop the Dart
+    // callback as well so dismissed banners are not retained by the messenger.
+    channel?.setMethodCallHandler(null);
+    channel = null;
+    super.dispose();
   }
 
   Future<void> loadAd() async => await channel?.invokeMethod('loadAd');

@@ -113,3 +113,11 @@ button{cursor:pointer}
  #gn-wild-path .arena {--u:min(.574vw,.62vh,4.29px)}
  #gn-wild-path .book {--u:min(.426vw,.46vh,3.18px)}
 }
+
+/* Flutter owns chapter navigation on phones and on wide tablet layouts. */
+#gn-wild-path.has-hub{width:min(100vw,62.6vh)}
+#gn-wild-path.has-hub .arena{--u:min(1vw,.626vh)}
+#gn-wild-path.has-hub .expedition{display:block;max-width:none}
+#gn-wild-path.has-hub .book,#gn-wild-path.has-hub .bar .forward{display:none}
+#gn-wild-path.has-hub .bar .levels{display:flex}
+#gn-wild-path.has-hub .bar .action.solo{grid-column:auto}

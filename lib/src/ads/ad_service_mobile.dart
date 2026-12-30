@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:garden_ninja/src/ads/ad_load_gate.dart';
 import 'package:garden_ninja/src/ads/ad_age_range.dart';
+import 'package:garden_ninja/src/ads/banner_slot.dart';
 import 'package:garden_ninja/src/ads/levelplay_config.dart';
 import 'package:unity_levelplay_mediation/unity_levelplay_mediation.dart';
 
@@ -419,98 +420,50 @@ class AdService {
   }
 }
 
-class GardenNinjaBannerAd extends StatefulWidget {
+class GardenNinjaBannerAd extends StatelessWidget {
   const GardenNinjaBannerAd({required this.placementName, super.key});
 
   final String placementName;
+  static final _retry = BannerRetry();
 
-  @override
-  State<GardenNinjaBannerAd> createState() => _GardenNinjaBannerAdState();
-}
-
-class _GardenNinjaBannerAdState extends State<GardenNinjaBannerAd> {
-  final GlobalKey<LevelPlayBannerAdViewState> _bannerKey =
-      GlobalKey<LevelPlayBannerAdViewState>();
-  late final _LevelPlayBannerListener _listener;
-  Timer? _retryTimer;
-  bool _platformReady = false;
-
-  @override
-  void initState() {
-    super.initState();
-    _listener = _LevelPlayBannerListener(
-      onLoaded: () {
-        _retryTimer?.cancel();
-        _retryTimer = null;
-      },
-      onFailed: (error) {
-        AdService._log('Banner failed: $error');
-        _scheduleRetry();
-      },
-    );
-  }
-
-  void _loadBanner() {
-    if (!mounted || !_platformReady || !AdService.hasBannerAds) {
-      return;
-    }
-    unawaited(
-      (_bannerKey.currentState?.loadAd() ?? Future<void>.value()).catchError((
-        Object error,
-      ) {
-        AdService._log('Banner load request failed: $error');
-        _scheduleRetry();
-      }),
-    );
-  }
-
-  void _scheduleRetry() {
-    _retryTimer?.cancel();
-    _retryTimer = Timer(const Duration(seconds: 20), _loadBanner);
-  }
-
-  @override
-  void dispose() {
-    _retryTimer?.cancel();
-    unawaited(_bannerKey.currentState?.destroy() ?? Future<void>.value());
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    if (!AdService.hasBannerAds) {
-      return const SizedBox.shrink();
+  Widget _createView(VoidCallback loaded, VoidCallback failed) {
+    final key = GlobalKey<LevelPlayBannerAdViewState>();
+    void onError(Object error) {
+      AdService._log('Banner "$placementName" failed: $error');
+      failed();
     }
 
-    // Scaffold gives bottomNavigationBar loose vertical constraints. Bound the
-    // platform view to its real slot so it cannot expand over the game.
-    return SizedBox(
-      height: LevelPlayAdSize.BANNER.height.toDouble(),
-      child: ColoredBox(
-        color: const Color(0xF20B2011),
-        child: Center(
-          child: SizedBox(
-            width: LevelPlayAdSize.BANNER.width.toDouble(),
-            height: LevelPlayAdSize.BANNER.height.toDouble(),
-            child: LevelPlayBannerAdView(
-              key: _bannerKey,
-              adUnitId: AdService._bannerAdUnitId,
-              adSize: LevelPlayAdSize.BANNER,
-              listener: _listener,
-              placementName: AdService._defaultPlacement,
-              onPlatformViewCreated: () {
-                _platformReady = true;
-                AdService._log(
-                  'Loading banner request "${widget.placementName}".',
-                );
-                _loadBanner();
-              },
-            ),
-          ),
-        ),
-      ),
+    return LevelPlayBannerAdView(
+      key: key,
+      adUnitId: AdService._bannerAdUnitId,
+      adSize: LevelPlayAdSize.BANNER,
+      listener: _LevelPlayBannerListener(onLoaded: loaded, onFailed: onError),
+      // Local placement names aren't necessarily provisioned by the network.
+      placementName: AdService._defaultPlacement,
+      onPlatformViewCreated: () {
+        final state = WidgetsBinding.instance.lifecycleState;
+        if (!AdService.hasBannerAds || state != AppLifecycleState.resumed) {
+          return;
+        }
+        final ad = key.currentState;
+        if (ad != null) unawaited(ad.loadAd().catchError(onError));
+      },
     );
   }
+
+  @override
+  Widget build(BuildContext context) => ValueListenableBuilder<int>(
+    valueListenable: AdService.availability,
+    builder: (context, _, _) {
+      if (!AdService.hasBannerAds) return const SizedBox.shrink();
+      final size = LevelPlayAdSize.BANNER;
+      return BannerSlot(
+        retry: _retry,
+        size: Size(size.width.toDouble(), size.height.toDouble()),
+        createView: _createView,
+      );
+    },
+  );
 }
 
 class _LevelPlayInterstitialAdHandle

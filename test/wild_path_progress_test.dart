@@ -8,6 +8,23 @@ void main() {
 
   setUp(() => progress = WildPathProgress.fromJson(null));
 
+  test(
+    'continue finds an open level then improves stars after all flowers bloom',
+    () {
+      expect(progress.nextChallenge, 0);
+      final records = List.filled(100, 3)
+        ..[1] = 2
+        ..[3] = 0;
+      WildPathProgress restore() =>
+          WildPathProgress.fromJson({'level': 99, 'stars': records});
+      expect(restore().nextChallenge, 3);
+      records[3] = 3;
+      expect(restore().nextChallenge, 1);
+      records[1] = 3;
+      expect(restore().nextChallenge, 99);
+    },
+  );
+
   test('missing or invalid saves start at level zero with 100 records', () {
     for (final data in [
       null,

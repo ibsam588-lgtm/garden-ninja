@@ -16,6 +16,21 @@ class WildPathProgress {
   int? _activeRun;
 
   int get level => _level;
+  int get lastRun => _lastRun;
+  int starsAt(int index) => _stars[index];
+  int bestTenthsAt(int index) => _best[index];
+
+  /// Continue from the selected challenge, skipping flowers already grown.
+  /// Once the garden is full, suggest improving an imperfect star record.
+  int get nextChallenge {
+    final target = completed == levelCount ? 3 : 1;
+    for (var offset = 0; offset < levelCount; offset++) {
+      final index = (_level + offset) % levelCount;
+      if (_stars[index] < target) return index;
+    }
+    return _level;
+  }
+
   // A new canvas starts its run sequence at one, including after a WebView retry.
   void resetSession() {
     _lastRun = 0;
@@ -36,10 +51,10 @@ class WildPathProgress {
   }
 
   Map<String, Object> toJson() => {
-        'level': _level,
-        'stars': _stars.toList(),
-        'best': _best.toList(),
-      };
+    'level': _level,
+    'stars': _stars.toList(),
+    'best': _best.toList(),
+  };
 
   bool select(int level) {
     if (!_validLevel(level)) return false;
