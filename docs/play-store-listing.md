@@ -1,53 +1,50 @@
-# Garden Ninja Play Store Listing
+# Garden Ninja: Wild Path on Google Play
 
-Use these values in Google Play Console. Replace all `TODO` items before submitting the app for review.
+Use this listing with the Wild Path-only build `1.4.0+100052`. The
+[English listing](../fastlane/metadata/android/en-US/) and
+[ten translations](../fastlane/metadata/android/) each contain a title,
+short description, full description and phone gallery. Check the build,
+listing and media together before submitting the draft for review.
 
-## App Setup
+## App details
 
-- App name: Garden Ninja
-- Default language: English (United States)
-- App or game: Game
-- Free or paid: Free
-- Category: Casual
-- Tags to consider: Action, Casual, Single player, Offline, Stylized
-- Package name: `com.gardenninja.garden_ninja`
-- Contact email: `ibsam588@gmail.com`
-- Website: TODO_WEBSITE_URL
-- Privacy policy URL: `https://github.com/ibsam588-lgtm/garden-ninja/blob/main/docs/privacy-policy.md`
+| Field | Value |
+| --- | --- |
+| Title | Garden Ninja: Wild Path |
+| Android package | `com.gardenninja.garden_ninja` |
+| Default language | English (United States) |
+| Type and category | Free game, Casual |
+| Contact | ibsam588@gmail.com |
+| Website | [Garden Ninja](https://corsairlabs.com/garden-ninja) |
+| Privacy policy | [Garden Ninja privacy policy](https://corsairlabs.com/garden-ninja-privacy-policy) |
 
-## Store Listing
+## Media
 
-The [Wild Path trailer](https://www.youtube.com/watch?v=fB9k82uuL9A) shows all ten challenges across 100 levels, 60-second rescues, ninja selection and the timed Terrace Garden puzzles. Use this media with version 1.4.0. Keep the [1.3.0 trailer](https://www.youtube.com/watch?v=fHBrNpBbFAA) with the previous version.
+Use the [Corsair Labs trailer](https://www.youtube.com/watch?v=wF6j2xFIOpw)
+for the video field. It shows the ten Wild Path challenges and the Dragon Crown
+finale. Check playback from the listing preview.
 
-The [Play listing metadata](../fastlane/metadata/android/) contains the localized galleries and shared feature graphic. See the [media notes](../store-assets/wild-path/README.md) for capture sources and display sizes.
+- Use the 512 × 512 icon and 1024 × 500 feature graphic.
+- Keep the seven phone screenshots in this order across languages. Start
+  with Thornjaw, Golden Current and Dragon Crown, then show Seed Slide,
+  Night Watch, Sakura Siege and Bamboo Dash.
+- The English listing includes seven screenshots each for 7-inch and
+  10-inch tablets, plus three foldable layouts.
 
-## Required Graphic Assets
+See the [capture and export instructions](../store-assets/wild-path/README.md)
+to regenerate the media locally.
 
-- App icon: 512 x 512 PNG
-- Feature graphic: 1024 x 500 PNG or JPG
-- Phone screenshots: at least 2 gameplay/listing screenshots
-- Tablet screenshots: recommended if tablet support stays enabled
+## Before review
 
-Lead with Thornjaw, Golden Current and Dragon Crown, then show Slicer, Night Watch, Terrace Garden and Bamboo Dash.
+Check the ads declaration against LevelPlay banners, interstitials and
+optional rewarded videos. Verify the one-time Remove Ads product and restore
+flow. Compare Data safety answers against the [privacy policy](privacy-policy.md)
+and the SDKs in the release build. Open the data deletion URL in a signed-out
+browser and confirm that the page identifies this game and explains how to
+request deletion.
 
-## App Content Forms
-
-These are the recommended first-release answers based on the current app. Recheck them before submission if ads, analytics, purchases, accounts, leaderboards, cloud saves, multiplayer, or external links are added.
-
-- App access: All features are available without login or special access.
-- Ads: Yes (LevelPlay mediation banners, interstitials, and rewarded videos).
-- Privacy policy: `https://github.com/ibsam588-lgtm/garden-ninja/blob/main/docs/privacy-policy.md`
-- Data safety: No data collected and no data shared.
-- Data deletion: Not applicable while there is no account system and no collected user data.
-- Target audience: 13+ recommended for the first public release.
-- News app: No.
-- Government app: No.
-- Financial features: None.
-- Health features: None.
-- Content rating notes: Casual fantasy/action gameplay; cartoon weeds are slashed; no blood, gore, gambling, user-generated content, real-money rewards, or user chat.
-
-## First Release Notes
+## Suggested release notes
 
 ```text
-Garden Ninja's first playable release is ready with swipe-to-slash gameplay, animated weeds, garden damage, power-ups, rewards, and multiple garden backgrounds.
+Wild Path is now the full game. Explore 100 timed levels in 10 chapters, watch a demo for any challenge and grow a flower for each level you clear. Replay levels to improve your time and earn up to three stars.
 ```

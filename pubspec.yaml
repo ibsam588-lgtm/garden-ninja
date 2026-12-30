@@ -1,5 +1,5 @@
 name: garden_ninja
-description: "A swipe-action Flutter game where you slash weeds and protect the garden."
+description: "Garden Ninja: Wild Path. Grow a garden through 100 timed ninja challenges."
 # The following line prevents the package from being accidentally published to
 # pub.dev using `flutter pub publish`. This is preferred for private packages.
 publish_to: 'none' # Remove this line if you wish to publish to pub.dev
@@ -16,7 +16,7 @@ publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 # https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Articles/CoreFoundationKeys.html
 # In Windows, build-name is used as the major, minor, and patch parts
 # of the product and file versions while build-number is used as the build suffix.
-version: 1.4.0+100051
+version: 1.4.0+100052
 
 environment:
   sdk: ^3.12.2
@@ -73,17 +73,11 @@ flutter:
   uses-material-design: true
 
   assets:
-    - assets/images/backgrounds/
-    - assets/images/fx/
-    - assets/images/icons/
-    - assets/images/splash/
-    - assets/images/sprites/
-    - assets/images/sprites/slicer/
-    - assets/images/terrace/
+    - assets/images/icons/app_icon_b.png
     - assets/wild_path/
     - assets/wild_path/art/
-    - assets/audio/music/
-    - assets/audio/sfx/
+    - assets/audio/music/wild_path.ogg
+    - assets/audio/music/wild_path.m4a
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images

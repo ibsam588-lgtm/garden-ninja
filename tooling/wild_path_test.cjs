@@ -16,7 +16,7 @@ const noop = () => {};
 const launch = new Function('window', 'document', 'Image', 'matchMedia', 'getComputedStyle',
   'requestAnimationFrame', 'Math', sources.join('\n;\n') + `
     return {
-      ui, cv, paint, step, updateText, loadLevel, start, count, nameAt, taskAt,
+      ui, cv, hit, paint, step, updateText, loadLevel, start, count, nameAt, taskAt,
       get state() {
         return {level, chapter, kind, mode, panel, elapsed, remaining, watching,
           mission, hearts, profile, loading};
@@ -155,7 +155,7 @@ for (const rates of [[60], [30, 48, 40, 56, 25, 24]]) {
     const game = browser({native: rates.length > 1});
     for (let i = 0; i < 100; i++) {
       game.loadLevel(i);
-      game.ui.action.onclick();
+      game.ui.demo.onclick();
       assert.equal(game.state.watching, true);
       play(game, rates);
       assert.equal(game.count(), 0);
@@ -243,7 +243,7 @@ test('taking over a puzzle demo resets its timer, and menus do not consume play 
   game.loadLevel(2); // Bamboo Spring stays playable until the timer expires.
   ui.sound.onclick();
   assert.deepEqual(game.events.at(-1), {type: 'effects', enabled: false});
-  ui.action.onclick();
+  ui.demo.onclick();
   for (let i = 0; i < 30; i++) game.step(1 / 60);
   const touch = {pointerId: 2, clientX: 40, clientY: 140, button: 0};
   cv.onpointerdown(touch);
@@ -264,4 +264,36 @@ test('taking over a puzzle demo resets its timer, and menus do not consume play 
   assert.deepEqual(game.events.filter(e => e.type === 'result'), [
     {type: 'result', run: 1, level: 2, stars: 0, tenths: 600}
   ]);
+});
+
+
+test('a leaf shield persists through demo hits and blocks exactly one player hit', () => {
+  const game = browser({native: true});
+  game.host.shield(true);
+  game.ui.demo.onclick();
+  game.hit({x: 15, y: 10});
+  assert.equal(game.state.profile.shield, true);
+  game.host.back();
+  game.ui.action.onclick();
+  game.hit({x: 15, y: 10});
+  assert.equal(game.state.hearts, 3);
+  game.hit({x: 15, y: 10});
+  assert.equal(game.state.hearts, 2);
+  assert.equal(game.events.filter(e => e.type === 'block').length, 1);
+});
+
+test('Play starts a scored run and Back respects the current screen', () => {
+  const game = browser({native: true}), {ui, host} = game;
+  host.back();
+  assert.deepEqual(game.events.at(-1), {type: 'exit'});
+  ui.demo.onclick();
+  host.back();
+  assert.equal(game.state.mode, 'ready');
+  ui.action.onclick();
+  assert.deepEqual(game.events.at(-1), {type: 'start', run: 1, level: 0});
+  host.back();
+  assert.equal(game.state.panel, 'pause');
+  host.back();
+  assert.equal(game.state.mode, 'run');
+  assert.equal(game.events.filter(e => e.type === 'exit').length, 1);
 });

@@ -1,2116 +1,541 @@
 [
   {
     "locale": "en-US",
-    "value": "Garden\nNINJA",
-    "width": 366,
-    "height": 229,
-    "size": 110
+    "file": "01-thornjaw.jpg",
+    "value": "100 WILD\nLEVELS",
+    "width": 703,
+    "height": 247
   },
   {
     "locale": "en-US",
-    "value": "Terrace Garden\n60 timed puzzles",
-    "width": 316,
-    "height": 94,
-    "size": 40
-  },
-  {
-    "locale": "fr-FR",
-    "value": "Fais fleurir\nles terrasses.",
-    "width": 547,
-    "height": 198,
-    "size": 94
-  },
-  {
-    "locale": "fr-FR",
-    "value": "Tourne les canaux et guide l’eau jusqu’aux fleurs avant la fin du temps.",
-    "width": 918,
-    "height": 84,
-    "size": 36
-  },
-  {
-    "locale": "fr-FR",
-    "value": "Interface du jeu en anglais",
-    "width": 334,
-    "height": 26,
-    "size": 27
+    "file": "02-golden-koi.jpg",
+    "value": "RIDE THE\nGOLDEN KOI",
+    "width": 945,
+    "height": 247
   },
   {
     "locale": "en-US",
-    "value": "GARDEN NINJA",
-    "width": 262,
-    "height": 25,
-    "size": 35
-  },
-  {
-    "locale": "fr-FR",
-    "value": "60 niveaux\nà découvrir.",
-    "width": 511,
-    "height": 197,
-    "size": 94
-  },
-  {
-    "locale": "fr-FR",
-    "value": "Résous chaque énigme pour débloquer la suivante.",
-    "width": 853,
-    "height": 35,
-    "size": 36
-  },
-  {
-    "locale": "fr-FR",
-    "value": "Interface du jeu en anglais",
-    "width": 334,
-    "height": 26,
-    "size": 27
+    "file": "03-dragon-crown.jpg",
+    "value": "DODGE THE\nTWIN BEAMS",
+    "width": 945,
+    "height": 247
   },
   {
     "locale": "en-US",
-    "value": "GARDEN NINJA",
-    "width": 262,
-    "height": 25,
-    "size": 35
-  },
-  {
-    "locale": "fr-FR",
-    "value": "Tranche les herbes.\nProtège les fleurs.",
-    "width": 763,
-    "height": 200,
-    "size": 86
-  },
-  {
-    "locale": "fr-FR",
-    "value": "Des défis arcade rapides, au bout des doigts.",
-    "width": 746,
-    "height": 35,
-    "size": 36
-  },
-  {
-    "locale": "fr-FR",
-    "value": "Interface du jeu en anglais",
-    "width": 334,
-    "height": 26,
-    "size": 27
-  },
-  {
-    "locale": "en-US",
-    "value": "GARDEN NINJA",
-    "width": 262,
-    "height": 25,
-    "size": 35
-  },
-  {
-    "locale": "fr-FR",
-    "value": "Choisis ta\nprochaine amélioration.",
-    "width": 910,
-    "height": 190,
-    "size": 82
-  },
-  {
-    "locale": "fr-FR",
-    "value": "Outils, bonus et personnages ninja.",
-    "width": 591,
-    "height": 35,
-    "size": 36
-  },
-  {
-    "locale": "fr-FR",
-    "value": "Interface du jeu en anglais",
-    "width": 334,
-    "height": 26,
-    "size": 27
-  },
-  {
-    "locale": "en-US",
-    "value": "GARDEN NINJA",
-    "width": 262,
-    "height": 25,
-    "size": 35
-  },
-  {
-    "locale": "fr-FR",
-    "value": "Vise ton\nprochain record.",
-    "width": 656,
-    "height": 199,
-    "size": 86
-  },
-  {
-    "locale": "fr-FR",
-    "value": "Sauve les fleurs et gagne des graines pour la prochaine partie.",
-    "width": 921,
-    "height": 84,
-    "size": 36
-  },
-  {
-    "locale": "fr-FR",
-    "value": "Interface du jeu en anglais",
-    "width": 334,
-    "height": 26,
-    "size": 27
-  },
-  {
-    "locale": "en-US",
-    "value": "GARDEN NINJA",
-    "width": 262,
-    "height": 25,
-    "size": 35
-  },
-  {
-    "locale": "fr-FR",
-    "value": "Apprends\nen un geste.",
-    "width": 486,
-    "height": 200,
-    "size": 86
-  },
-  {
-    "locale": "fr-FR",
-    "value": "Suis la démo du jeu et lance-toi.",
-    "width": 537,
-    "height": 35,
-    "size": 36
-  },
-  {
-    "locale": "fr-FR",
-    "value": "Interface du jeu en anglais",
-    "width": 334,
-    "height": 26,
-    "size": 27
-  },
-  {
-    "locale": "en-US",
-    "value": "GARDEN NINJA",
-    "width": 262,
-    "height": 25,
-    "size": 35
-  },
-  {
-    "locale": "fr-FR",
-    "value": "Choisis ton ninja.",
-    "width": 749,
-    "height": 93,
-    "size": 94
-  },
-  {
-    "locale": "fr-FR",
-    "value": "Choisis entre le ninja des feuilles et celui des fleurs.",
-    "width": 857,
-    "height": 35,
-    "size": 36
-  },
-  {
-    "locale": "fr-FR",
-    "value": "Interface du jeu en anglais",
-    "width": 334,
-    "height": 26,
-    "size": 27
-  },
-  {
-    "locale": "en-US",
-    "value": "GARDEN NINJA",
-    "width": 262,
-    "height": 25,
-    "size": 35
-  },
-  {
-    "locale": "en-US",
-    "value": "Garden\nNINJA",
-    "width": 366,
-    "height": 229,
-    "size": 110
-  },
-  {
-    "locale": "fr-FR",
-    "value": "60 défis chronométrés",
-    "width": 419,
-    "height": 30,
-    "size": 40
-  },
-  {
-    "locale": "de-DE",
-    "value": "Wasser marsch\nfür die Blumen.",
-    "width": 676,
-    "height": 197,
-    "size": 94
-  },
-  {
-    "locale": "de-DE",
-    "value": "Dreh die Kanäle und leite das Wasser zu den Blumen, bevor die Zeit abläuft.",
-    "width": 886,
-    "height": 76,
-    "size": 36
-  },
-  {
-    "locale": "de-DE",
-    "value": "Spieloberfläche auf Englisch",
-    "width": 357,
-    "height": 26,
-    "size": 27
-  },
-  {
-    "locale": "en-US",
-    "value": "GARDEN NINJA",
-    "width": 262,
-    "height": 25,
-    "size": 35
-  },
-  {
-    "locale": "de-DE",
-    "value": "60 Level\nzum Freispielen.",
-    "width": 650,
-    "height": 199,
-    "size": 86
-  },
-  {
-    "locale": "de-DE",
-    "value": "Löse ein Rätsel und schalte das nächste frei.",
-    "width": 731,
-    "height": 27,
-    "size": 36
-  },
-  {
-    "locale": "de-DE",
-    "value": "Spieloberfläche auf Englisch",
-    "width": 357,
-    "height": 26,
-    "size": 27
-  },
-  {
-    "locale": "en-US",
-    "value": "GARDEN NINJA",
-    "width": 262,
-    "height": 25,
-    "size": 35
-  },
-  {
-    "locale": "de-DE",
-    "value": "Schneide Unkraut.\nSchütze Blumen.",
-    "width": 803,
-    "height": 197,
-    "size": 94
-  },
-  {
-    "locale": "de-DE",
-    "value": "Schnelle Arcade-Herausforderungen per Wisch.",
-    "width": 794,
-    "height": 35,
-    "size": 36
-  },
-  {
-    "locale": "de-DE",
-    "value": "Spieloberfläche auf Englisch",
-    "width": 357,
-    "height": 26,
-    "size": 27
-  },
-  {
-    "locale": "en-US",
-    "value": "GARDEN NINJA",
-    "width": 262,
-    "height": 25,
-    "size": 35
-  },
-  {
-    "locale": "de-DE",
-    "value": "Wähle dein\nnächstes Upgrade.",
-    "width": 734,
-    "height": 200,
-    "size": 86
-  },
-  {
-    "locale": "de-DE",
-    "value": "Werkzeuge, Power-ups und Ninja-Figuren.",
-    "width": 713,
-    "height": 35,
-    "size": 36
-  },
-  {
-    "locale": "de-DE",
-    "value": "Spieloberfläche auf Englisch",
-    "width": 357,
-    "height": 26,
-    "size": 27
-  },
-  {
-    "locale": "en-US",
-    "value": "GARDEN NINJA",
-    "width": 262,
-    "height": 25,
-    "size": 35
-  },
-  {
-    "locale": "de-DE",
-    "value": "Jage deinen\nnächsten Rekord.",
-    "width": 750,
-    "height": 197,
-    "size": 94
-  },
-  {
-    "locale": "de-DE",
-    "value": "Rette Blumen und sammle Samen für die nächste Runde.",
-    "width": 825,
-    "height": 76,
-    "size": 36
-  },
-  {
-    "locale": "de-DE",
-    "value": "Spieloberfläche auf Englisch",
-    "width": 357,
-    "height": 26,
-    "size": 27
-  },
-  {
-    "locale": "en-US",
-    "value": "GARDEN NINJA",
-    "width": 262,
-    "height": 25,
-    "size": 35
-  },
-  {
-    "locale": "de-DE",
-    "value": "Lerne mit\neinem Wisch.",
-    "width": 581,
-    "height": 197,
-    "size": 94
-  },
-  {
-    "locale": "de-DE",
-    "value": "Folge der Demo im Spiel und leg los.",
-    "width": 614,
-    "height": 35,
-    "size": 36
-  },
-  {
-    "locale": "de-DE",
-    "value": "Spieloberfläche auf Englisch",
-    "width": 357,
-    "height": 26,
-    "size": 27
-  },
-  {
-    "locale": "en-US",
-    "value": "GARDEN NINJA",
-    "width": 262,
-    "height": 25,
-    "size": 35
-  },
-  {
-    "locale": "de-DE",
-    "value": "Wähle deinen Ninja.",
-    "width": 888,
-    "height": 93,
-    "size": 94
-  },
-  {
-    "locale": "de-DE",
-    "value": "Wähle zwischen dem Blatt-Ninja und dem Blüten-Ninja.",
-    "width": 836,
-    "height": 84,
-    "size": 36
-  },
-  {
-    "locale": "de-DE",
-    "value": "Spieloberfläche auf Englisch",
-    "width": 357,
-    "height": 26,
-    "size": 27
-  },
-  {
-    "locale": "en-US",
-    "value": "GARDEN NINJA",
-    "width": 262,
-    "height": 25,
-    "size": 35
-  },
-  {
-    "locale": "en-US",
-    "value": "Garden\nNINJA",
-    "width": 366,
-    "height": 229,
-    "size": 110
-  },
-  {
-    "locale": "de-DE",
-    "value": "60 Rätsel auf Zeit",
-    "width": 326,
-    "height": 30,
-    "size": 40
-  },
-  {
-    "locale": "es-ES",
-    "value": "Lleva el agua\na las flores.",
-    "width": 562,
-    "height": 197,
-    "size": 94
-  },
-  {
-    "locale": "es-ES",
-    "value": "Gira los canales para que el agua llegue a las flores antes de que se acabe el tiempo.",
-    "width": 846,
-    "height": 84,
-    "size": 36
-  },
-  {
-    "locale": "es-ES",
-    "value": "Interfaz del juego en inglés",
-    "width": 345,
-    "height": 26,
-    "size": 27
-  },
-  {
-    "locale": "en-US",
-    "value": "GARDEN NINJA",
-    "width": 262,
-    "height": 25,
-    "size": 35
-  },
-  {
-    "locale": "es-ES",
-    "value": "60 niveles\npor descubrir.",
-    "width": 549,
-    "height": 199,
-    "size": 86
-  },
-  {
-    "locale": "es-ES",
-    "value": "Resuelve cada puzle para desbloquear el siguiente.",
-    "width": 845,
-    "height": 35,
-    "size": 36
-  },
-  {
-    "locale": "es-ES",
-    "value": "Interfaz del juego en inglés",
-    "width": 345,
-    "height": 26,
-    "size": 27
-  },
-  {
-    "locale": "en-US",
-    "value": "GARDEN NINJA",
-    "width": 262,
-    "height": 25,
-    "size": 35
-  },
-  {
-    "locale": "es-ES",
-    "value": "Corta las hierbas.\nProtege las flores.",
-    "width": 719,
-    "height": 200,
-    "size": 86
-  },
-  {
-    "locale": "es-ES",
-    "value": "Desafíos arcade rápidos con cada deslizamiento.",
-    "width": 806,
-    "height": 35,
-    "size": 36
-  },
-  {
-    "locale": "es-ES",
-    "value": "Interfaz del juego en inglés",
-    "width": 345,
-    "height": 26,
-    "size": 27
-  },
-  {
-    "locale": "en-US",
-    "value": "GARDEN NINJA",
-    "width": 262,
-    "height": 25,
-    "size": 35
-  },
-  {
-    "locale": "es-ES",
-    "value": "Elige tu\npróxima mejora.",
-    "width": 656,
-    "height": 200,
-    "size": 86
-  },
-  {
-    "locale": "es-ES",
-    "value": "Herramientas, potenciadores y personajes ninja.",
-    "width": 804,
-    "height": 35,
-    "size": 36
-  },
-  {
-    "locale": "es-ES",
-    "value": "Interfaz del juego en inglés",
-    "width": 345,
-    "height": 26,
-    "size": 27
-  },
-  {
-    "locale": "en-US",
-    "value": "GARDEN NINJA",
-    "width": 262,
-    "height": 25,
-    "size": 35
-  },
-  {
-    "locale": "es-ES",
-    "value": "Ve a por tu\npróximo récord.",
+    "file": "04-seed-slide.jpg",
+    "value": "DRAW A\nVINE",
     "width": 658,
-    "height": 200,
-    "size": 88
-  },
-  {
-    "locale": "es-ES",
-    "value": "Salva las flores y gana semillas para la próxima ronda.",
-    "width": 900,
-    "height": 35,
-    "size": 36
-  },
-  {
-    "locale": "es-ES",
-    "value": "Interfaz del juego en inglés",
-    "width": 345,
-    "height": 26,
-    "size": 27
+    "height": 247
   },
   {
     "locale": "en-US",
-    "value": "GARDEN NINJA",
-    "width": 262,
-    "height": 25,
-    "size": 35
-  },
-  {
-    "locale": "es-ES",
-    "value": "Aprende\ncon un gesto.",
-    "width": 539,
-    "height": 200,
-    "size": 86
-  },
-  {
-    "locale": "es-ES",
-    "value": "Sigue la demo del juego y empieza a jugar.",
-    "width": 713,
-    "height": 35,
-    "size": 36
-  },
-  {
-    "locale": "es-ES",
-    "value": "Interfaz del juego en inglés",
-    "width": 345,
-    "height": 26,
-    "size": 27
+    "file": "05-night-watch.jpg",
+    "value": "SLIP PAST\nTHE EYE",
+    "width": 769,
+    "height": 247
   },
   {
     "locale": "en-US",
-    "value": "GARDEN NINJA",
-    "width": 262,
-    "height": 25,
-    "size": 35
-  },
-  {
-    "locale": "es-ES",
-    "value": "Elige a tu ninja.",
-    "width": 670,
-    "height": 93,
-    "size": 94
-  },
-  {
-    "locale": "es-ES",
-    "value": "Elige entre el ninja de las hojas y el de las flores.",
-    "width": 801,
-    "height": 35,
-    "size": 36
-  },
-  {
-    "locale": "es-ES",
-    "value": "Interfaz del juego en inglés",
-    "width": 345,
-    "height": 26,
-    "size": 27
+    "file": "06-sakura-siege.jpg",
+    "value": "GUARD THE\nBLOSSOM",
+    "width": 901,
+    "height": 247
   },
   {
     "locale": "en-US",
-    "value": "GARDEN NINJA",
-    "width": 262,
-    "height": 25,
-    "size": 35
+    "file": "07-bamboo-dash.jpg",
+    "value": "LEAP OVER\nTHORNS",
+    "width": 831,
+    "height": 247
   },
   {
-    "locale": "en-US",
-    "value": "Garden\nNINJA",
-    "width": 366,
-    "height": 229,
-    "size": 110
+    "locale": "fr-FR",
+    "file": "01-thornjaw.jpg",
+    "value": "100 NIVEAUX\nSAUVAGES",
+    "width": 873,
+    "height": 215
   },
   {
-    "locale": "es-ES",
-    "value": "60 puzles contrarreloj",
-    "width": 406,
-    "height": 39,
-    "size": 40
+    "locale": "fr-FR",
+    "file": "02-golden-koi.jpg",
+    "value": "CHEVAUCHE\nLA CARPE",
+    "width": 809,
+    "height": 215
   },
   {
-    "locale": "es-419",
-    "value": "Lleva el agua\na las flores.",
-    "width": 562,
-    "height": 197,
-    "size": 94
+    "locale": "fr-FR",
+    "file": "03-dragon-crown.jpg",
+    "value": "ÉVITE LES\nRAYONS",
+    "width": 663,
+    "height": 215
   },
   {
-    "locale": "es-419",
-    "value": "Gira los canales para que el agua llegue a las flores antes de que se acabe el tiempo.",
-    "width": 846,
-    "height": 84,
-    "size": 36
+    "locale": "fr-FR",
+    "file": "04-seed-slide.jpg",
+    "value": "TRACE UNE\nLIANE",
+    "width": 739,
+    "height": 215
   },
   {
-    "locale": "es-419",
-    "value": "Interfaz del juego en inglés",
-    "width": 345,
-    "height": 26,
-    "size": 27
+    "locale": "fr-FR",
+    "file": "05-night-watch.jpg",
+    "value": "ÉCHAPPE\nÀ L’ŒIL",
+    "width": 475,
+    "height": 215
   },
   {
-    "locale": "en-US",
-    "value": "GARDEN NINJA",
-    "width": 262,
-    "height": 25,
-    "size": 35
-  },
-  {
-    "locale": "es-419",
-    "value": "60 niveles\npor descubrir.",
-    "width": 549,
-    "height": 199,
-    "size": 86
-  },
-  {
-    "locale": "es-419",
-    "value": "Resuelve cada acertijo para desbloquear el siguiente.",
-    "width": 881,
-    "height": 35,
-    "size": 36
-  },
-  {
-    "locale": "es-419",
-    "value": "Interfaz del juego en inglés",
-    "width": 345,
-    "height": 26,
-    "size": 27
-  },
-  {
-    "locale": "en-US",
-    "value": "GARDEN NINJA",
-    "width": 262,
-    "height": 25,
-    "size": 35
-  },
-  {
-    "locale": "es-419",
-    "value": "Corta la maleza.\nProtege las flores.",
-    "width": 719,
-    "height": 200,
-    "size": 86
-  },
-  {
-    "locale": "es-419",
-    "value": "Desafíos arcade rápidos con cada deslizamiento.",
-    "width": 806,
-    "height": 35,
-    "size": 36
-  },
-  {
-    "locale": "es-419",
-    "value": "Interfaz del juego en inglés",
-    "width": 345,
-    "height": 26,
-    "size": 27
-  },
-  {
-    "locale": "en-US",
-    "value": "GARDEN NINJA",
-    "width": 262,
-    "height": 25,
-    "size": 35
-  },
-  {
-    "locale": "es-419",
-    "value": "Elige tu\npróxima mejora.",
-    "width": 656,
-    "height": 200,
-    "size": 86
-  },
-  {
-    "locale": "es-419",
-    "value": "Herramientas, potenciadores y personajes ninja.",
-    "width": 804,
-    "height": 35,
-    "size": 36
-  },
-  {
-    "locale": "es-419",
-    "value": "Interfaz del juego en inglés",
-    "width": 345,
-    "height": 26,
-    "size": 27
-  },
-  {
-    "locale": "en-US",
-    "value": "GARDEN NINJA",
-    "width": 262,
-    "height": 25,
-    "size": 35
-  },
-  {
-    "locale": "es-419",
-    "value": "Supera tu\nmejor puntaje.",
-    "width": 583,
-    "height": 197,
-    "size": 86
-  },
-  {
-    "locale": "es-419",
-    "value": "Salva las flores y gana semillas para la siguiente ronda.",
-    "width": 915,
-    "height": 35,
-    "size": 36
-  },
-  {
-    "locale": "es-419",
-    "value": "Interfaz del juego en inglés",
-    "width": 345,
-    "height": 26,
-    "size": 27
-  },
-  {
-    "locale": "en-US",
-    "value": "GARDEN NINJA",
-    "width": 262,
-    "height": 25,
-    "size": 35
-  },
-  {
-    "locale": "es-419",
-    "value": "Aprende\ncon un gesto.",
-    "width": 539,
-    "height": 200,
-    "size": 86
-  },
-  {
-    "locale": "es-419",
-    "value": "Sigue la demo del juego y empieza a jugar.",
-    "width": 713,
-    "height": 35,
-    "size": 36
-  },
-  {
-    "locale": "es-419",
-    "value": "Interfaz del juego en inglés",
-    "width": 345,
-    "height": 26,
-    "size": 27
-  },
-  {
-    "locale": "en-US",
-    "value": "GARDEN NINJA",
-    "width": 262,
-    "height": 25,
-    "size": 35
-  },
-  {
-    "locale": "es-419",
-    "value": "Elige a tu ninja.",
-    "width": 670,
-    "height": 93,
-    "size": 94
-  },
-  {
-    "locale": "es-419",
-    "value": "Elige entre el ninja de las hojas y el de las flores.",
-    "width": 801,
-    "height": 35,
-    "size": 36
-  },
-  {
-    "locale": "es-419",
-    "value": "Interfaz del juego en inglés",
-    "width": 345,
-    "height": 26,
-    "size": 27
-  },
-  {
-    "locale": "en-US",
-    "value": "GARDEN NINJA",
-    "width": 262,
-    "height": 25,
-    "size": 35
-  },
-  {
-    "locale": "en-US",
-    "value": "Garden\nNINJA",
-    "width": 366,
-    "height": 229,
-    "size": 110
-  },
-  {
-    "locale": "es-419",
-    "value": "60 retos contra el reloj",
-    "width": 421,
-    "height": 39,
-    "size": 40
-  },
-  {
-    "locale": "pt-BR",
-    "value": "Leve a água\naté as flores.",
-    "width": 551,
-    "height": 197,
-    "size": 94
-  },
-  {
-    "locale": "pt-BR",
-    "value": "Gire os canais para a água chegar às flores antes que o tempo acabe.",
-    "width": 911,
-    "height": 84,
-    "size": 36
-  },
-  {
-    "locale": "pt-BR",
-    "value": "Interface do jogo em inglês",
-    "width": 349,
-    "height": 26,
-    "size": 27
-  },
-  {
-    "locale": "en-US",
-    "value": "GARDEN NINJA",
-    "width": 262,
-    "height": 25,
-    "size": 35
-  },
-  {
-    "locale": "pt-BR",
-    "value": "60 fases\npara explorar.",
-    "width": 548,
-    "height": 200,
-    "size": 86
-  },
-  {
-    "locale": "pt-BR",
-    "value": "Resolva cada quebra-cabeça para desbloquear o próximo.",
-    "width": 801,
-    "height": 84,
-    "size": 36
-  },
-  {
-    "locale": "pt-BR",
-    "value": "Interface do jogo em inglês",
-    "width": 349,
-    "height": 26,
-    "size": 27
-  },
-  {
-    "locale": "en-US",
-    "value": "GARDEN NINJA",
-    "width": 262,
-    "height": 25,
-    "size": 35
-  },
-  {
-    "locale": "pt-BR",
-    "value": "Corte as ervas.\nProteja as flores.",
-    "width": 665,
-    "height": 197,
-    "size": 86
-  },
-  {
-    "locale": "pt-BR",
-    "value": "Desafios arcade rápidos na ponta dos dedos.",
-    "width": 746,
-    "height": 35,
-    "size": 36
-  },
-  {
-    "locale": "pt-BR",
-    "value": "Interface do jogo em inglês",
-    "width": 349,
-    "height": 26,
-    "size": 27
-  },
-  {
-    "locale": "en-US",
-    "value": "GARDEN NINJA",
-    "width": 262,
-    "height": 25,
-    "size": 35
-  },
-  {
-    "locale": "pt-BR",
-    "value": "Escolha sua\npróxima melhoria.",
-    "width": 733,
-    "height": 199,
-    "size": 86
-  },
-  {
-    "locale": "pt-BR",
-    "value": "Ferramentas, poderes e personagens ninja.",
-    "width": 715,
-    "height": 35,
-    "size": 36
-  },
-  {
-    "locale": "pt-BR",
-    "value": "Interface do jogo em inglês",
-    "width": 349,
-    "height": 26,
-    "size": 27
-  },
-  {
-    "locale": "en-US",
-    "value": "GARDEN NINJA",
-    "width": 262,
-    "height": 25,
-    "size": 35
-  },
-  {
-    "locale": "pt-BR",
-    "value": "Busque seu\npróximo recorde.",
-    "width": 706,
-    "height": 200,
-    "size": 88
-  },
-  {
-    "locale": "pt-BR",
-    "value": "Salve as flores e ganhe sementes para a próxima rodada.",
-    "width": 808,
-    "height": 76,
-    "size": 36
-  },
-  {
-    "locale": "pt-BR",
-    "value": "Interface do jogo em inglês",
-    "width": 349,
-    "height": 26,
-    "size": 27
-  },
-  {
-    "locale": "en-US",
-    "value": "GARDEN NINJA",
-    "width": 262,
-    "height": 25,
-    "size": 35
-  },
-  {
-    "locale": "pt-BR",
-    "value": "Aprenda\ncom um gesto.",
-    "width": 593,
-    "height": 200,
-    "size": 86
-  },
-  {
-    "locale": "pt-BR",
-    "value": "Siga a demonstração do jogo e comece a jogar.",
-    "width": 786,
-    "height": 35,
-    "size": 36
-  },
-  {
-    "locale": "pt-BR",
-    "value": "Interface do jogo em inglês",
-    "width": 349,
-    "height": 26,
-    "size": 27
-  },
-  {
-    "locale": "en-US",
-    "value": "GARDEN NINJA",
-    "width": 262,
-    "height": 25,
-    "size": 35
-  },
-  {
-    "locale": "pt-BR",
-    "value": "Escolha seu ninja.",
-    "width": 763,
-    "height": 93,
-    "size": 94
-  },
-  {
-    "locale": "pt-BR",
-    "value": "Escolha entre o ninja das folhas e o das flores.",
-    "width": 768,
-    "height": 35,
-    "size": 36
-  },
-  {
-    "locale": "pt-BR",
-    "value": "Interface do jogo em inglês",
-    "width": 349,
-    "height": 26,
-    "size": 27
-  },
-  {
-    "locale": "en-US",
-    "value": "GARDEN NINJA",
-    "width": 262,
-    "height": 25,
-    "size": 35
-  },
-  {
-    "locale": "en-US",
-    "value": "Garden\nNINJA",
-    "width": 366,
-    "height": 229,
-    "size": 110
-  },
-  {
-    "locale": "pt-BR",
-    "value": "60 fases cronometradas",
-    "width": 446,
-    "height": 30,
-    "size": 40
-  },
-  {
-    "locale": "id",
-    "value": "Alirkan air\nke bunga.",
-    "width": 416,
-    "height": 200,
-    "size": 86
-  },
-  {
-    "locale": "id",
-    "value": "Putar saluran dan alirkan air ke bunga sebelum waktu habis.",
-    "width": 900,
-    "height": 76,
-    "size": 36
-  },
-  {
-    "locale": "id",
-    "value": "Antarmuka game dalam bahasa Inggris",
-    "width": 502,
-    "height": 26,
-    "size": 27
-  },
-  {
-    "locale": "en-US",
-    "value": "GARDEN NINJA",
-    "width": 262,
-    "height": 25,
-    "size": 35
-  },
-  {
-    "locale": "id",
-    "value": "Jelajahi\n60 level.",
-    "width": 358,
-    "height": 197,
-    "size": 94
-  },
-  {
-    "locale": "id",
-    "value": "Pecahkan teka-teki untuk membuka level berikutnya.",
-    "width": 892,
-    "height": 35,
-    "size": 36
-  },
-  {
-    "locale": "id",
-    "value": "Antarmuka game dalam bahasa Inggris",
-    "width": 502,
-    "height": 26,
-    "size": 27
-  },
-  {
-    "locale": "en-US",
-    "value": "GARDEN NINJA",
-    "width": 262,
-    "height": 25,
-    "size": 35
-  },
-  {
-    "locale": "id",
-    "value": "Tebas gulma.\nLindungi bunga.",
-    "width": 648,
-    "height": 200,
-    "size": 86
-  },
-  {
-    "locale": "id",
-    "value": "Tantangan arcade singkat dengan usapan jari.",
-    "width": 768,
-    "height": 35,
-    "size": 36
-  },
-  {
-    "locale": "id",
-    "value": "Antarmuka game dalam bahasa Inggris",
-    "width": 502,
-    "height": 26,
-    "size": 27
-  },
-  {
-    "locale": "en-US",
-    "value": "GARDEN NINJA",
-    "width": 262,
-    "height": 25,
-    "size": 35
-  },
-  {
-    "locale": "id",
-    "value": "Pilih peningkatan\nberikutnya.",
-    "width": 697,
-    "height": 200,
-    "size": 86
-  },
-  {
-    "locale": "id",
-    "value": "Alat, power-up, dan karakter ninja.",
-    "width": 586,
-    "height": 35,
-    "size": 36
-  },
-  {
-    "locale": "id",
-    "value": "Antarmuka game dalam bahasa Inggris",
-    "width": 502,
-    "height": 26,
-    "size": 27
-  },
-  {
-    "locale": "en-US",
-    "value": "GARDEN NINJA",
-    "width": 262,
-    "height": 25,
-    "size": 35
-  },
-  {
-    "locale": "id",
-    "value": "Kejar rekor\nberikutnya.",
-    "width": 451,
-    "height": 200,
-    "size": 86
-  },
-  {
-    "locale": "id",
-    "value": "Selamatkan bunga dan kumpulkan benih untuk ronde berikutnya.",
-    "width": 908,
-    "height": 84,
-    "size": 36
-  },
-  {
-    "locale": "id",
-    "value": "Antarmuka game dalam bahasa Inggris",
-    "width": 502,
-    "height": 26,
-    "size": 27
-  },
-  {
-    "locale": "en-US",
-    "value": "GARDEN NINJA",
-    "width": 262,
-    "height": 25,
-    "size": 35
-  },
-  {
-    "locale": "id",
-    "value": "Belajar dengan\nsatu usapan.",
-    "width": 593,
-    "height": 199,
-    "size": 86
-  },
-  {
-    "locale": "id",
-    "value": "Ikuti demo di dalam game dan mulai bermain.",
-    "width": 774,
-    "height": 35,
-    "size": 36
-  },
-  {
-    "locale": "id",
-    "value": "Antarmuka game dalam bahasa Inggris",
-    "width": 502,
-    "height": 26,
-    "size": 27
-  },
-  {
-    "locale": "en-US",
-    "value": "GARDEN NINJA",
-    "width": 262,
-    "height": 25,
-    "size": 35
-  },
-  {
-    "locale": "id",
-    "value": "Pilih ninjamu.",
-    "width": 599,
-    "height": 93,
-    "size": 94
-  },
-  {
-    "locale": "id",
-    "value": "Pilih ninja bertema daun atau ninja bertema bunga.",
-    "width": 865,
-    "height": 35,
-    "size": 36
-  },
-  {
-    "locale": "id",
-    "value": "Antarmuka game dalam bahasa Inggris",
-    "width": 502,
-    "height": 26,
-    "size": 27
-  },
-  {
-    "locale": "en-US",
-    "value": "GARDEN NINJA",
-    "width": 262,
-    "height": 25,
-    "size": 35
-  },
-  {
-    "locale": "en-US",
-    "value": "Garden\nNINJA",
-    "width": 366,
-    "height": 229,
-    "size": 110
-  },
-  {
-    "locale": "id",
-    "value": "60 level berbatas waktu",
-    "width": 444,
-    "height": 30,
-    "size": 40
-  },
-  {
-    "locale": "hi-IN",
-    "value": "फूलों तक\nपानी पहुँचाएँ।",
-    "width": 408,
-    "height": 196,
-    "size": 74
-  },
-  {
-    "locale": "hi-IN",
-    "value": "समय खत्म होने से पहले नालियाँ घुमाकर फूलों तक पानी पहुँचाएँ।",
-    "width": 893,
-    "height": 47,
-    "size": 34
-  },
-  {
-    "locale": "hi-IN",
-    "value": "गेम का इंटरफ़ेस अंग्रेज़ी में है",
-    "width": 307,
-    "height": 34,
-    "size": 27
-  },
-  {
-    "locale": "en-US",
-    "value": "GARDEN NINJA",
-    "width": 262,
-    "height": 25,
-    "size": 35
-  },
-  {
-    "locale": "hi-IN",
-    "value": "60 स्तर\nखेलें।",
-    "width": 289,
-    "height": 196,
-    "size": 94
-  },
-  {
-    "locale": "hi-IN",
-    "value": "हर पहेली हल करके अगला स्तर खोलें।",
-    "width": 565,
-    "height": 43,
-    "size": 36
-  },
-  {
-    "locale": "hi-IN",
-    "value": "गेम का इंटरफ़ेस अंग्रेज़ी में है",
-    "width": 307,
-    "height": 34,
-    "size": 27
-  },
-  {
-    "locale": "en-US",
-    "value": "GARDEN NINJA",
-    "width": 262,
-    "height": 25,
-    "size": 35
-  },
-  {
-    "locale": "hi-IN",
-    "value": "खरपतवार काटें।\nफूलों को बचाएँ।",
-    "width": 500,
-    "height": 197,
-    "size": 74
-  },
-  {
-    "locale": "hi-IN",
-    "value": "स्वाइप करके छोटे आर्केड चैलेंज खेलें।",
-    "width": 558,
-    "height": 48,
-    "size": 36
-  },
-  {
-    "locale": "hi-IN",
-    "value": "गेम का इंटरफ़ेस अंग्रेज़ी में है",
-    "width": 307,
-    "height": 34,
-    "size": 27
-  },
-  {
-    "locale": "en-US",
-    "value": "GARDEN NINJA",
-    "width": 262,
-    "height": 25,
-    "size": 35
-  },
-  {
-    "locale": "hi-IN",
-    "value": "अपना अगला\nअपग्रेड चुनें।",
-    "width": 463,
-    "height": 199,
-    "size": 86
-  },
-  {
-    "locale": "hi-IN",
-    "value": "औज़ार, पावर-अप और निंजा किरदार।",
-    "width": 561,
-    "height": 45,
-    "size": 36
-  },
-  {
-    "locale": "hi-IN",
-    "value": "गेम का इंटरफ़ेस अंग्रेज़ी में है",
-    "width": 307,
-    "height": 34,
-    "size": 27
-  },
-  {
-    "locale": "en-US",
-    "value": "GARDEN NINJA",
-    "width": 262,
-    "height": 25,
-    "size": 35
-  },
-  {
-    "locale": "hi-IN",
-    "value": "अपना अगला\nरिकॉर्ड बनाएँ।",
-    "width": 505,
-    "height": 198,
-    "size": 88
-  },
-  {
-    "locale": "hi-IN",
-    "value": "फूल बचाएँ और अगले दौर के लिए बीज कमाएँ।",
-    "width": 688,
-    "height": 49,
-    "size": 36
-  },
-  {
-    "locale": "hi-IN",
-    "value": "गेम का इंटरफ़ेस अंग्रेज़ी में है",
-    "width": 307,
-    "height": 34,
-    "size": 27
-  },
-  {
-    "locale": "en-US",
-    "value": "GARDEN NINJA",
-    "width": 262,
-    "height": 25,
-    "size": 35
-  },
-  {
-    "locale": "hi-IN",
-    "value": "एक स्वाइप\nसे सीखें।",
-    "width": 426,
-    "height": 197,
-    "size": 94
-  },
-  {
-    "locale": "hi-IN",
-    "value": "गेम में डेमो देखें और खेलना शुरू करें।",
-    "width": 562,
-    "height": 50,
-    "size": 36
-  },
-  {
-    "locale": "hi-IN",
-    "value": "गेम का इंटरफ़ेस अंग्रेज़ी में है",
-    "width": 307,
-    "height": 34,
-    "size": 27
-  },
-  {
-    "locale": "en-US",
-    "value": "GARDEN NINJA",
-    "width": 262,
-    "height": 25,
-    "size": 35
-  },
-  {
-    "locale": "hi-IN",
-    "value": "अपना निंजा चुनें।",
-    "width": 649,
-    "height": 122,
-    "size": 94
-  },
-  {
-    "locale": "hi-IN",
-    "value": "पत्तों वाले या फूलों वाले निंजा को चुनें।",
-    "width": 547,
-    "height": 48,
-    "size": 36
-  },
-  {
-    "locale": "hi-IN",
-    "value": "गेम का इंटरफ़ेस अंग्रेज़ी में है",
-    "width": 307,
-    "height": 34,
-    "size": 27
-  },
-  {
-    "locale": "en-US",
-    "value": "GARDEN NINJA",
-    "width": 262,
-    "height": 25,
-    "size": 35
-  },
-  {
-    "locale": "en-US",
-    "value": "Garden\nNINJA",
-    "width": 366,
-    "height": 229,
-    "size": 110
-  },
-  {
-    "locale": "hi-IN",
-    "value": "60 स्तर, सीमित समय",
-    "width": 356,
-    "height": 47,
-    "size": 40
-  },
-  {
-    "locale": "ar",
-    "value": "أوصل الماء\nإلى الزهور",
-    "width": 340,
-    "height": 197,
-    "size": 76
-  },
-  {
-    "locale": "ar",
-    "value": "أدر القنوات ليصل الماء إلى الأزهار قبل انتهاء الوقت.",
-    "width": 751,
-    "height": 46,
-    "size": 36
-  },
-  {
-    "locale": "ar",
-    "value": "واجهة اللعبة باللغة الإنجليزية",
-    "width": 314,
-    "height": 27,
-    "size": 27
-  },
-  {
-    "locale": "en-US",
-    "value": "GARDEN NINJA",
-    "width": 262,
-    "height": 25,
-    "size": 35
-  },
-  {
-    "locale": "ar",
-    "value": "استكشف\n٦٠ مستوى",
-    "width": 334,
-    "height": 197,
-    "size": 82
-  },
-  {
-    "locale": "ar",
-    "value": "حلّ كل لغز لفتح المستوى التالي.",
-    "width": 470,
-    "height": 39,
-    "size": 36
-  },
-  {
-    "locale": "ar",
-    "value": "واجهة اللعبة باللغة الإنجليزية",
-    "width": 314,
-    "height": 27,
-    "size": 27
-  },
-  {
-    "locale": "en-US",
-    "value": "GARDEN NINJA",
-    "width": 262,
-    "height": 25,
-    "size": 35
-  },
-  {
-    "locale": "ar",
-    "value": "اقطع الأعشاب.\nواحْمِ الزهور.",
-    "width": 473,
-    "height": 199,
-    "size": 78
-  },
-  {
-    "locale": "ar",
-    "value": "تحديات أركيد سريعة بسحبة إصبع.",
-    "width": 491,
-    "height": 46,
-    "size": 36
-  },
-  {
-    "locale": "ar",
-    "value": "واجهة اللعبة باللغة الإنجليزية",
-    "width": 314,
-    "height": 27,
-    "size": 27
-  },
-  {
-    "locale": "en-US",
-    "value": "GARDEN NINJA",
-    "width": 262,
-    "height": 25,
-    "size": 35
-  },
-  {
-    "locale": "ar",
-    "value": "اختر ترقيتك\nالقادمة.",
-    "width": 411,
-    "height": 197,
-    "size": 94
-  },
-  {
-    "locale": "ar",
-    "value": "أدوات ومعززات وشخصيات نينجا.",
-    "width": 476,
-    "height": 45,
-    "size": 36
-  },
-  {
-    "locale": "ar",
-    "value": "واجهة اللعبة باللغة الإنجليزية",
-    "width": 314,
-    "height": 27,
-    "size": 27
-  },
-  {
-    "locale": "en-US",
-    "value": "GARDEN NINJA",
-    "width": 262,
-    "height": 25,
-    "size": 35
-  },
-  {
-    "locale": "ar",
-    "value": "حطّم رقمك\nالقياسي.",
-    "width": 366,
-    "height": 198,
-    "size": 82
-  },
-  {
-    "locale": "ar",
-    "value": "أنقذ الزهور واجمع البذور للجولة القادمة.",
-    "width": 577,
-    "height": 46,
-    "size": 36
-  },
-  {
-    "locale": "ar",
-    "value": "واجهة اللعبة باللغة الإنجليزية",
-    "width": 314,
-    "height": 27,
-    "size": 27
-  },
-  {
-    "locale": "en-US",
-    "value": "GARDEN NINJA",
-    "width": 262,
-    "height": 25,
-    "size": 35
-  },
-  {
-    "locale": "ar",
-    "value": "تعلّم\nبسحبة واحدة.",
-    "width": 419,
-    "height": 197,
-    "size": 78
-  },
-  {
-    "locale": "ar",
-    "value": "اتبع العرض التوضيحي داخل اللعبة وابدأ اللعب.",
-    "width": 682,
-    "height": 46,
-    "size": 36
-  },
-  {
-    "locale": "ar",
-    "value": "واجهة اللعبة باللغة الإنجليزية",
-    "width": 314,
-    "height": 27,
-    "size": 27
-  },
-  {
-    "locale": "en-US",
-    "value": "GARDEN NINJA",
-    "width": 262,
-    "height": 25,
-    "size": 35
-  },
-  {
-    "locale": "ar",
-    "value": "اختر شخصية النينجا",
-    "width": 720,
-    "height": 93,
-    "size": 94
-  },
-  {
-    "locale": "ar",
-    "value": "اختر بين نينجا الأوراق ونينجا الزهور.",
-    "width": 498,
-    "height": 43,
-    "size": 36
-  },
-  {
-    "locale": "ar",
-    "value": "واجهة اللعبة باللغة الإنجليزية",
-    "width": 314,
-    "height": 27,
-    "size": 27
-  },
-  {
-    "locale": "en-US",
-    "value": "GARDEN NINJA",
-    "width": 262,
-    "height": 25,
-    "size": 35
-  },
-  {
-    "locale": "en-US",
-    "value": "Garden\nNINJA",
-    "width": 366,
-    "height": 229,
-    "size": 110
-  },
-  {
-    "locale": "ar",
-    "value": "٦٠ لغزًا ضدّ الساعة",
-    "width": 293,
-    "height": 41,
-    "size": 40
-  },
-  {
-    "locale": "ja-JP",
-    "value": "花まで水を\n届けよう",
-    "width": 457,
-    "height": 189,
-    "size": 94
-  },
-  {
-    "locale": "ja-JP",
-    "value": "時間内に水路を回して花まで水を届けよう。",
-    "width": 688,
-    "height": 34,
-    "size": 36
-  },
-  {
-    "locale": "ja-JP",
-    "value": "ゲーム内の表示言語は英語です",
-    "width": 375,
-    "height": 25,
-    "size": 27
-  },
-  {
-    "locale": "en-US",
-    "value": "GARDEN NINJA",
-    "width": 262,
-    "height": 25,
-    "size": 35
-  },
-  {
-    "locale": "ja-JP",
-    "value": "全60ステージに\n挑戦",
-    "width": 660,
-    "height": 192,
-    "size": 94
-  },
-  {
-    "locale": "ja-JP",
-    "value": "パズルを解くと次のステージが開くよ。",
-    "width": 622,
-    "height": 35,
-    "size": 36
-  },
-  {
-    "locale": "ja-JP",
-    "value": "ゲーム内の表示言語は英語です",
-    "width": 375,
-    "height": 25,
-    "size": 27
-  },
-  {
-    "locale": "en-US",
-    "value": "GARDEN NINJA",
-    "width": 262,
-    "height": 25,
-    "size": 35
-  },
-  {
-    "locale": "ja-JP",
-    "value": "雑草を切って\n花を守ろう。",
-    "width": 549,
-    "height": 192,
-    "size": 94
-  },
-  {
-    "locale": "ja-JP",
-    "value": "スワイプで楽しむ、手軽なアーケード。",
-    "width": 621,
-    "height": 35,
-    "size": 36
-  },
-  {
-    "locale": "ja-JP",
-    "value": "ゲーム内の表示言語は英語です",
-    "width": 375,
-    "height": 25,
-    "size": 27
-  },
-  {
-    "locale": "en-US",
-    "value": "GARDEN NINJA",
-    "width": 262,
-    "height": 25,
-    "size": 35
-  },
-  {
-    "locale": "ja-JP",
-    "value": "次の強化を\n選ぼう。",
-    "width": 459,
-    "height": 192,
-    "size": 94
-  },
-  {
-    "locale": "ja-JP",
-    "value": "道具、パワーアップ、忍者キャラクター。",
-    "width": 652,
-    "height": 35,
-    "size": 36
-  },
-  {
-    "locale": "ja-JP",
-    "value": "ゲーム内の表示言語は英語です",
-    "width": 375,
-    "height": 25,
-    "size": 27
-  },
-  {
-    "locale": "en-US",
-    "value": "GARDEN NINJA",
-    "width": 262,
-    "height": 25,
-    "size": 35
-  },
-  {
-    "locale": "ja-JP",
-    "value": "次のハイスコアを\n目指そう。",
+    "locale": "fr-FR",
+    "file": "06-sakura-siege.jpg",
+    "value": "PROTÈGE\nLA FLEUR",
     "width": 741,
-    "height": 192,
-    "size": 94
+    "height": 215
   },
   {
-    "locale": "ja-JP",
-    "value": "花を守って、次のラウンドに使う種を集めよう。",
-    "width": 766,
-    "height": 34,
-    "size": 36
+    "locale": "fr-FR",
+    "file": "07-bamboo-dash.jpg",
+    "value": "SAUTE PAR-DESSUS\nLES ÉPINES",
+    "width": 902,
+    "height": 212
   },
   {
-    "locale": "ja-JP",
-    "value": "ゲーム内の表示言語は英語です",
-    "width": 375,
-    "height": 25,
-    "size": 27
+    "locale": "de-DE",
+    "file": "01-thornjaw.jpg",
+    "value": "100 WILDE\nLEVEL",
+    "width": 691,
+    "height": 215
   },
   {
-    "locale": "en-US",
-    "value": "GARDEN NINJA",
-    "width": 262,
-    "height": 25,
-    "size": 35
+    "locale": "de-DE",
+    "file": "02-golden-koi.jpg",
+    "value": "REITE DEN\nGOLDKOI",
+    "width": 723,
+    "height": 215
   },
   {
-    "locale": "ja-JP",
-    "value": "ひと振りで\n覚えよう。",
-    "width": 464,
-    "height": 191,
-    "size": 94
+    "locale": "de-DE",
+    "file": "03-dragon-crown.jpg",
+    "value": "WEICHE DEN\nSTRAHLEN AUS",
+    "width": 945,
+    "height": 215
   },
   {
-    "locale": "ja-JP",
-    "value": "ゲーム内のデモを見て、さっそくプレイ。",
-    "width": 652,
-    "height": 36,
-    "size": 36
+    "locale": "de-DE",
+    "file": "04-seed-slide.jpg",
+    "value": "ZEICHNE EINE\nRANKE",
+    "width": 902,
+    "height": 215
   },
   {
-    "locale": "ja-JP",
-    "value": "ゲーム内の表示言語は英語です",
-    "width": 375,
-    "height": 25,
-    "size": 27
+    "locale": "de-DE",
+    "file": "05-night-watch.jpg",
+    "value": "ENTKOMME\nDEM AUGE",
+    "width": 850,
+    "height": 215
   },
   {
-    "locale": "en-US",
-    "value": "GARDEN NINJA",
-    "width": 262,
-    "height": 25,
-    "size": 35
+    "locale": "de-DE",
+    "file": "06-sakura-siege.jpg",
+    "value": "SCHÜTZE\nDIE BLÜTE",
+    "width": 629,
+    "height": 215
   },
   {
-    "locale": "ja-JP",
-    "value": "忍者を選ぼう。",
+    "locale": "de-DE",
+    "file": "07-bamboo-dash.jpg",
+    "value": "SPRING ÜBER\nDORNEN",
+    "width": 700,
+    "height": 215
+  },
+  {
+    "locale": "es-ES",
+    "file": "01-thornjaw.jpg",
+    "value": "100 NIVELES\nSALVAJES",
+    "width": 795,
+    "height": 215
+  },
+  {
+    "locale": "es-ES",
+    "file": "02-golden-koi.jpg",
+    "value": "MONTA EL\nKOI DORADO",
+    "width": 945,
+    "height": 215
+  },
+  {
+    "locale": "es-ES",
+    "file": "03-dragon-crown.jpg",
+    "value": "ESQUIVA\nLOS RAYOS",
+    "width": 871,
+    "height": 215
+  },
+  {
+    "locale": "es-ES",
+    "file": "04-seed-slide.jpg",
+    "value": "DIBUJA UNA\nENREDADERA",
+    "width": 945,
+    "height": 215
+  },
+  {
+    "locale": "es-ES",
+    "file": "05-night-watch.jpg",
+    "value": "ELUDE\nLA MIRADA",
+    "width": 945,
+    "height": 215
+  },
+  {
+    "locale": "es-ES",
+    "file": "06-sakura-siege.jpg",
+    "value": "PROTEGE\nLA FLOR",
+    "width": 645,
+    "height": 215
+  },
+  {
+    "locale": "es-ES",
+    "file": "07-bamboo-dash.jpg",
+    "value": "SALTA LAS\nESPINAS",
+    "width": 706,
+    "height": 215
+  },
+  {
+    "locale": "es-419",
+    "file": "01-thornjaw.jpg",
+    "value": "100 NIVELES\nSALVAJES",
+    "width": 795,
+    "height": 215
+  },
+  {
+    "locale": "es-419",
+    "file": "02-golden-koi.jpg",
+    "value": "MONTA EL\nKOI DORADO",
+    "width": 945,
+    "height": 215
+  },
+  {
+    "locale": "es-419",
+    "file": "03-dragon-crown.jpg",
+    "value": "ESQUIVA\nLOS RAYOS",
+    "width": 871,
+    "height": 215
+  },
+  {
+    "locale": "es-419",
+    "file": "04-seed-slide.jpg",
+    "value": "DIBUJA UNA\nENREDADERA",
+    "width": 945,
+    "height": 215
+  },
+  {
+    "locale": "es-419",
+    "file": "05-night-watch.jpg",
+    "value": "ELUDE\nLA MIRADA",
+    "width": 945,
+    "height": 215
+  },
+  {
+    "locale": "es-419",
+    "file": "06-sakura-siege.jpg",
+    "value": "PROTEGE\nLA FLOR",
+    "width": 645,
+    "height": 215
+  },
+  {
+    "locale": "es-419",
+    "file": "07-bamboo-dash.jpg",
+    "value": "SALTA LAS\nESPINAS",
+    "width": 706,
+    "height": 215
+  },
+  {
+    "locale": "pt-BR",
+    "file": "01-thornjaw.jpg",
+    "value": "100 FASES\nSELVAGENS",
+    "width": 907,
+    "height": 215
+  },
+  {
+    "locale": "pt-BR",
+    "file": "02-golden-koi.jpg",
+    "value": "MONTE NA\nCARPA DOURADA",
+    "width": 945,
+    "height": 208
+  },
+  {
+    "locale": "pt-BR",
+    "file": "03-dragon-crown.jpg",
+    "value": "DESVIE DOS\nRAIOS",
+    "width": 777,
+    "height": 215
+  },
+  {
+    "locale": "pt-BR",
+    "file": "04-seed-slide.jpg",
+    "value": "DESENHE UM\nCIPÓ",
+    "width": 875,
+    "height": 215
+  },
+  {
+    "locale": "pt-BR",
+    "file": "05-night-watch.jpg",
+    "value": "ESCAPE\nDO OLHAR",
+    "width": 844,
+    "height": 215
+  },
+  {
+    "locale": "pt-BR",
+    "file": "06-sakura-siege.jpg",
+    "value": "PROTEJA\nA FLOR",
     "width": 587,
-    "height": 90,
-    "size": 94
+    "height": 215
+  },
+  {
+    "locale": "pt-BR",
+    "file": "07-bamboo-dash.jpg",
+    "value": "PULE OS\nESPINHOS",
+    "width": 805,
+    "height": 215
+  },
+  {
+    "locale": "id",
+    "file": "01-thornjaw.jpg",
+    "value": "100 LEVEL\nSERU",
+    "width": 629,
+    "height": 215
+  },
+  {
+    "locale": "id",
+    "file": "02-golden-koi.jpg",
+    "value": "TUNGGANGI\nKOI EMAS",
+    "width": 825,
+    "height": 215
+  },
+  {
+    "locale": "id",
+    "file": "03-dragon-crown.jpg",
+    "value": "HINDARI\nSINAR KEMBAR",
+    "width": 945,
+    "height": 215
+  },
+  {
+    "locale": "id",
+    "file": "04-seed-slide.jpg",
+    "value": "GAMBAR\nSULUR",
+    "width": 601,
+    "height": 215
+  },
+  {
+    "locale": "id",
+    "file": "05-night-watch.jpg",
+    "value": "KECOH\nSI MATA",
+    "width": 660,
+    "height": 215
+  },
+  {
+    "locale": "id",
+    "file": "06-sakura-siege.jpg",
+    "value": "LINDUNGI\nBUNGA",
+    "width": 678,
+    "height": 215
+  },
+  {
+    "locale": "id",
+    "file": "07-bamboo-dash.jpg",
+    "value": "LOMPATI\nDURI",
+    "width": 610,
+    "height": 215
+  },
+  {
+    "locale": "ar",
+    "file": "01-thornjaw.jpg",
+    "value": "١٠٠ مرحلة\nمليئة بالمغامرات",
+    "width": 728,
+    "height": 215
+  },
+  {
+    "locale": "ar",
+    "file": "02-golden-koi.jpg",
+    "value": "اركب سمكة\nالكوي الذهبية",
+    "width": 547,
+    "height": 215
+  },
+  {
+    "locale": "ar",
+    "file": "03-dragon-crown.jpg",
+    "value": "تفادَ\nالشعاعين",
+    "width": 405,
+    "height": 215
+  },
+  {
+    "locale": "ar",
+    "file": "04-seed-slide.jpg",
+    "value": "ارسم غصنًا\nمتسلّقًا",
+    "width": 355,
+    "height": 215
+  },
+  {
+    "locale": "ar",
+    "file": "05-night-watch.jpg",
+    "value": "تسلّل بعيدًا\nعن الأنظار",
+    "width": 380,
+    "height": 215
+  },
+  {
+    "locale": "ar",
+    "file": "06-sakura-siege.jpg",
+    "value": "احمِ\nالزهرة",
+    "width": 249,
+    "height": 215
+  },
+  {
+    "locale": "ar",
+    "file": "07-bamboo-dash.jpg",
+    "value": "اقفز فوق\nالأشواك",
+    "width": 324,
+    "height": 215
+  },
+  {
+    "locale": "hi-IN",
+    "file": "01-thornjaw.jpg",
+    "value": "१०० रोमांचक\nलेवल",
+    "width": 414,
+    "height": 215
+  },
+  {
+    "locale": "hi-IN",
+    "file": "02-golden-koi.jpg",
+    "value": "सुनहरी कोई\nकी सवारी करें",
+    "width": 585,
+    "height": 215
+  },
+  {
+    "locale": "hi-IN",
+    "file": "03-dragon-crown.jpg",
+    "value": "दोनों किरणों\nसे बचें",
+    "width": 396,
+    "height": 215
+  },
+  {
+    "locale": "hi-IN",
+    "file": "04-seed-slide.jpg",
+    "value": "बेल\nबनाएँ",
+    "width": 200,
+    "height": 215
+  },
+  {
+    "locale": "hi-IN",
+    "file": "05-night-watch.jpg",
+    "value": "नज़र बचाकर\nनिकलें",
+    "width": 608,
+    "height": 215
+  },
+  {
+    "locale": "hi-IN",
+    "file": "06-sakura-siege.jpg",
+    "value": "फूल को\nबचाएँ",
+    "width": 224,
+    "height": 215
+  },
+  {
+    "locale": "hi-IN",
+    "file": "07-bamboo-dash.jpg",
+    "value": "काँटों के ऊपर\nछलाँग लगाएँ",
+    "width": 473,
+    "height": 215
   },
   {
     "locale": "ja-JP",
-    "value": "葉の忍者と花の忍者から、お気に入りを選ぼう。",
-    "width": 766,
-    "height": 35,
-    "size": 36
+    "file": "01-thornjaw.jpg",
+    "value": "大冒険の\n100ステージ",
+    "width": 687,
+    "height": 215
   },
   {
     "locale": "ja-JP",
-    "value": "ゲーム内の表示言語は英語です",
-    "width": 375,
-    "height": 25,
-    "size": 27
-  },
-  {
-    "locale": "en-US",
-    "value": "GARDEN NINJA",
-    "width": 262,
-    "height": 25,
-    "size": 35
-  },
-  {
-    "locale": "en-US",
-    "value": "Garden\nNINJA",
-    "width": 366,
-    "height": 229,
-    "size": 110
+    "file": "02-golden-koi.jpg",
+    "value": "黄金の鯉に\n乗ろう",
+    "width": 472,
+    "height": 215
   },
   {
     "locale": "ja-JP",
-    "value": "時間に挑む60のパズル",
-    "width": 400,
-    "height": 38,
-    "size": 40
-  },
-  {
-    "locale": "ko-KR",
-    "value": "꽃밭까지\n물을 보내세요.",
-    "width": 559,
-    "height": 197,
-    "size": 86
-  },
-  {
-    "locale": "ko-KR",
-    "value": "시간이 다 되기 전에 수로를 돌려 꽃밭까지 물을 보내세요.",
-    "width": 891,
-    "height": 80,
-    "size": 36
-  },
-  {
-    "locale": "ko-KR",
-    "value": "게임 화면은 영어로 표시됩니다",
-    "width": 377,
-    "height": 26,
-    "size": 27
-  },
-  {
-    "locale": "en-US",
-    "value": "GARDEN NINJA",
-    "width": 262,
-    "height": 25,
-    "size": 35
-  },
-  {
-    "locale": "ko-KR",
-    "value": "60개 레벨에\n도전하세요.",
-    "width": 461,
-    "height": 197,
-    "size": 86
-  },
-  {
-    "locale": "ko-KR",
-    "value": "퍼즐을 풀면 다음 레벨이 열려요.",
-    "width": 525,
-    "height": 34,
-    "size": 36
-  },
-  {
-    "locale": "ko-KR",
-    "value": "게임 화면은 영어로 표시됩니다",
-    "width": 377,
-    "height": 26,
-    "size": 27
-  },
-  {
-    "locale": "en-US",
-    "value": "GARDEN NINJA",
-    "width": 262,
-    "height": 25,
-    "size": 35
-  },
-  {
-    "locale": "ko-KR",
-    "value": "잡초를 베고\n꽃을 지키세요.",
-    "width": 559,
-    "height": 197,
-    "size": 86
-  },
-  {
-    "locale": "ko-KR",
-    "value": "손끝으로 즐기는 짧은 아케이드 도전.",
-    "width": 597,
-    "height": 34,
-    "size": 36
-  },
-  {
-    "locale": "ko-KR",
-    "value": "게임 화면은 영어로 표시됩니다",
-    "width": 377,
-    "height": 26,
-    "size": 27
-  },
-  {
-    "locale": "en-US",
-    "value": "GARDEN NINJA",
-    "width": 262,
-    "height": 25,
-    "size": 35
-  },
-  {
-    "locale": "ko-KR",
-    "value": "다음 업그레이드를\n선택하세요.",
-    "width": 704,
-    "height": 197,
-    "size": 86
-  },
-  {
-    "locale": "ko-KR",
-    "value": "도구, 파워업, 닌자 캐릭터.",
-    "width": 422,
-    "height": 36,
-    "size": 36
-  },
-  {
-    "locale": "ko-KR",
-    "value": "게임 화면은 영어로 표시됩니다",
-    "width": 377,
-    "height": 26,
-    "size": 27
-  },
-  {
-    "locale": "en-US",
-    "value": "GARDEN NINJA",
-    "width": 262,
-    "height": 25,
-    "size": 35
-  },
-  {
-    "locale": "ko-KR",
-    "value": "다음 최고 기록에\n도전하세요.",
+    "file": "03-dragon-crown.jpg",
+    "value": "ダブルビームを\nかわせ",
     "width": 644,
-    "height": 197,
-    "size": 86
+    "height": 215
+  },
+  {
+    "locale": "ja-JP",
+    "file": "04-seed-slide.jpg",
+    "value": "つるを\n描こう",
+    "width": 325,
+    "height": 215
+  },
+  {
+    "locale": "ja-JP",
+    "file": "05-night-watch.jpg",
+    "value": "目を盗んで\n進もう",
+    "width": 469,
+    "height": 215
+  },
+  {
+    "locale": "ja-JP",
+    "file": "06-sakura-siege.jpg",
+    "value": "桜の花を\n守ろう",
+    "width": 384,
+    "height": 215
+  },
+  {
+    "locale": "ja-JP",
+    "file": "07-bamboo-dash.jpg",
+    "value": "トゲを\n飛び越えろ",
+    "width": 560,
+    "height": 215
   },
   {
     "locale": "ko-KR",
-    "value": "꽃을 구하고 다음 라운드에 쓸 씨앗을 모으세요.",
-    "width": 767,
-    "height": 34,
-    "size": 36
+    "file": "01-thornjaw.jpg",
+    "value": "모험 가득한\n100개 레벨",
+    "width": 564,
+    "height": 215
   },
   {
     "locale": "ko-KR",
-    "value": "게임 화면은 영어로 표시됩니다",
-    "width": 377,
-    "height": 26,
-    "size": 27
-  },
-  {
-    "locale": "en-US",
-    "value": "GARDEN NINJA",
-    "width": 262,
-    "height": 25,
-    "size": 35
+    "file": "02-golden-koi.jpg",
+    "value": "황금 잉어를\n타고 달려요",
+    "width": 597,
+    "height": 215
   },
   {
     "locale": "ko-KR",
-    "value": "한 번의 스와이프로\n배워 보세요.",
-    "width": 737,
-    "height": 197,
-    "size": 86
+    "file": "03-dragon-crown.jpg",
+    "value": "쌍둥이 광선을\n피하세요",
+    "width": 602,
+    "height": 215
   },
   {
     "locale": "ko-KR",
-    "value": "게임 속 데모를 보고 바로 시작하세요.",
-    "width": 611,
-    "height": 34,
-    "size": 36
+    "file": "04-seed-slide.jpg",
+    "value": "덩굴을\n그리세요",
+    "width": 446,
+    "height": 215
   },
   {
     "locale": "ko-KR",
-    "value": "게임 화면은 영어로 표시됩니다",
-    "width": 377,
-    "height": 26,
-    "size": 27
-  },
-  {
-    "locale": "en-US",
-    "value": "GARDEN NINJA",
-    "width": 262,
-    "height": 25,
-    "size": 35
+    "file": "05-night-watch.jpg",
+    "value": "눈을 피해\n잠입하세요",
+    "width": 563,
+    "height": 215
   },
   {
     "locale": "ko-KR",
-    "value": "나만의 닌자를\n고르세요.",
-    "width": 531,
-    "height": 197,
-    "size": 86
+    "file": "06-sakura-siege.jpg",
+    "value": "벚꽃을\n지키세요",
+    "width": 447,
+    "height": 215
   },
   {
     "locale": "ko-KR",
-    "value": "잎사귀 닌자와 꽃 닌자 중 마음에 드는 닌자를 선택하세요.",
-    "width": 889,
-    "height": 80,
-    "size": 36
-  },
-  {
-    "locale": "ko-KR",
-    "value": "게임 화면은 영어로 표시됩니다",
-    "width": 377,
-    "height": 26,
-    "size": 27
-  },
-  {
-    "locale": "en-US",
-    "value": "GARDEN NINJA",
-    "width": 262,
-    "height": 25,
-    "size": 35
-  },
-  {
-    "locale": "en-US",
-    "value": "Garden\nNINJA",
-    "width": 366,
-    "height": 229,
-    "size": 110
-  },
-  {
-    "locale": "ko-KR",
-    "value": "시간제 퍼즐 60개",
-    "width": 309,
-    "height": 40,
-    "size": 40
+    "file": "07-bamboo-dash.jpg",
+    "value": "가시를\n뛰어넘어요",
+    "width": 564,
+    "height": 215
   }
 ]

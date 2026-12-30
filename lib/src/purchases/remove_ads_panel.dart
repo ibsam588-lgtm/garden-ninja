@@ -9,7 +9,7 @@ class RemoveAdsPanel extends StatelessWidget {
   Widget build(BuildContext context) => ListenableBuilder(
     listenable: purchases,
     builder: (context, _) => Card(
-      color: const Color(0xFFF5E9C8),
+      color: const Color(0xFF173A36),
       child: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(
@@ -21,7 +21,7 @@ class RemoveAdsPanel extends StatelessWidget {
                   purchases.ownsRemoveAds
                       ? Icons.verified_rounded
                       : Icons.shield_outlined,
-                  color: const Color(0xFF376D2A),
+                  color: const Color(0xFF9AE4AE),
                 ),
                 const SizedBox(width: 10),
                 Expanded(
@@ -32,7 +32,7 @@ class RemoveAdsPanel extends StatelessWidget {
                     style: const TextStyle(
                       fontSize: 21,
                       fontWeight: FontWeight.w900,
-                      color: Color(0xFF23411E),
+                      color: Color(0xFFFFDE8D),
                     ),
                   ),
                 ),
@@ -41,7 +41,7 @@ class RemoveAdsPanel extends StatelessWidget {
             const SizedBox(height: 10),
             const Text(
               'Remove banners and automatic ad breaks with one purchase. Optional rewarded videos stay available.',
-              style: TextStyle(color: Color(0xFF334C2C), height: 1.35),
+              style: TextStyle(color: Color(0xFFF1F3DB), height: 1.35),
             ),
             const SizedBox(height: 12),
             if (!purchases.ownsRemoveAds)
@@ -69,7 +69,7 @@ class RemoveAdsPanel extends StatelessWidget {
                 'Banners and automatic ad breaks are removed.',
                 key: ValueKey('remove-ads-owned'),
                 style: TextStyle(
-                  color: Color(0xFF376D2A),
+                  color: Color(0xFF9AE4AE),
                   fontWeight: FontWeight.w800,
                 ),
               ),
@@ -84,7 +84,7 @@ class RemoveAdsPanel extends StatelessWidget {
               Text(
                 purchases.message!,
                 key: const ValueKey('purchase-status'),
-                style: const TextStyle(color: Color(0xFF334C2C)),
+                style: const TextStyle(color: Color(0xFFF1F3DB)),
               ),
             const SizedBox(height: 6),
             const Text(

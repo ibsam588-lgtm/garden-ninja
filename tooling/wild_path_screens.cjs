@@ -3,7 +3,7 @@
  * or credentials needed. Requires ffmpeg on PATH, Sharp, and the Windows fonts
  * used by the original store gallery. Run from the checkout with
  *   node tooling/wild_path_screens.cjs [--modules /path/to/node_modules]
- * Use --proof for small contact sheets in build/wild-screens without publishing
+ * Use --proof for small contact sheets in build/wild-path-gallery without publishing
  * any files. --play and --apple can limit the export to a single storefront.
  */
 'use strict';
@@ -12,7 +12,7 @@ const path = require('node:path');
 const assert = require('node:assert/strict');
 const {execFileSync} = require('node:child_process');
 const root = path.resolve(__dirname, '..');
-const work = path.join(root, 'build/wild-screens');
+const work = path.join(root, 'build/wild-path-gallery');
 fs.mkdirSync(work, {recursive: true});
 process.env.XDG_CACHE_HOME = work;
 const modules = process.argv.indexOf('--modules');
@@ -26,32 +26,33 @@ const android = path.join(root, 'fastlane/metadata/android');
 const apple = path.join(root, 'store-assets/apple');
 const copy = read(path.join(localized, 'copy.json'));
 const spanish = ['100 NIVELES|SALVAJES', 'MONTA EL|KOI DORADO', 'ESQUIVA|LOS RAYOS',
-  'CONGELA|LA MALEZA', 'ELUDE|LA MIRADA', '60 RETOS|DE JARDÍN', 'SALTA LAS|ESPINAS'];
+  'DIBUJA UNA|ENREDADERA', 'ELUDE|LA MIRADA', 'PROTEGE|LA FLOR', 'SALTA LAS|ESPINAS'];
 const headings = {
   'en-US': ['100 WILD|LEVELS', 'RIDE THE|GOLDEN KOI', 'DODGE THE|TWIN BEAMS',
-    'FREEZE|THE WEEDS', 'SLIP PAST|THE EYE', '60 GARDEN|PUZZLES', 'LEAP OVER|THORNS'],
+    'DRAW A|VINE', 'SLIP PAST|THE EYE', 'GUARD THE|BLOSSOM', 'LEAP OVER|THORNS'],
   'fr-FR': ['100 NIVEAUX|SAUVAGES', 'CHEVAUCHE|LA CARPE', 'ÉVITE LES|RAYONS',
-    'GÈLE LES|MAUVAISES HERBES', 'ÉCHAPPE|À L’ŒIL', '60 DÉFIS|AU JARDIN', 'SAUTE PAR-DESSUS|LES ÉPINES'],
+    'TRACE UNE|LIANE', 'ÉCHAPPE|À L’ŒIL', 'PROTÈGE|LA FLEUR', 'SAUTE PAR-DESSUS|LES ÉPINES'],
   'de-DE': ['100 WILDE|LEVEL', 'REITE DEN|GOLDKOI', 'WEICHE DEN|STRAHLEN AUS',
-    'FRIERE DAS|UNKRAUT EIN', 'ENTKOMME|DEM AUGE', '60 GARTEN-|RÄTSEL', 'SPRING ÜBER|DORNEN'],
+    'ZEICHNE EINE|RANKE', 'ENTKOMME|DEM AUGE', 'SCHÜTZE|DIE BLÜTE', 'SPRING ÜBER|DORNEN'],
   'es-ES': spanish, 'es-419': spanish,
   'pt-BR': ['100 FASES|SELVAGENS', 'MONTE NA|CARPA DOURADA', 'DESVIE DOS|RAIOS',
-    'CONGELE|AS ERVAS DANINHAS', 'ESCAPE|DO OLHAR', '60 DESAFIOS|NO JARDIM', 'PULE OS|ESPINHOS'],
+    'DESENHE UM|CIPÓ', 'ESCAPE|DO OLHAR', 'PROTEJA|A FLOR', 'PULE OS|ESPINHOS'],
   id: ['100 LEVEL|SERU', 'TUNGGANGI|KOI EMAS', 'HINDARI|SINAR KEMBAR',
-    'BEKUKAN|GULMA', 'KECOH|SI MATA', '60 TEKA-TEKI|KEBUN', 'LOMPATI|DURI'],
+    'GAMBAR|SULUR', 'KECOH|SI MATA', 'LINDUNGI|BUNGA', 'LOMPATI|DURI'],
   ar: ['١٠٠ مرحلة|مليئة بالمغامرات', 'اركب سمكة|الكوي الذهبية', 'تفادَ|الشعاعين',
-    'جمّد|الأعشاب الضارة', 'تسلّل بعيدًا|عن الأنظار', '٦٠ لغزًا|في الحديقة', 'اقفز فوق|الأشواك'],
+    'ارسم غصنًا|متسلّقًا', 'تسلّل بعيدًا|عن الأنظار', 'احمِ|الزهرة', 'اقفز فوق|الأشواك'],
   'hi-IN': ['१०० रोमांचक|लेवल', 'सुनहरी कोई|की सवारी करें', 'दोनों किरणों|से बचें',
-    'खरपतवार|जमा दें', 'नज़र बचाकर|निकलें', 'बगीचे की|६० पहेलियाँ', 'काँटों के ऊपर|छलाँग लगाएँ'],
+    'बेल|बनाएँ', 'नज़र बचाकर|निकलें', 'फूल को|बचाएँ', 'काँटों के ऊपर|छलाँग लगाएँ'],
   'ja-JP': ['大冒険の|100ステージ', '黄金の鯉に|乗ろう', 'ダブルビームを|かわせ',
-    '雑草を|凍らせよう', '目を盗んで|進もう', '庭を彩る|60のパズル', 'トゲを|飛び越えろ'],
+    'つるを|描こう', '目を盗んで|進もう', '桜の花を|守ろう', 'トゲを|飛び越えろ'],
   'ko-KR': ['모험 가득한|100개 레벨', '황금 잉어를|타고 달려요', '쌍둥이 광선을|피하세요',
-    '잡초를|얼리세요', '눈을 피해|잠입하세요', '정원 퍼즐|60개', '가시를|뛰어넘어요']
+    '덩굴을|그리세요', '눈을 피해|잠입하세요', '벚꽃을|지키세요', '가시를|뛰어넘어요']
 };
-const scenes = ['thornjaw', 'golden-koi', 'dragon-crown', 'slicer', 'night-watch', 'terrace', 'bamboo-dash'];
+const scenes = ['thornjaw', 'golden-koi', 'dragon-crown', 'seed-slide', 'night-watch', 'sakura-siege', 'bamboo-dash'];
 const filenames = scenes.map((name, i) => '0' + (i + 1) + '-' + name + '.jpg');
 const frames = new Map();
 const captions = new Map();
+const phoneLayout = new Map();
 const bottomHeading = new Set([1, 2, 4]);
 const svg = (w, h, content) => Buffer.from(
   `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">${content}</svg>`);
@@ -59,14 +60,13 @@ const svg = (w, h, content) => Buffer.from(
 function captures() {
   // Timestamps in seconds in the original 720 x 1600 Android captures.
   for (const [i, clip, at] of [[0, 'tour', 19.49], [1, 'tour', 25.70],
-    [2, 'dragon', 17.60], [4, 'tour', 15.6], [6, 'tour', 3.34]]) {
+    [2, 'dragon', 17.60], [3, 'tour', 36.46], [4, 'tour', 15.6],
+    [5, 'tour', 40.66], [6, 'tour', 3.34]]) {
     frames.set(i, execFileSync('ffmpeg', ['-v', 'error', '-ss', String(at), '-i',
       path.join(root, 'build/wild-device/garden-' + clip + '.mp4'), '-frames:v', '1',
       '-c:v', 'png', '-f', 'image2pipe', '-'], {maxBuffer: 8 * 1024 * 1024}));
   }
-  const campaign = path.join(root, 'build/marketing/terrace-campaign');
-  frames.set(3, fs.readFileSync(path.join(campaign, 'refresh-phone-wave.png')));
-  frames.set(5, fs.readFileSync(path.join(campaign, 'twin-new-win.png')));
+  assert.equal(frames.size, scenes.length);
 }
 
 const languages = {
@@ -109,6 +109,14 @@ async function caption(locale, scene, w, h) {
     const y = (h - a.h - b.h - gap) * .44;
     layers.push({...a, x: (w - a.w) * .5, y},
       {...b, x: (w - b.w) * .5, y: y + a.h + gap});
+  }
+  if (w === 1080 && !compact) {
+    // Record actual type sizes before the decorative rotation for gallery QA.
+    phoneLayout.set(locale + '/' + scene, {
+      locale, file: filenames[scene], value: lines.join('\n'),
+      width: Math.max(...layers.map(line => line.w)),
+      height: Math.ceil(layers.at(-1).y + layers.at(-1).h - layers[0].y)
+    });
   }
   const last = layers.at(-1);
   const shadow = Math.max(2, Math.round(w * .007));
@@ -164,19 +172,8 @@ function jade(w, h, bottom) {
 function composition(scene, w, h) {
   const ratio = h / w;
   const wide = ratio < 1.57, tall = ratio > 2;
-  if (scene === 3) {
-    // Freeze power is active. Keep both weeds and the selected ice control.
-    const width = 840;
-    const height = Math.round((ratio - (tall ? .49 : wide ? .24 : .39)) * width);
-    return {left: 120, top: 1915 - height, width, height};
-  }
-  if (scene === 5) {
-    // Keep the original puzzle and its completion message together.
-    return {left: 0, top: wide ? 488 : 102, width: 1080,
-      height: wide ? 1160 : tall ? 1710 : 1541};
-  }
   if (wide) {
-    const top = [426, 417, 448, 0, 425, 0, 418][scene];
+    const top = [426, 417, 448, 419, 425, 423, 418][scene];
     return {left: 0, top, width: 720, height: Math.min(838, Math.round((ratio - .207) * 720))};
   }
   return {left: 1, top: 310, width: 718, height: tall ? 1148 : 1024};
@@ -297,6 +294,8 @@ async function play() {
       await saveGroup(path.join(en, 'sevenInchScreenshots'), files.map(file => fs.readFileSync(file)),
         filenames, files.map(() => [1080,1920]));
   }
+  assert.equal(phoneLayout.size, Object.keys(headings).length * scenes.length);
+  write(path.join(localized, 'previews/text-layout.json'), [...phoneLayout.values()]);
   await gallery(path.join(en, 'tenInchScreenshots'), 'en-US', [1440,2560]);
   const fold = await foldables();
   await saveGroup(path.join(en, 'foldableScreenshots'), fold,
@@ -315,8 +314,8 @@ async function appStore() {
       entry[entry.display_type ? 'files' : 'screenshots'] = files.map(item => relative(apple, item));
     }
     if (manifest.groups) {
-      manifest.capture = 'Wild Path device recordings and Flutter captures of Slicer and Terrace Garden';
-      manifest.preview_source = 'Shared gameplay canvas, Wild Path tour and Dragon Crown with Slicer and Terrace Garden gameplay';
+      manifest.capture = 'Wild Path Tour and Dragon Crown gameplay from shared mobile game recordings';
+      manifest.preview_source = 'Wild Path gameplay from the shared mobile canvas';
     }
     write(file, manifest);
   }

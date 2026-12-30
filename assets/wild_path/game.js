@@ -1,7 +1,7 @@
 'use strict';
 const root=document.getElementById('gn-wild-path'),$=s=>root.querySelector(s),cv=$('.stage'),game=$('.expedition'),ui={};
 let c=cv.getContext('2d'),ac;
-for(const name of 'tour book paper brand idle live caption tag sound help clock lives running score pause foot prompt levels action forward cover small stars message resume replay switch chapterName chapterTag picks previous more page closebook garden'.split(' '))ui[name]=$('.'+name);
+for(const name of 'demo tour book paper brand idle live caption tag sound help clock lives running score pause foot prompt levels action forward cover small stars message resume replay switch chapterName chapterTag picks previous more page closebook garden'.split(' '))ui[name]=$('.'+name);
 const art=Object.fromEntries('land0 land1 land2 mark hero lily jaw cast pod dragon flora'.split(' ').map(k=>[k,'art/'+k+'.webp'])),img={};
 const prefs={drift:!matchMedia('(prefers-reduced-motion: reduce)').matches,shake:!matchMedia('(prefers-reduced-motion: reduce)').matches};
 let shake=0,pen=false,watching=false,mode='ready',now=1,elapsed=0,hearts=3,remaining=60,level=0,mission,chapter=0,kind=0,dust=[],rings=[],comboText=[],panel='',page=0,held=null,age=0,loading=true,last=0,notice='',until=0,touring=false,tourStart=0,flip=0,waiting=null;
@@ -60,6 +60,10 @@ const count=()=>profile.stars.filter(Boolean).length;
 function say(s,d=1.1){notice=s;until=now+d}
 function hit(p,why){
  if(mode!=='run')return;
+ if(!watching&&profile.shield){
+  profile.shield=false;post('block');burst(p,'#9ef69b',28,178);
+  sound('rain');say('Leaf shield blocked a hit',1.3);return
+ }
  hearts--;burst(p,'#ff7244',20,155);shake=.2;flip=.26;sound('bite');say(why||'Try again',1.1);
  if(hearts<=0)end(false,why||'Guard your flowers')
 }
@@ -120,7 +124,7 @@ function start(){
 function sync(){
  if(panel||mode==='end')return;
  ui.idle.hidden=mode!=='ready';ui.live.hidden=mode!=='run';ui.foot.hidden=false;ui.sound.setAttribute('aria-pressed',String(profile.sound));
- ui.action.textContent=mode==='ready'?'▶  Watch demo':watching?'Play yourself':'Restart';
+ ui.action.textContent=mode==='ready'?'▶  Play':watching?'Play yourself':'Restart';
  ui.forward.hidden=level===99;ui.action.classList.toggle('solo',level===99);
  ui.tour.classList.toggle('playing',touring);
  ui.tour.querySelector('span').textContent=touring?'End tour':'Tour';
@@ -132,7 +136,7 @@ function put(el,s){if(el.textContent!==s)el.textContent=s}
 function updateText(){
  const k=ceil(max(0,remaining));
  put(ui.clock,touring?'Tour':floor(k/60)+':'+fmt(k%60));
- put(ui.lives,touring?(level+1)+' / 10':'♥'.repeat(hearts)+'♡'.repeat(3-hearts));
+ put(ui.lives,touring?(level+1)+' / 10':(profile.shield&&!watching?'✦ ':'')+'♥'.repeat(hearts)+'♡'.repeat(3-hearts));
  put(ui.score,mission.status());put(ui.prompt,until>now?notice:mission.hint())
 }
 function closeDialog(){
@@ -172,7 +176,11 @@ ui.replay.onclick=()=>{
  else loadLevel(level,panel==='demo'||panel==='lost'||panel==='pause'&&mode==='ready')
 };
 ui.help.onclick=ui.pause.onclick=pause;ui.levels.onclick=ui.switch.onclick=switchBook;
-ui.action.onclick=()=>loadLevel(level,mode==='ready');
+ui.demo.onclick=()=>loadLevel(level,true);
+ui.action.onclick=()=>{
+ if(mode==='ready')start();
+ else loadLevel(level)
+};
 ui.tour.onclick=()=>{if(touring){loadLevel(tourStart);return}tourStart=level;loadLevel(0,true,false,true)};
 ui.forward.onclick=()=>touring?tourStep():loadLevel(level+1,false,true);
 ui.sound.onclick=()=>{profile.sound=!profile.sound;sync();post('effects',{enabled:profile.sound});if(profile.sound)sound('rain')};
@@ -355,7 +363,17 @@ window.gardenHost={
   if(profile)return;
   profile=data;boot()
  },
+ shield(enabled){profile.shield=enabled;if(!loading)sync()},
  pause(){if(!loading&&mode==='run'&&!game.classList.contains('open'))pause()},
+ back(){
+  if(loading)return;
+  if(game.classList.contains('open'))closeBook();
+  else if(panel==='pause')closeDialog();
+  else if(mode==='end'||panel==='garden')loadLevel(touring?tourStart:level);
+  else if(watching)loadLevel(touring?tourStart:level);
+  else if(mode==='run')pause();
+  else post('exit')
+ },
 };
 if(native)post('ready');
 else window.gardenHost.init({level:0,stars:Array(100).fill(0),best:Array(100).fill(0),sound:true});
