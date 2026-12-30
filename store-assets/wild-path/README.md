@@ -1,6 +1,6 @@
 # Garden Ninja: Wild Path media
 
-[Watch the Corsair Labs gameplay trailer](https://youtu.be/fB9k82uuL9A). It opens on Thornjaw, shows all ten Wild Path challenges and closes with Dragon Crown. Pair these assets with the Wild Path-only build `1.4.0+100052`.
+[Watch the Corsair Labs gameplay trailer](https://youtu.be/wF6j2xFIOpw). It opens on Thornjaw, shows all ten Wild Path challenges and closes with Dragon Crown. Pair these assets with the Wild Path-only build `1.4.0+100052`.
 
 ## Artwork
 

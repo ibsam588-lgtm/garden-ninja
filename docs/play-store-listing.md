@@ -20,7 +20,7 @@ listing and media together before submitting the draft for review.
 
 ## Media
 
-Use the [Corsair Labs trailer](https://www.youtube.com/watch?v=fB9k82uuL9A)
+Use the [Corsair Labs trailer](https://www.youtube.com/watch?v=wF6j2xFIOpw)
 for the video field. It shows the ten Wild Path challenges and the Dragon Crown
 finale. Check playback from the listing preview.
 

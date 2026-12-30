@@ -100,7 +100,7 @@ the shared media group's slot limit.
 The [29.5-second Apple previews](../store-assets/apple/previews/en-US/)
 use two encodes. Use the 886 × 1920 portrait file for compatible iPhone
 groups and once for the shared Duo group. Use the 1200 × 1600 version for
-the large iPad. Keep the [Corsair Labs trailer](https://www.youtube.com/watch?v=fB9k82uuL9A)
+the large iPad. Keep the [Corsair Labs trailer](https://www.youtube.com/watch?v=wF6j2xFIOpw)
 for YouTube and Google Play. Apple preview slots take video files.
 
 The [media guide](../store-assets/wild-path/README.md) explains how to
