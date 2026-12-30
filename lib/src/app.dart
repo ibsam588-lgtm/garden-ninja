@@ -141,6 +141,7 @@ class _GardenNinjaScreenState extends State<GardenNinjaScreen>
       final data = raw is String ? jsonDecode(raw) : null;
       if (data is Map) {
         _progress = WildPathProgress.fromJson(data['wildPath']);
+        _gameCenter.recordWildPathStars(_progress.totalStars);
         _musicEnabled = data['musicEnabled'] != false;
         _effectsEnabled = data['sfxEnabled'] != false;
         _points = _balance(data['points'] ?? data['seeds']);
@@ -271,7 +272,7 @@ class _GardenNinjaScreenState extends State<GardenNinjaScreen>
     _adBreakPolicy.recordRunCompleted();
     _save();
     if (points > 0) {
-      _gameCenter.recordArcadeScore(_progress.totalStars * 10);
+      _gameCenter.recordWildPathStars(_progress.totalStars);
       unawaited(_reviews?.recordSuccessfulSession(_session));
     }
   }
@@ -686,6 +687,10 @@ class _GardenNinjaScreenState extends State<GardenNinjaScreen>
                   key: const ValueKey('game-center'),
                   leading: const Icon(Icons.emoji_events_outlined),
                   title: const Text('Game Center'),
+                  subtitle: Text(
+                    'Arcade high score: ${_gameCenter.arcadeScore}\n'
+                    '${GameCenterService.pointsPerStar} per star',
+                  ),
                   onTap: () async {
                     Navigator.pop(ctx);
                     if (!await _gameCenter.openDashboard()) {
